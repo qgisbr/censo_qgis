@@ -68,7 +68,8 @@
     }
 
     .bar-row { margin-bottom: 8px; font-size: 0.8rem; }
-    .bar-header { display: flex; justify-content: space-between; margin-bottom: 3px; color: #1e293b; }
+    .bar-header { display: flex; justify-content: space-between; margin-bottom: 3px; color: #1e293b; gap: 8px; }
+    .bar-header span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bar-bg { width: 100%; height: 7px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--qgis-green), var(--qgis-light)); border-radius: 4px; }
 
@@ -162,7 +163,7 @@
 
   <div class="section-title">Sistema Operacional</div>
   <div id="chart-so">-</div>
-  
+
   <div class="section-title">Principais Áreas Temáticas</div>
   <div id="chart-areas">-</div>
 
@@ -190,10 +191,8 @@
 </div>
 
 <script>
-  // COLE AQUI A URL /exec DO SEU GOOGLE APPS SCRIPT
   const API_URL = 'https://script.google.com/macros/s/AKfycbykmu65_6sQ5LQ7nmUw1q_vd6W4TGanrwKdKKW_dDvr20O_PSI-W3tAwcCcxrcunbyy/exec';
 
-  // Endpoints oficiais da API de Malhas do IBGE (GeoJSON simplificado para web)
   const IBGE_UF_GEOJSON = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF';
   const IBGE_MUN_GEOJSON = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=municipio';
 
@@ -208,11 +207,24 @@
 
   let mapaPronto = false;
 
+  async function carregarMalhaIBGE(sourceId, url) {
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (map.getSource(sourceId)) {
+        map.getSource(sourceId).setData(data);
+      }
+    } catch (e) {
+      console.warn(`Não foi possível carregar a malha ${sourceId}:`, e);
+    }
+  }
+
   map.on('load', () => {
-    // 1. Fonte e Camada de Limites Municipais (IBGE) - visível a partir do zoom 5.5
+    // 1. Limites Municipais (IBGE) - visível a partir do zoom 5.5
     map.addSource('malha-municipios', {
       type: 'geojson',
-      data: IBGE_MUN_GEOJSON
+      data: { type: 'FeatureCollection', features: [] }
     });
 
     map.addLayer({
@@ -231,10 +243,10 @@
       }
     });
 
-    // 2. Fonte e Camada de Limites Estaduais (IBGE) - visível em todos os níveis de zoom
+    // 2. Limites Estaduais (IBGE) - visível em todos os níveis de zoom
     map.addSource('malha-estados', {
       type: 'geojson',
-      data: IBGE_UF_GEOJSON
+      data: { type: 'FeatureCollection', features: [] }
     });
 
     map.addLayer({
@@ -262,7 +274,7 @@
       }
     });
 
-    // 3. Fonte e Camadas de Dados do Censo QGIS Brasil (Círculos Proporcionais)
+    // 3. Dados do Censo QGIS Brasil (Círculos Proporcionais)
     map.addSource('censo-qgis', {
       type: 'geojson',
       data: { type: 'FeatureCollection', features: [] }
@@ -333,9 +345,10 @@
 
     mapaPronto = true;
     carregarDados();
+    carregarMalhaIBGE('malha-estados', IBGE_UF_GEOJSON);
+    carregarMalhaIBGE('malha-municipios', IBGE_MUN_GEOJSON);
   });
 
-  // Alternar visibilidade das camadas no painel inferior direito
   function alternarCamada(grupo, visivel) {
     const vis = visivel ? 'visible' : 'none';
     if (grupo === 'uf') {
@@ -362,7 +375,7 @@
       return `
         <div class="bar-row">
           <div class="bar-header">
-            <span>${label}</span>
+            <span title="${label}">${label}</span>
             <strong>${qtd} (${pct}%)</strong>
           </div>
           <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
