@@ -162,6 +162,9 @@
 
   <div class="section-title">Sistema Operacional</div>
   <div id="chart-so">-</div>
+  
+  <div class="section-title">Principais Áreas Temáticas</div>
+  <div id="chart-areas">-</div>
 
   <div class="footer-info">
     <span id="last-update">Atualizando...</span>
@@ -395,6 +398,7 @@
 
       renderizarBarras('chart-uf', meta.por_uf, meta.total_respostas, 5);
       renderizarBarras('chart-so', meta.sistema_operacional, meta.total_respostas, 4);
+      renderizarBarras('chart-areas', meta.areas_tematicas, meta.total_respostas, 4);
 
       const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       document.getElementById('last-update').textContent = `Atualizado às ${agora}`;
