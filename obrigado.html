@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obrigado! - Censo QGIS Brasil</title>
+    <style>
+        /* Cores baseadas na identidade do QGIS */
+        :root {
+            --qgis-green: #93B023;
+            --qgis-dark: #2c3e50;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--qgis-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 20px;
+        }
+
+        .logo {
+            max-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--qgis-green);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--qgis-dark);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--qgis-green);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #7a931d;
+        }
+
+        .social-links {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #777;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--qgis-green);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Substitua o src pelo link da imagem do logo do QGIS Brasil no seu repositório -->
+        <img src="https://qgisbrasil.org/wp-content/uploads/2017/08/mini_qgis_brasil_original.png" alt="Logo QGIS Brasil" class="logo">
+        
+        <h1>Obrigado por participar!</h1>
+        
+        <p>Sua contribuição é fundamental para entendermos quem somos e para onde vamos. O QGIS Brasil é feito por pessoas como você, e cada resposta nos ajuda a planejar melhores eventos, capacitações e ações para a comunidade.</p>
+        
+        <p class="highlight">📊 Acompanhe os resultados:</p>
+        <p>Os dados agregados deste censo serão compilados e publicados periodicamente. Você pode acompanhar o painel de resultados, tirar dúvidas e ver as estatísticas atualizadas através do nosso site.</p>
+
+        <!-- Link para o seu index.html que já está rodando -->
+        <a href="https://qgisbr.github.io/censo_qgis/" class="btn">Acesse o Painel do Censo</a>
+
+        <div class="social-links">
+            <p>Quer continuar conectado?</p>
+            <p>Siga o <a href="https://www.instagram.com/qgisbrasil/" target="_blank">QGIS Brasil no Instagram</a> e participe do nosso grupo de discussão.</p>
+            <p>Até breve! 💚</p>
+        </div>
+    </div>
+
+</body>
+</html>
