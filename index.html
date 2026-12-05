@@ -83,13 +83,48 @@
     }
     .btn-refresh:hover { background: #467a26; }
 
+    /* Controle de Camadas */
+    .layer-control {
+      position: absolute;
+      bottom: 28px;
+      right: 12px;
+      background: var(--bg-panel);
+      padding: 12px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+      z-index: 10;
+      font-size: 0.8rem;
+      color: var(--qgis-dark);
+    }
+    .layer-control h3 {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+    .layer-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .layer-item:last-child { margin-bottom: 0; }
+    .layer-item input { accent-color: var(--qgis-green); cursor: pointer; }
+    .legend-line-uf { width: 16px; height: 3px; background: #334155; display: inline-block; }
+    .legend-line-mun { width: 16px; height: 1.5px; background: #94a3b8; display: inline-block; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--qgis-green); display: inline-block; }
+
     .maplibregl-popup-content { border-radius: 10px; padding: 14px; max-width: 280px; }
     .popup-title { font-size: 0.95rem; font-weight: 700; color: var(--qgis-dark); margin-bottom: 4px; }
     .popup-count { font-size: 0.85rem; font-weight: 700; color: var(--qgis-green); margin-bottom: 8px; }
     .popup-detail { font-size: 0.78rem; color: #334155; line-height: 1.45; }
 
     @media (max-width: 640px) {
-      .sidebar { width: calc(100% - 24px); left: 12px; top: 12px; max-height: 44vh; }
+      .sidebar { width: calc(100% - 24px); left: 12px; top: 12px; max-height: 40vh; }
+      .layer-control { bottom: 24px; right: 10px; padding: 8px 10px; font-size: 0.75rem; }
     }
   </style>
 </head>
@@ -97,6 +132,7 @@
 
 <div id="map"></div>
 
+<!-- Painel Lateral de Estatísticas -->
 <aside class="sidebar">
   <div class="header">
     <h1>Censo QGIS Brasil</h1>
@@ -133,15 +169,36 @@
   </div>
 </aside>
 
+<!-- Controle de Camadas Vetoriais (IBGE + Censo) -->
+<div class="layer-control">
+  <h3>Camadas do Mapa</h3>
+  <label class="layer-item">
+    <input type="checkbox" id="chk-censo" checked onchange="alternarCamada('censo', this.checked)" />
+    <span class="legend-dot"></span> Usuários por Município
+  </label>
+  <label class="layer-item">
+    <input type="checkbox" id="chk-uf" checked onchange="alternarCamada('uf', this.checked)" />
+    <span class="legend-line-uf"></span> Limite dos Estados (IBGE)
+  </label>
+  <label class="layer-item">
+    <input type="checkbox" id="chk-mun" checked onchange="alternarCamada('mun', this.checked)" />
+    <span class="legend-line-mun"></span> Limite dos Municípios (Zoom &ge; 6)
+  </label>
+</div>
+
 <script>
   // COLE AQUI A URL /exec DO SEU GOOGLE APPS SCRIPT
   const API_URL = 'https://script.google.com/macros/s/AKfycbykmu65_6sQ5LQ7nmUw1q_vd6W4TGanrwKdKKW_dDvr20O_PSI-W3tAwcCcxrcunbyy/exec';
 
+  // Endpoints oficiais da API de Malhas do IBGE (GeoJSON simplificado para web)
+  const IBGE_UF_GEOJSON = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF';
+  const IBGE_MUN_GEOJSON = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=municipio';
+
   const map = new maplibregl.Map({
     container: 'map',
-    style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+    style: 'https://basemaps.cartocdn.com/gl/positron-nolabels-gl-style/style.json',
     center: [-52.5, -14.5],
-    zoom: 3.7
+    zoom: 3.8
   });
 
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
@@ -149,12 +206,65 @@
   let mapaPronto = false;
 
   map.on('load', () => {
+    // 1. Fonte e Camada de Limites Municipais (IBGE) - visível a partir do zoom 5.5
+    map.addSource('malha-municipios', {
+      type: 'geojson',
+      data: IBGE_MUN_GEOJSON
+    });
+
+    map.addLayer({
+      id: 'municipios-outline',
+      type: 'line',
+      source: 'malha-municipios',
+      minzoom: 5.5,
+      paint: {
+        'line-color': '#94a3b8',
+        'line-width': [
+          'interpolate', ['linear'], ['zoom'],
+          5.5, 0.4,
+          9, 1.1
+        ],
+        'line-opacity': 0.65
+      }
+    });
+
+    // 2. Fonte e Camada de Limites Estaduais (IBGE) - visível em todos os níveis de zoom
+    map.addSource('malha-estados', {
+      type: 'geojson',
+      data: IBGE_UF_GEOJSON
+    });
+
+    map.addLayer({
+      id: 'estados-fill',
+      type: 'fill',
+      source: 'malha-estados',
+      paint: {
+        'fill-color': '#589632',
+        'fill-opacity': 0.03
+      }
+    });
+
+    map.addLayer({
+      id: 'estados-outline',
+      type: 'line',
+      source: 'malha-estados',
+      paint: {
+        'line-color': '#334155',
+        'line-width': [
+          'interpolate', ['linear'], ['zoom'],
+          3, 1.1,
+          7, 2.0
+        ],
+        'line-opacity': 0.85
+      }
+    });
+
+    // 3. Fonte e Camadas de Dados do Censo QGIS Brasil (Círculos Proporcionais)
     map.addSource('censo-qgis', {
       type: 'geojson',
       data: { type: 'FeatureCollection', features: [] }
     });
 
-    // Círculos proporcionais ao número de respondentes
     map.addLayer({
       id: 'censo-circles',
       type: 'circle',
@@ -173,13 +283,12 @@
           20, 18,
           50, 26
         ],
-        'circle-opacity': 0.85,
+        'circle-opacity': 0.88,
         'circle-stroke-width': 1.5,
         'circle-stroke-color': '#ffffff'
       }
     });
 
-    // Rótulo numérico dentro dos círculos com 2 ou mais respostas
     map.addLayer({
       id: 'censo-labels',
       type: 'symbol',
@@ -195,7 +304,7 @@
       }
     });
 
-    // Pop-up ao clicar no município
+    // Pop-up ao clicar no círculo do município
     map.on('click', 'censo-circles', (e) => {
       const props = e.features[0].properties;
       const coords = e.features[0].geometry.coordinates.slice();
@@ -222,6 +331,20 @@
     mapaPronto = true;
     carregarDados();
   });
+
+  // Alternar visibilidade das camadas no painel inferior direito
+  function alternarCamada(grupo, visivel) {
+    const vis = visivel ? 'visible' : 'none';
+    if (grupo === 'uf') {
+      map.setLayoutProperty('estados-outline', 'visibility', vis);
+      map.setLayoutProperty('estados-fill', 'visibility', vis);
+    } else if (grupo === 'mun') {
+      map.setLayoutProperty('municipios-outline', 'visibility', vis);
+    } else if (grupo === 'censo') {
+      map.setLayoutProperty('censo-circles', 'visibility', vis);
+      map.setLayoutProperty('censo-labels', 'visibility', vis);
+    }
+  }
 
   function renderizarBarras(containerId, dadosObj, totalBase, limite = 5) {
     const container = document.getElementById(containerId);
@@ -281,7 +404,6 @@
     }
   }
 
-  // Atualiza automaticamente a cada 60 segundos
   setInterval(carregarDados, 60000);
 </script>
 
