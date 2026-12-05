@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa em Tempo Real — Censo QGIS Brasil</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    :root {
+      --qgis-green: #589632;
+      --qgis-light: #93b023;
+      --qgis-dark: #1e293b;
+      --bg-panel: rgba(255, 255, 255, 0.96);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body, html { width: 100%; height: 100%; overflow: hidden; background: #0f172a; }
+
+    #map { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .sidebar {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 340px;
+      max-height: calc(100vh - 32px);
+      background: var(--bg-panel);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      padding: 20px;
+      overflow-y: auto;
+      z-index: 10;
+      border-top: 5px solid var(--qgis-green);
+    }
+
+    .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .header h1 { font-size: 1.15rem; color: var(--qgis-dark); font-weight: 700; }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #dcfce7; color: #166534; font-size: 0.72rem;
+      font-weight: 700; padding: 4px 8px; border-radius: 999px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #16a34a;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .subtitle { font-size: 0.82rem; color: #475569; margin-bottom: 16px; line-height: 1.4; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .kpi-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 10px 8px; text-align: center;
+    }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--qgis-green); }
+    .kpi-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; margin-top: 2px; }
+
+    .section-title {
+      font-size: 0.78rem; font-weight: 700; color: #334155;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      margin: 14px 0 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;
+    }
+
+    .bar-row { margin-bottom: 8px; font-size: 0.8rem; }
+    .bar-header { display: flex; justify-content: space-between; margin-bottom: 3px; color: #1e293b; }
+    .bar-bg { width: 100%; height: 7px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--qgis-green), var(--qgis-light)); border-radius: 4px; }
+
+    .footer-info {
+      margin-top: 16px; padding-top: 10px; border-top: 1px solid #e2e8f0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; color: #64748b;
+    }
+    .btn-refresh {
+      background: var(--qgis-green); color: white; border: none;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 600;
+    }
+    .btn-refresh:hover { background: #467a26; }
+
+    .maplibregl-popup-content { border-radius: 10px; padding: 14px; max-width: 280px; }
+    .popup-title { font-size: 0.95rem; font-weight: 700; color: var(--qgis-dark); margin-bottom: 4px; }
+    .popup-count { font-size: 0.85rem; font-weight: 700; color: var(--qgis-green); margin-bottom: 8px; }
+    .popup-detail { font-size: 0.78rem; color: #334155; line-height: 1.45; }
+
+    @media (max-width: 640px) {
+      .sidebar { width: calc(100% - 24px); left: 12px; top: 12px; max-height: 44vh; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<aside class="sidebar">
+  <div class="header">
+    <h1>Censo QGIS Brasil</h1>
+    <span class="badge-live"><span class="dot"></span> AO VIVO</span>
+  </div>
+  <p class="subtitle">
+    Distribuição geográfica anônima dos respondentes do Censo Nacional de Usuários QGIS Brasil.
+  </p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpi-respostas">-</div>
+      <div class="kpi-label">Respostas</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpi-municipios">-</div>
+      <div class="kpi-label">Municípios</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpi-ufs">-</div>
+      <div class="kpi-label">Estados</div>
+    </div>
+  </div>
+
+  <div class="section-title">Top Estados (UF)</div>
+  <div id="chart-uf">Carregando dados...</div>
+
+  <div class="section-title">Sistema Operacional</div>
+  <div id="chart-so">-</div>
+
+  <div class="footer-info">
+    <span id="last-update">Atualizando...</span>
+    <button class="btn-refresh" onclick="carregarDados()">Atualizar</button>
+  </div>
+</aside>
+
+<script>
+  // COLE AQUI A URL /exec DO SEU GOOGLE APPS SCRIPT
+  const API_URL = 'https://script.google.com/macros/s/AKfycbykmu65_6sQ5LQ7nmUw1q_vd6W4TGanrwKdKKW_dDvr20O_PSI-W3tAwcCcxrcunbyy/exec';
+
+  const map = new maplibregl.Map({
+    container: 'map',
+    style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+    center: [-52.5, -14.5],
+    zoom: 3.7
+  });
+
+  map.addControl(new maplibregl.NavigationControl(), 'top-right');
+
+  let mapaPronto = false;
+
+  map.on('load', () => {
+    map.addSource('censo-qgis', {
+      type: 'geojson',
+      data: { type: 'FeatureCollection', features: [] }
+    });
+
+    // Círculos proporcionais ao número de respondentes
+    map.addLayer({
+      id: 'censo-circles',
+      type: 'circle',
+      source: 'censo-qgis',
+      paint: {
+        'circle-color': [
+          'interpolate', ['linear'], ['get', 'total_usuarios'],
+          1, '#93b023',
+          5, '#589632',
+          20, '#2d5a12'
+        ],
+        'circle-radius': [
+          'interpolate', ['linear'], ['get', 'total_usuarios'],
+          1, 6,
+          5, 11,
+          20, 18,
+          50, 26
+        ],
+        'circle-opacity': 0.85,
+        'circle-stroke-width': 1.5,
+        'circle-stroke-color': '#ffffff'
+      }
+    });
+
+    // Rótulo numérico dentro dos círculos com 2 ou mais respostas
+    map.addLayer({
+      id: 'censo-labels',
+      type: 'symbol',
+      source: 'censo-qgis',
+      filter: ['>=', ['get', 'total_usuarios'], 2],
+      layout: {
+        'text-field': ['to-string', ['get', 'total_usuarios']],
+        'text-size': 11,
+        'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold']
+      },
+      paint: {
+        'text-color': '#ffffff'
+      }
+    });
+
+    // Pop-up ao clicar no município
+    map.on('click', 'censo-circles', (e) => {
+      const props = e.features[0].properties;
+      const coords = e.features[0].geometry.coordinates.slice();
+
+      const html = `
+        <div class="popup-title">${props.nm_mun} (${props.uf})</div>
+        <div class="popup-count">${props.total_usuarios} ${props.total_usuarios > 1 ? 'respondentes' : 'respondente'}</div>
+        <div class="popup-detail">
+          <strong>Principais áreas:</strong> ${props.top_areas}<br/>
+          <strong>Setor:</strong> ${props.top_setor}<br/>
+          <strong>Sistema Op.:</strong> ${props.top_so}
+        </div>
+      `;
+
+      new maplibregl.Popup()
+        .setLngLat(coords)
+        .setHTML(html)
+        .addTo(map);
+    });
+
+    map.on('mouseenter', 'censo-circles', () => { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', 'censo-circles', () => { map.getCanvas().style.cursor = ''; });
+
+    mapaPronto = true;
+    carregarDados();
+  });
+
+  function renderizarBarras(containerId, dadosObj, totalBase, limite = 5) {
+    const container = document.getElementById(containerId);
+    const entries = Object.entries(dadosObj || {}).slice(0, limite);
+    if (!entries.length) {
+      container.innerHTML = '<span style="font-size:0.78rem;color:#94a3b8;">Sem dados ainda</span>';
+      return;
+    }
+
+    container.innerHTML = entries.map(([label, qtd]) => {
+      const pct = totalBase > 0 ? Math.round((qtd / totalBase) * 100) : 0;
+      return `
+        <div class="bar-row">
+          <div class="bar-header">
+            <span>${label}</span>
+            <strong>${qtd} (${pct}%)</strong>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function carregarDados() {
+    if (!API_URL || API_URL.includes('COLE_SUA_URL')) {
+      document.getElementById('last-update').textContent = 'Configure a API_URL no código';
+      return;
+    }
+
+    try {
+      document.getElementById('last-update').textContent = 'Sincronizando...';
+      const resp = await fetch(API_URL, { cache: 'no-store' });
+      const geojson = await resp.json();
+
+      if (geojson.erro) {
+        document.getElementById('last-update').textContent = 'Erro: ' + geojson.erro;
+        return;
+      }
+
+      if (mapaPronto && map.getSource('censo-qgis')) {
+        map.getSource('censo-qgis').setData(geojson);
+      }
+
+      const meta = geojson.metadata || {};
+      document.getElementById('kpi-respostas').textContent = meta.total_respostas ?? 0;
+      document.getElementById('kpi-municipios').textContent = meta.total_municipios ?? 0;
+      document.getElementById('kpi-ufs').textContent = meta.total_ufs ?? 0;
+
+      renderizarBarras('chart-uf', meta.por_uf, meta.total_respostas, 5);
+      renderizarBarras('chart-so', meta.sistema_operacional, meta.total_respostas, 4);
+
+      const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('last-update').textContent = `Atualizado às ${agora}`;
+    } catch (err) {
+      document.getElementById('last-update').textContent = 'Falha na conexão';
+      console.error(err);
+    }
+  }
+
+  // Atualiza automaticamente a cada 60 segundos
+  setInterval(carregarDados, 60000);
+</script>
+
+</body>
+</html>
