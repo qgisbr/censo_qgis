@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Mapa Interativo — Censo QGIS Brasil</title>
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -11,7 +11,7 @@
       --qgis-green: #589632;
       --qgis-light: #93b023;
       --qgis-dark: #1e293b;
-      --bg-panel: rgba(255, 255, 255, 0.96);
+      --bg-panel: rgba(255, 255, 255, 0.97);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -19,16 +19,27 @@
 
     #map { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-    /* Barra de Busca de Municípios (Topo Central) */
-    .search-box {
+    /* =====================================================================
+       BARRA SUPERIOR DE BUSCA + BOTÃO CAMADAS (FLEXBOX SEM SOBREPOSIÇÃO)
+       ===================================================================== */
+    .top-bar {
       position: absolute;
       top: 16px;
       left: 376px;
-      width: 290px;
-      z-index: 11;
+      width: 300px;
+      z-index: 15;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
     }
-    .search-input-wrap {
+
+    .search-box {
+      flex: 1;
+      min-width: 0; /* Permite encolher sem estourar o flex container */
       position: relative;
+    }
+
+    .search-input-wrap {
       display: flex;
       align-items: center;
       background: var(--bg-panel);
@@ -36,16 +47,20 @@
       box-shadow: 0 4px 15px rgba(0,0,0,0.18);
       border: 1px solid #cbd5e1;
       padding: 0 10px;
+      height: 40px;
     }
+
     .search-input-wrap input {
       width: 100%;
+      min-width: 0;
       border: none;
       background: transparent;
-      padding: 9px 8px;
+      padding: 8px 6px;
       font-size: 0.84rem;
       color: var(--qgis-dark);
       outline: none;
     }
+
     .search-results {
       margin-top: 4px;
       background: var(--bg-panel);
@@ -56,7 +71,7 @@
       display: none;
     }
     .search-item {
-      padding: 8px 12px;
+      padding: 9px 12px;
       font-size: 0.82rem;
       color: var(--qgis-dark);
       cursor: pointer;
@@ -66,7 +81,29 @@
     }
     .search-item:hover { background: #f0fdf4; color: var(--qgis-green); font-weight: 600; }
 
-    /* Painel Lateral Esquerdo */
+    /* Botão Mobile de Camadas (oculto no desktop) */
+    .btn-mobile-layers {
+      display: none;
+      flex-shrink: 0;
+      height: 40px;
+      padding: 0 12px;
+      background: var(--bg-panel);
+      color: var(--qgis-dark);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       PAINEL LATERAL ESQUERDO (DESKTOP)
+       ===================================================================== */
     .sidebar {
       position: absolute;
       top: 16px;
@@ -78,9 +115,12 @@
       box-shadow: 0 10px 25px rgba(0,0,0,0.22);
       padding: 18px;
       overflow-y: auto;
-      z-index: 10;
+      z-index: 12;
       border-top: 5px solid var(--qgis-green);
+      transition: transform 0.3s ease, max-height 0.3s ease;
     }
+
+    .mobile-sheet-header { display: none; }
 
     .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
     .header h1 { font-size: 1.15rem; color: var(--qgis-dark); font-weight: 700; }
@@ -88,6 +128,7 @@
       display: inline-flex; align-items: center; gap: 6px;
       background: #dcfce7; color: #166534; font-size: 0.72rem;
       font-weight: 700; padding: 4px 8px; border-radius: 999px;
+      white-space: nowrap;
     }
     .dot {
       width: 8px; height: 8px; border-radius: 50%; background: #16a34a;
@@ -101,7 +142,6 @@
 
     .subtitle { font-size: 0.8rem; color: #475569; margin-bottom: 12px; line-height: 1.38; }
 
-    /* CTA Formulário */
     .cta-box {
       background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
       border: 1px solid #bbf7d0;
@@ -114,11 +154,10 @@
     .btn-cta {
       display: block; width: 100%; background: var(--qgis-green); color: #fff;
       text-decoration: none; font-size: 0.82rem; font-weight: 700;
-      padding: 8px 10px; border-radius: 7px; transition: background 0.2s;
+      padding: 9px 10px; border-radius: 7px; transition: background 0.2s;
     }
     .btn-cta:hover { background: #467a26; }
 
-    /* KPIs */
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .kpi-card {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
@@ -127,7 +166,6 @@
     .kpi-val { font-size: 1.3rem; font-weight: 800; color: var(--qgis-green); }
     .kpi-label { font-size: 0.68rem; color: #64748b; text-transform: uppercase; margin-top: 2px; }
 
-    /* Banner de Filtro Ativo */
     .filter-banner {
       display: none;
       align-items: center;
@@ -142,7 +180,7 @@
     }
     .filter-banner button {
       background: #92400e; color: #fff; border: none; border-radius: 4px;
-      padding: 2px 7px; font-size: 0.7rem; cursor: pointer; font-weight: 600;
+      padding: 3px 8px; font-size: 0.72rem; cursor: pointer; font-weight: 600;
     }
 
     .section-title {
@@ -153,10 +191,9 @@
     }
     .section-hint { font-size: 0.65rem; font-weight: 400; color: #94a3b8; text-transform: none; }
 
-    /* Barras Clicáveis (Filtro) */
     .bar-row {
       margin-bottom: 7px; font-size: 0.79rem; cursor: pointer;
-      padding: 3px 4px; border-radius: 5px; transition: background 0.15s;
+      padding: 4px 5px; border-radius: 5px; transition: background 0.15s;
     }
     .bar-row:hover { background: #f1f5f9; }
     .bar-row.active-filter { background: #dcfce7; outline: 1px solid var(--qgis-green); }
@@ -165,12 +202,11 @@
     .bar-bg { width: 100%; height: 6px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--qgis-green), var(--qgis-light)); border-radius: 4px; }
 
-    /* Botões de Download / Exportação */
     .download-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
     .btn-download {
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       background: #f1f5f9; color: var(--qgis-dark); border: 1px solid #cbd5e1;
-      padding: 6px 6px; border-radius: 6px; font-size: 0.72rem; font-weight: 600;
+      padding: 7px 6px; border-radius: 6px; font-size: 0.74rem; font-weight: 600;
       cursor: pointer; transition: all 0.15s;
     }
     .btn-download:hover { background: #e2e8f0; border-color: #94a3b8; }
@@ -183,11 +219,11 @@
     }
     .btn-refresh {
       background: var(--qgis-green); color: white; border: none;
-      padding: 4px 9px; border-radius: 6px; cursor: pointer; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 600;
     }
     .btn-refresh:hover { background: #467a26; }
 
-    /* Controle de Camadas e Basemaps (Inferior Direito) */
+    /* Controle de Camadas e Basemaps (Desktop) */
     .layer-control {
       position: absolute;
       bottom: 28px;
@@ -196,12 +232,29 @@
       padding: 12px 14px;
       border-radius: 10px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.22);
-      z-index: 10;
+      z-index: 14;
       font-size: 0.78rem;
       color: var(--qgis-dark);
       min-width: 235px;
       max-height: calc(100vh - 180px);
       overflow-y: auto;
+    }
+    .layer-control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .btn-close-layers {
+      display: none;
+      background: #e2e8f0;
+      border: none;
+      border-radius: 5px;
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--qgis-dark);
+      cursor: pointer;
     }
     .layer-control h3 {
       font-size: 0.7rem; text-transform: uppercase; color: #64748b;
@@ -212,17 +265,16 @@
     }
     .layer-item {
       display: flex; align-items: center; gap: 7px;
-      margin-bottom: 5px; cursor: pointer; user-select: none;
+      margin-bottom: 6px; cursor: pointer; user-select: none;
     }
     .layer-item:last-child { margin-bottom: 0; }
-    .layer-item input { accent-color: var(--qgis-green); cursor: pointer; }
+    .layer-item input { accent-color: var(--qgis-green); cursor: pointer; width: 15px; height: 15px; }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--qgis-green); display: inline-block; }
     .legend-heat { width: 12px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #93b023, #eab308, #dc2626); display: inline-block; }
     .legend-choropleth { width: 12px; height: 10px; border-radius: 2px; background: rgba(88, 150, 50, 0.45); border: 1px solid #589632; display: inline-block; }
     .legend-line-uf { width: 14px; height: 2.5px; background: #334155; display: inline-block; }
     .legend-line-mun { width: 14px; height: 1.5px; background: #94a3b8; display: inline-block; }
 
-    /* Tooltip rápido de Hover */
     .hover-tooltip {
       position: absolute;
       pointer-events: none;
@@ -241,10 +293,113 @@
     .popup-count { font-size: 0.85rem; font-weight: 700; color: var(--qgis-green); margin-bottom: 8px; }
     .popup-detail { font-size: 0.78rem; color: #334155; line-height: 1.45; }
 
+    /* =====================================================================
+       RESPONSIVIDADE MOBILE (<= 768px) — ZERO SOBREPOSIÇÃO
+       ===================================================================== */
     @media (max-width: 768px) {
-      .sidebar { width: calc(100% - 24px); left: 12px; top: 12px; max-height: 36vh; }
-      .search-box { left: 12px; top: calc(36vh + 20px); width: calc(100% - 64px); }
-      .layer-control { bottom: 24px; right: 10px; padding: 8px 10px; font-size: 0.72rem; min-width: 190px; }
+      /* 1. Barra superior flexível ocupando de borda a borda com espaçamento garantido */
+      .top-bar {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        gap: 8px;
+      }
+
+      .btn-mobile-layers {
+        display: inline-flex;
+      }
+
+      /* 2. Painel de camadas vira um modal retrátil abaixo da top-bar */
+      .layer-control {
+        display: none;
+        top: 60px;
+        bottom: auto;
+        right: 12px;
+        left: 12px;
+        min-width: auto;
+        max-height: 60vh;
+        z-index: 18;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      }
+      .layer-control.open {
+        display: block;
+      }
+      .btn-close-layers {
+        display: inline-block;
+      }
+      .layer-item {
+        padding: 3px 0;
+      }
+
+      /* 3. Controles do MapLibre posicionados abaixo da top-bar */
+      .maplibregl-ctrl-top-right {
+        top: 60px !important;
+        right: 4px !important;
+      }
+      .maplibregl-ctrl-bottom-left {
+        bottom: auto !important;
+        top: 60px !important;
+        left: 4px !important;
+      }
+
+      /* 4. Sidebar vira Bottom Sheet recolhível */
+      .sidebar {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        border-radius: 18px 18px 0 0;
+        border-top: 4px solid var(--qgis-green);
+        padding: 8px 16px 16px;
+        max-height: 215px;
+        overflow: hidden;
+        box-shadow: 0 -6px 24px rgba(0,0,0,0.22);
+      }
+      .sidebar.expanded {
+        max-height: 78vh;
+        overflow-y: auto;
+      }
+
+      .mobile-sheet-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 6px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .drag-pill {
+        width: 38px;
+        height: 4px;
+        background: #cbd5e1;
+        border-radius: 999px;
+        margin-bottom: 4px;
+      }
+      .toggle-sheet-text {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--qgis-green);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .header { margin-bottom: 6px; }
+      .header h1 { font-size: 1.05rem; }
+      .subtitle { display: none; }
+
+      .cta-box {
+        padding: 7px 10px;
+        margin-bottom: 10px;
+      }
+      .cta-text { display: none; }
+      .btn-cta { padding: 8px 10px; font-size: 0.8rem; }
+
+      .kpi-grid { margin-bottom: 12px; gap: 6px; }
+      .kpi-card { padding: 6px 4px; }
+      .kpi-val { font-size: 1.15rem; }
+      .kpi-label { font-size: 0.64rem; }
     }
   </style>
 </head>
@@ -253,17 +408,28 @@
 <div id="map"></div>
 <div id="hover-tooltip" class="hover-tooltip"></div>
 
-<!-- Barra de Busca de Municípios -->
-<div class="search-box">
-  <div class="search-input-wrap">
-    <span>&#128269;</span>
-    <input type="text" id="search-input" placeholder="Buscar município mapeado..." autocomplete="off" />
+<!-- Barra Superior Unificada (Busca + Botão Camadas no Mobile) -->
+<div class="top-bar">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>&#128269;</span>
+      <input type="text" id="search-input" placeholder="Buscar município..." autocomplete="off" />
+    </div>
+    <div id="search-results" class="search-results"></div>
   </div>
-  <div id="search-results" class="search-results"></div>
+
+  <button class="btn-mobile-layers" onclick="toggleMobileLayers()">
+    &#128506; Camadas
+  </button>
 </div>
 
-<!-- Painel Lateral de Estatísticas -->
-<aside class="sidebar">
+<!-- Painel Lateral (Desktop) / Bottom Sheet (Mobile) -->
+<aside class="sidebar" id="sidebar">
+  <div class="mobile-sheet-header" onclick="toggleMobileSidebar()">
+    <div class="drag-pill"></div>
+    <span class="toggle-sheet-text" id="toggle-sheet-label">&#9650; Ver Gráficos, Filtros e Downloads</span>
+  </div>
+
   <div class="header">
     <h1>Censo QGIS Brasil</h1>
     <span class="badge-live"><span class="dot"></span> AO VIVO</span>
@@ -294,7 +460,6 @@
     </div>
   </div>
 
-  <!-- Indicador de Filtro Ativo -->
   <div id="filter-banner" class="filter-banner">
     <span id="filter-label">Filtro ativo</span>
     <button onclick="limparFiltro()">Limpar</button>
@@ -302,31 +467,31 @@
 
   <div class="section-title">
     Top Estados (UF)
-    <span class="section-hint">clique para filtrar</span>
+    <span class="section-hint">toque para filtrar</span>
   </div>
   <div id="chart-uf">Carregando dados...</div>
 
   <div class="section-title">
     Sistema Operacional
-    <span class="section-hint">clique para filtrar</span>
+    <span class="section-hint">toque para filtrar</span>
   </div>
   <div id="chart-so">-</div>
 
   <div class="section-title">
     Principais Áreas Temáticas
-    <span class="section-hint">clique para filtrar</span>
+    <span class="section-hint">toque para filtrar</span>
   </div>
   <div id="chart-areas">-</div>
 
   <div class="section-title">Dados Abertos e Exportação</div>
   <div class="download-grid">
-    <button class="btn-download" id="btn-dl-geojson" onclick="baixarGeoJSON()" disabled title="Baixar camada espacial GeoJSON">
+    <button class="btn-download" id="btn-dl-geojson" onclick="baixarGeoJSON()" disabled>
       &#11015; GeoJSON
     </button>
-    <button class="btn-download" id="btn-dl-csv" onclick="baixarCSV()" disabled title="Baixar tabela CSV">
+    <button class="btn-download" id="btn-dl-csv" onclick="baixarCSV()" disabled>
       &#11015; CSV
     </button>
-    <button class="btn-download" id="btn-dl-png" onclick="baixarPNG()" title="Salvar imagem PNG do mapa atual">
+    <button class="btn-download" id="btn-dl-png" onclick="baixarPNG()">
       &#128247; PNG
     </button>
   </div>
@@ -338,8 +503,11 @@
 </aside>
 
 <!-- Controle de Camadas Temáticas e Mapas Base -->
-<div class="layer-control">
-  <h3>Visualização dos Dados</h3>
+<div class="layer-control" id="layer-control">
+  <div class="layer-control-header">
+    <h3 style="margin-bottom:0;">Visualização dos Dados</h3>
+    <button class="btn-close-layers" onclick="toggleMobileLayers()">Fechar &#10005;</button>
+  </div>
   <label class="layer-item">
     <input type="checkbox" id="chk-censo" checked onchange="alternarCamada('censo', this.checked)" />
     <span class="legend-dot"></span> Círculos Proporcionais
@@ -396,13 +564,26 @@
   const IBGE_UF_GEOJSON = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF';
   const IBGE_MUN_GEOJSON = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=municipio';
 
-  // Tabela de Código IBGE da UF -> Sigla para o Mapa Coroplético
   const COD_PARA_UF = {
     '11':'RO','12':'AC','13':'AM','14':'RR','15':'PA','16':'AP','17':'TO',
     '21':'MA','22':'PI','23':'CE','24':'RN','25':'PB','26':'PE','27':'AL','28':'SE','29':'BA',
     '31':'MG','32':'ES','33':'RJ','35':'SP','41':'PR','42':'SC','43':'RS',
     '50':'MS','51':'MT','52':'GO','53':'DF'
   };
+
+  function toggleMobileSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const label = document.getElementById('toggle-sheet-label');
+    const expanded = sidebar.classList.toggle('expanded');
+    label.innerHTML = expanded
+      ? '&#9660; Recolher Painel e Ver Mapa'
+      : '&#9650; Ver Gráficos, Filtros e Downloads';
+  }
+
+  function toggleMobileLayers() {
+    const lc = document.getElementById('layer-control');
+    lc.classList.toggle('open');
+  }
 
   const estiloMapa = {
     version: 8,
@@ -458,25 +639,24 @@
     ]
   };
 
-  // preserveDrawingBuffer: true habilita a exportação da imagem PNG do mapa
+  const isMobile = window.innerWidth <= 768;
+
   const map = new maplibregl.Map({
     container: 'map',
     style: estiloMapa,
-    center: [-52.5, -14.5],
-    zoom: 3.8,
+    center: isMobile ? [-53.0, -16.5] : [-52.5, -14.5],
+    zoom: isMobile ? 3.2 : 3.8,
     preserveDrawingBuffer: true
   });
 
-  // Controles de Navegação, Tela Cheia, GPS e Escala
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
   map.addControl(new maplibregl.FullscreenControl(), 'top-right');
   map.addControl(new maplibregl.GeolocateControl({
     positionOptions: { enableHighAccuracy: true },
     trackUserLocation: false
   }), 'top-right');
-  map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-left');
+  map.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: 'metric' }), 'bottom-left');
 
-  // Botão Personalizado: Visão Geral do Brasil
   class ResetViewControl {
     onAdd(mapInstance) {
       this._btn = document.createElement('button');
@@ -485,7 +665,15 @@
       this._btn.title = 'Visão Geral do Brasil';
       this._btn.innerHTML = '&#127463;&#127479;';
       this._btn.style.fontSize = '15px';
-      this._btn.onclick = () => mapInstance.flyTo({ center: [-52.5, -14.5], zoom: 3.8, pitch: 0, bearing: 0 });
+      this._btn.onclick = () => {
+        const mob = window.innerWidth <= 768;
+        mapInstance.flyTo({
+          center: mob ? [-53.0, -16.5] : [-52.5, -14.5],
+          zoom: mob ? 3.2 : 3.8,
+          pitch: 0,
+          bearing: 0
+        });
+      };
       this._container = document.createElement('div');
       this._container.className = 'maplibregl-ctrl maplibregl-ctrl-group';
       this._container.appendChild(this._btn);
@@ -499,7 +687,7 @@
   let dadosGeoJSONAtual = null;
   let malhaEstadosGeoJSON = null;
   let hoveredMunId = null;
-  let filtroAtivo = null; // { tipo: 'uf' | 'so' | 'area', valor: string }
+  let filtroAtivo = null;
 
   async function carregarMalhaIBGE(sourceId, url, salvarEmEstados = false) {
     try {
@@ -517,7 +705,6 @@
     }
   }
 
-  // Injeta a contagem de respostas por UF nos polígonos dos estados (Mapa Coroplético)
   function atualizarCoropleticoEstados() {
     if (!malhaEstadosGeoJSON || !map.getSource('malha-estados')) return;
     const porUF = (dadosGeoJSONAtual && dadosGeoJSONAtual.metadata && dadosGeoJSONAtual.metadata.por_uf) || {};
@@ -539,7 +726,6 @@
   }
 
   map.on('load', () => {
-    // 1. Limites Municipais (IBGE)
     map.addSource('malha-municipios', {
       type: 'geojson',
       data: { type: 'FeatureCollection', features: [] }
@@ -556,7 +742,6 @@
       }
     });
 
-    // 2. Polígonos e Limites Estaduais (IBGE - Coroplético)
     map.addSource('malha-estados', {
       type: 'geojson',
       data: { type: 'FeatureCollection', features: [] }
@@ -586,14 +771,12 @@
       }
     });
 
-    // 3. Fonte Principal do Censo QGIS Brasil (generateId habilita hover state)
     map.addSource('censo-qgis', {
       type: 'geojson',
       generateId: true,
       data: { type: 'FeatureCollection', features: [] }
     });
 
-    // 3A. Camada de Mapa de Calor (Heatmap)
     map.addLayer({
       id: 'censo-heatmap',
       type: 'heatmap',
@@ -616,7 +799,6 @@
       }
     });
 
-    // 3B. Camada de Círculos Proporcionais (com destaque de Hover)
     map.addLayer({
       id: 'censo-circles',
       type: 'circle',
@@ -640,7 +822,6 @@
       }
     });
 
-    // 3C. Rótulo numérico dentro dos círculos >= 2 respostas
     map.addLayer({
       id: 'censo-labels',
       type: 'symbol',
@@ -654,15 +835,14 @@
       paint: { 'text-color': '#ffffff' }
     });
 
-    // Pop-up detalhado ao clicar no município
     map.on('click', 'censo-circles', (e) => {
       const f = e.features[0];
       abrirPopupMunicipio(f.geometry.coordinates.slice(), f.properties);
     });
 
-    // Hover interativo nos círculos + Tooltip flutuante
     const tooltip = document.getElementById('hover-tooltip');
     map.on('mousemove', 'censo-circles', (e) => {
+      if (window.innerWidth <= 768) return;
       map.getCanvas().style.cursor = 'pointer';
       if (e.features.length > 0) {
         if (hoveredMunId !== null) {
@@ -688,7 +868,6 @@
       }
     });
 
-    // Fallback automático caso o OSM seja bloqueado ao abrir via file://
     map.on('error', (e) => {
       if (e && e.sourceId === 'basemap-osm' && e.error && e.error.status === 403) {
         const radioClaro = document.querySelector('input[name="basemap"][value="claro"]');
@@ -716,7 +895,6 @@
     new maplibregl.Popup().setLngLat(coords).setHTML(html).addTo(map);
   }
 
-  // Busca de Municípios com Autocomplete
   const searchInput = document.getElementById('search-input');
   const searchResults = document.getElementById('search-results');
 
@@ -728,10 +906,7 @@
     }
 
     const matches = dadosGeoJSONAtual.features
-      .filter(f => {
-        const nome = `${f.properties.nm_mun} ${f.properties.uf}`.toLowerCase();
-        return nome.includes(termo);
-      })
+      .filter(f => `${f.properties.nm_mun} ${f.properties.uf}`.toLowerCase().includes(termo))
       .slice(0, 8);
 
     if (!matches.length) {
@@ -752,6 +927,9 @@
       el.onclick = () => {
         const feat = matches[Number(el.getAttribute('data-idx'))];
         const coords = feat.geometry.coordinates.slice();
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar.classList.contains('expanded')) toggleMobileSidebar();
+
         map.flyTo({ center: coords, zoom: 8.5 });
         abrirPopupMunicipio(coords, feat.properties);
         searchResults.style.display = 'none';
@@ -761,14 +939,12 @@
   });
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.search-box')) searchResults.style.display = 'none';
+    if (!e.target.closest('.top-bar')) searchResults.style.display = 'none';
   });
 
-  // Filtros Interativos ao clicar nas barras do painel
   function aplicarFiltro(tipo, valor) {
     if (!dadosGeoJSONAtual || !mapaPronto) return;
 
-    // Se clicar novamente no mesmo filtro, desativa
     if (filtroAtivo && filtroAtivo.tipo === tipo && filtroAtivo.valor === valor) {
       limparFiltro();
       return;
@@ -789,6 +965,11 @@
     document.getElementById('filter-label').textContent = `Filtro: ${valor} (${filtradas.length} mun.)`;
     banner.style.display = 'flex';
     atualizarDestaqueBarras();
+
+    const sidebar = document.getElementById('sidebar');
+    if (window.innerWidth <= 768 && sidebar.classList.contains('expanded')) {
+      toggleMobileSidebar();
+    }
   }
 
   function limparFiltro() {
@@ -863,7 +1044,6 @@
     atualizarDestaqueBarras();
   }
 
-  // Exportações (GeoJSON, CSV e PNG)
   function dispararDownload(conteudo, nomeArquivo, tipoMime) {
     const blob = new Blob([conteudo], { type: tipoMime });
     const url = URL.createObjectURL(blob);
@@ -955,7 +1135,7 @@
     }
   }
 
-  setInterval(carregarDados, 60000);
+  setInterval(carregarDados, 120000);
 </script>
 
 </body>
