@@ -23,7 +23,7 @@
       position: absolute;
       top: 16px;
       left: 16px;
-      width: 340px;
+      width: 345px;
       max-height: calc(100vh - 32px);
       background: var(--bg-panel);
       border-radius: 12px;
@@ -34,7 +34,7 @@
       border-top: 5px solid var(--qgis-green);
     }
 
-    .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .header h1 { font-size: 1.15rem; color: var(--qgis-dark); font-weight: 700; }
     .badge-live {
       display: inline-flex; align-items: center; gap: 6px;
@@ -51,9 +51,41 @@
       100% { opacity: 1; transform: scale(1); }
     }
 
-    .subtitle { font-size: 0.82rem; color: #475569; margin-bottom: 16px; line-height: 1.4; }
+    .subtitle { font-size: 0.82rem; color: #475569; margin-bottom: 14px; line-height: 1.4; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    /* Chamada para ação (CTA) do Formulário */
+    .cta-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .cta-text {
+      font-size: 0.8rem;
+      color: #14532d;
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .btn-cta {
+      display: block;
+      width: 100%;
+      background: var(--qgis-green);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 7px;
+      transition: background 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 2px 6px rgba(88, 150, 50, 0.3);
+    }
+    .btn-cta:hover { background: #467a26; }
+    .btn-cta:active { transform: scale(0.99); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
     .kpi-card {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
       padding: 10px 8px; text-align: center;
@@ -73,8 +105,39 @@
     .bar-bg { width: 100%; height: 7px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--qgis-green), var(--qgis-light)); border-radius: 4px; }
 
+    /* Seção de Download de Dados Abertos */
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #f1f5f9;
+      color: var(--qgis-dark);
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-download:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+    .btn-download:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     .footer-info {
-      margin-top: 16px; padding-top: 10px; border-top: 1px solid #e2e8f0;
+      margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0;
       display: flex; justify-content: space-between; align-items: center;
       font-size: 0.72rem; color: #64748b;
     }
@@ -84,7 +147,7 @@
     }
     .btn-refresh:hover { background: #467a26; }
 
-    /* Controle de Camadas */
+    /* Controle de Camadas e Basemaps */
     .layer-control {
       position: absolute;
       bottom: 28px;
@@ -92,17 +155,23 @@
       background: var(--bg-panel);
       padding: 12px 14px;
       border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.22);
       z-index: 10;
       font-size: 0.8rem;
       color: var(--qgis-dark);
+      min-width: 225px;
     }
     .layer-control h3 {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       color: #64748b;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       letter-spacing: 0.04em;
+    }
+    .layer-control h3.basemap-heading {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
     }
     .layer-item {
       display: flex;
@@ -124,8 +193,8 @@
     .popup-detail { font-size: 0.78rem; color: #334155; line-height: 1.45; }
 
     @media (max-width: 640px) {
-      .sidebar { width: calc(100% - 24px); left: 12px; top: 12px; max-height: 40vh; }
-      .layer-control { bottom: 24px; right: 10px; padding: 8px 10px; font-size: 0.75rem; }
+      .sidebar { width: calc(100% - 24px); left: 12px; top: 12px; max-height: 44vh; }
+      .layer-control { bottom: 24px; right: 10px; padding: 8px 10px; font-size: 0.74rem; min-width: 190px; }
     }
   </style>
 </head>
@@ -142,6 +211,14 @@
   <p class="subtitle">
     Distribuição geográfica anônima dos respondentes do Censo Nacional de Usuários QGIS Brasil.
   </p>
+
+  <!-- Chamada para participar do Censo -->
+  <div class="cta-box">
+    <div class="cta-text">Ainda não colocou seu município no mapa?</div>
+    <a href="https://tally.so/r/ArLEON" target="_blank" rel="noopener noreferrer" class="btn-cta">
+      Participar do Censo QGIS Brasil &rarr;
+    </a>
+  </div>
 
   <div class="kpi-grid">
     <div class="kpi-card">
@@ -167,15 +244,26 @@
   <div class="section-title">Principais Áreas Temáticas</div>
   <div id="chart-areas">-</div>
 
+  <!-- Download dos Dados Anonimizados -->
+  <div class="section-title">Dados Abertos (Anonimizados)</div>
+  <div class="download-grid">
+    <button class="btn-download" id="btn-dl-geojson" onclick="baixarGeoJSON()" disabled>
+      &#11015; GeoJSON (QGIS)
+    </button>
+    <button class="btn-download" id="btn-dl-csv" onclick="baixarCSV()" disabled>
+      &#11015; Tabela CSV
+    </button>
+  </div>
+
   <div class="footer-info">
     <span id="last-update">Atualizando...</span>
     <button class="btn-refresh" onclick="carregarDados()">Atualizar</button>
   </div>
 </aside>
 
-<!-- Controle de Camadas Vetoriais (IBGE + Censo) -->
+<!-- Controle de Camadas Vetoriais e Mapas Base -->
 <div class="layer-control">
-  <h3>Camadas do Mapa</h3>
+  <h3>Camadas Temáticas</h3>
   <label class="layer-item">
     <input type="checkbox" id="chk-censo" checked onchange="alternarCamada('censo', this.checked)" />
     <span class="legend-dot"></span> Usuários por Município
@@ -188,6 +276,28 @@
     <input type="checkbox" id="chk-mun" checked onchange="alternarCamada('mun', this.checked)" />
     <span class="legend-line-mun"></span> Limite dos Municípios (Zoom &ge; 6)
   </label>
+
+  <h3 class="basemap-heading">Mapa Base (Fundo)</h3>
+  <label class="layer-item">
+    <input type="radio" name="basemap" value="positron" checked onchange="trocarBasemap(this.value)" />
+    Claro Minimalista (CARTO)
+  </label>
+  <label class="layer-item">
+    <input type="radio" name="basemap" value="osm" onchange="trocarBasemap(this.value)" />
+    OpenStreetMap (OSM)
+  </label>
+  <label class="layer-item">
+    <input type="radio" name="basemap" value="satelite" onchange="trocarBasemap(this.value)" />
+    Imagem de Satélite (Esri)
+  </label>
+  <label class="layer-item">
+    <input type="radio" name="basemap" value="topo" onchange="trocarBasemap(this.value)" />
+    Topográfico (OpenTopoMap)
+  </label>
+  <label class="layer-item">
+    <input type="radio" name="basemap" value="dark" onchange="trocarBasemap(this.value)" />
+    Modo Escuro (CARTO Dark)
+  </label>
 </div>
 
 <script>
@@ -196,9 +306,63 @@
   const IBGE_UF_GEOJSON = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF';
   const IBGE_MUN_GEOJSON = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=municipio';
 
+  const estiloMapa = {
+    version: 8,
+    glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
+    sources: {
+      'basemap-positron': {
+        type: 'raster',
+        tiles: [
+          'https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png',
+          'https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png',
+          'https://c.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}@2x.png'
+        ],
+        tileSize: 256,
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
+      },
+      'basemap-osm': {
+        type: 'raster',
+        tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+        tileSize: 256,
+        attribution: '&copy; Colaboradores do OpenStreetMap'
+      },
+      'basemap-satelite': {
+        type: 'raster',
+        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+        tileSize: 256,
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics'
+      },
+      'basemap-topo': {
+        type: 'raster',
+        tiles: [
+          'https://a.tile.opentopomap.org/{z}/{x}/{y}.png',
+          'https://b.tile.opentopomap.org/{z}/{x}/{y}.png'
+        ],
+        tileSize: 256,
+        attribution: 'Dados: &copy; OpenStreetMap, SRTM | Estilo: &copy; OpenTopoMap (CC-BY-SA)'
+      },
+      'basemap-dark': {
+        type: 'raster',
+        tiles: [
+          'https://a.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}@2x.png',
+          'https://b.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}@2x.png'
+        ],
+        tileSize: 256,
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
+      }
+    },
+    layers: [
+      { id: 'layer-positron', type: 'raster', source: 'basemap-positron', layout: { visibility: 'visible' } },
+      { id: 'layer-osm',      type: 'raster', source: 'basemap-osm',      layout: { visibility: 'none' } },
+      { id: 'layer-satelite', type: 'raster', source: 'basemap-satelite', layout: { visibility: 'none' } },
+      { id: 'layer-topo',     type: 'raster', source: 'basemap-topo',     layout: { visibility: 'none' } },
+      { id: 'layer-dark',     type: 'raster', source: 'basemap-dark',     layout: { visibility: 'none' } }
+    ]
+  };
+
   const map = new maplibregl.Map({
     container: 'map',
-    style: 'https://basemaps.cartocdn.com/gl/positron-nolabels-gl-style/style.json',
+    style: estiloMapa,
     center: [-52.5, -14.5],
     zoom: 3.8
   });
@@ -206,6 +370,7 @@
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
 
   let mapaPronto = false;
+  let dadosGeoJSONAtual = null;
 
   async function carregarMalhaIBGE(sourceId, url) {
     try {
@@ -221,7 +386,6 @@
   }
 
   map.on('load', () => {
-    // 1. Limites Municipais (IBGE) - visível a partir do zoom 5.5
     map.addSource('malha-municipios', {
       type: 'geojson',
       data: { type: 'FeatureCollection', features: [] }
@@ -239,11 +403,10 @@
           5.5, 0.4,
           9, 1.1
         ],
-        'line-opacity': 0.65
+        'line-opacity': 0.7
       }
     });
 
-    // 2. Limites Estaduais (IBGE) - visível em todos os níveis de zoom
     map.addSource('malha-estados', {
       type: 'geojson',
       data: { type: 'FeatureCollection', features: [] }
@@ -274,7 +437,6 @@
       }
     });
 
-    // 3. Dados do Censo QGIS Brasil (Círculos Proporcionais)
     map.addSource('censo-qgis', {
       type: 'geojson',
       data: { type: 'FeatureCollection', features: [] }
@@ -312,14 +474,13 @@
       layout: {
         'text-field': ['to-string', ['get', 'total_usuarios']],
         'text-size': 11,
-        'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold']
+        'text-font': ['Noto Sans Bold', 'Open Sans Bold', 'Arial Unicode MS Bold']
       },
       paint: {
         'text-color': '#ffffff'
       }
     });
 
-    // Pop-up ao clicar no círculo do município
     map.on('click', 'censo-circles', (e) => {
       const props = e.features[0].properties;
       const coords = e.features[0].geometry.coordinates.slice();
@@ -348,6 +509,17 @@
     carregarMalhaIBGE('malha-estados', IBGE_UF_GEOJSON);
     carregarMalhaIBGE('malha-municipios', IBGE_MUN_GEOJSON);
   });
+
+  function trocarBasemap(selecionado) {
+    const basemaps = ['positron', 'osm', 'satelite', 'topo', 'dark'];
+    basemaps.forEach(bm => {
+      map.setLayoutProperty(`layer-${bm}`, 'visibility', bm === selecionado ? 'visible' : 'none');
+    });
+
+    const fundoEscuro = (selecionado === 'satelite' || selecionado === 'dark');
+    map.setPaintProperty('estados-outline', 'line-color', fundoEscuro ? '#f8fafc' : '#334155');
+    map.setPaintProperty('municipios-outline', 'line-color', fundoEscuro ? '#cbd5e1' : '#94a3b8');
+  }
 
   function alternarCamada(grupo, visivel) {
     const vis = visivel ? 'visible' : 'none';
@@ -384,6 +556,52 @@
     }).join('');
   }
 
+  function dispararDownload(conteudo, nomeArquivo, tipoMime) {
+    const blob = new Blob([conteudo], { type: tipoMime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nomeArquivo;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function baixarGeoJSON() {
+    if (!dadosGeoJSONAtual) return;
+    const dataStr = new Date().toISOString().slice(0, 10);
+    const jsonFormatado = JSON.stringify(dadosGeoJSONAtual, null, 2);
+    dispararDownload(jsonFormatado, `censo_qgis_brasil_${dataStr}.geojson`, 'application/geo+json;charset=utf-8');
+  }
+
+  function baixarCSV() {
+    if (!dadosGeoJSONAtual || !Array.isArray(dadosGeoJSONAtual.features)) return;
+    const dataStr = new Date().toISOString().slice(0, 10);
+    const cabecalho = ['cd_mun', 'nm_mun', 'uf', 'longitude', 'latitude', 'total_usuarios', 'top_areas', 'top_setor', 'top_so'];
+
+    const linhas = dadosGeoJSONAtual.features.map(f => {
+      const p = f.properties || {};
+      const coords = (f.geometry && f.geometry.coordinates) || ['', ''];
+      const valores = [
+        p.cd_mun || '',
+        p.nm_mun || '',
+        p.uf || '',
+        coords[0],
+        coords[1],
+        p.total_usuarios ?? 0,
+        p.top_areas || '',
+        p.top_setor || '',
+        p.top_so || ''
+      ];
+      return valores.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';');
+    });
+
+    // Adiciona BOM UTF-8 (\uFEFF) para acentuação perfeita no Excel
+    const csvCompleto = '\uFEFF' + [cabecalho.join(';'), ...linhas].join('\n');
+    dispararDownload(csvCompleto, `censo_qgis_brasil_${dataStr}.csv`, 'text/csv;charset=utf-8');
+  }
+
   async function carregarDados() {
     if (!API_URL || API_URL.includes('COLE_SUA_URL')) {
       document.getElementById('last-update').textContent = 'Configure a API_URL no código';
@@ -399,6 +617,10 @@
         document.getElementById('last-update').textContent = 'Erro: ' + geojson.erro;
         return;
       }
+
+      dadosGeoJSONAtual = geojson;
+      document.getElementById('btn-dl-geojson').disabled = false;
+      document.getElementById('btn-dl-csv').disabled = false;
 
       if (mapaPronto && map.getSource('censo-qgis')) {
         map.getSource('censo-qgis').setData(geojson);
