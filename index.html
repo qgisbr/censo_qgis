@@ -278,14 +278,27 @@
     .hover-tooltip {
       position: absolute;
       pointer-events: none;
-      background: rgba(15, 23, 42, 0.9);
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.76rem;
+      background: #0f172a;
+      padding: 9px 12px;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      width: max-content;
+      max-width: min(280px, calc(100% - 16px));
+      overflow-wrap: anywhere;
+      line-height: 1.35;
       z-index: 20;
       display: none;
       box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .hover-tooltip-title {
+      display: block;
+      color: #fff;
+      font-size: 0.875rem;
+    }
+    .hover-tooltip-detail {
+      margin-top: 3px;
+      color: #e2e8f0;
+      font-size: 0.8125rem;
     }
 
     .maplibregl-popup-content { border-radius: 10px; padding: 14px; max-width: 280px; }
@@ -571,6 +584,18 @@
     '50':'MS','51':'MT','52':'GO','53':'DF'
   };
 
+  const NOMES_UF = {
+    AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará',
+    DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão',
+    MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará',
+    PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro',
+    RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima',
+    SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins'
+  };
+  const formatoPercentual = new Intl.NumberFormat('pt-BR', {
+    style: 'percent', maximumFractionDigits: 1
+  });
+
   function toggleMobileSidebar() {
     const sidebar = document.getElementById('sidebar');
     const label = document.getElementById('toggle-sheet-label');
@@ -686,7 +711,7 @@
   let mapaPronto = false;
   let dadosGeoJSONAtual = null;
   let malhaEstadosGeoJSON = null;
-  let hoveredMunId = null;
+  let feicaoDestacada = null;
   let filtroAtivo = null;
   let carregandoDados = false;
 
@@ -745,6 +770,7 @@
 
     map.addSource('malha-estados', {
       type: 'geojson',
+      promoteId: 'sigla_uf',
       data: { type: 'FeatureCollection', features: [] }
     });
     map.addLayer({
@@ -767,7 +793,11 @@
       source: 'malha-estados',
       paint: {
         'line-color': '#334155',
-        'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1.1, 7, 2.0],
+        'line-width': [
+          'interpolate', ['linear'], ['zoom'],
+          3, ['case', ['boolean', ['feature-state', 'hover'], false], 2.3, 1.1],
+          7, ['case', ['boolean', ['feature-state', 'hover'], false], 3.2, 2.0]
+        ],
         'line-opacity': 0.85
       }
     });
@@ -780,6 +810,7 @@
       }
     });
 
+    configurarInteracaoMapa();
     mapaPronto = true;
     carregarDados();
     carregarMalhaIBGE('malha-estados', IBGE_UF_GEOJSON, true);
@@ -856,46 +887,112 @@
       },
       paint: { 'text-color': '#ffffff' }
     });
+  }
 
-    map.on('click', 'censo-circles', (e) => {
-      const f = e.features[0];
-      abrirPopupMunicipio(f.geometry.coordinates.slice(), f.properties);
-    });
+  function feicaoInterativa(ponto) {
+    const layers = ['censo-circles', 'estados-fill'].filter(id => map.getLayer(id));
+    const feicoes = map.queryRenderedFeatures(ponto, { layers });
+    const municipio = feicoes.find(f => f.layer.id === 'censo-circles');
+    return municipio || feicoes.find(f => f.properties.sigla_uf);
+  }
 
+  function destacarFeicao(feicao) {
+    if (feicao && feicaoDestacada &&
+        feicao.source === feicaoDestacada.source && feicao.id === feicaoDestacada.id) return;
+
+    if (feicaoDestacada) map.removeFeatureState(feicaoDestacada, 'hover');
+    feicaoDestacada = null;
+
+    if (feicao && feicao.id != null) {
+      feicaoDestacada = { source: feicao.source, id: feicao.id };
+      map.setFeatureState(feicaoDestacada, { hover: true });
+    }
+  }
+
+  function resumoRespondentes(total) {
+    const totalNacional = dadosGeoJSONAtual?.metadata?.total_respostas || 0;
+    const respostas = `${total} ${total === 1 ? 'respondente' : 'respondentes'}`;
+    return totalNacional > 0
+      ? `${respostas} · ${formatoPercentual.format(total / totalNacional)} do total nacional`
+      : respostas;
+  }
+
+  function resumoEstado(props) {
+    const sigla = props.sigla_uf;
+    const titulo = `${NOMES_UF[sigla] || sigla} (${sigla})`;
+    const detalhe = resumoRespondentes(props.total_uf);
+    return { titulo, detalhe };
+  }
+
+  function esconderTooltipMapa() {
+    destacarFeicao(null);
+    document.getElementById('hover-tooltip').style.display = 'none';
+    map.getCanvas().style.cursor = '';
+  }
+
+  function posicaoTooltip(cursor, tamanho, limite) {
+    const margem = 8;
+    const distancia = 14;
+    const depois = cursor + distancia;
+    const antes = cursor - distancia - tamanho;
+    const maximo = limite - margem - tamanho;
+    return Math.max(margem, Math.min(depois <= maximo ? depois : antes, maximo));
+  }
+
+  function configurarInteracaoMapa() {
     const tooltip = document.getElementById('hover-tooltip');
-    map.on('mousemove', 'censo-circles', (e) => {
+    const tituloTooltip = document.createElement('strong');
+    tituloTooltip.className = 'hover-tooltip-title';
+    const detalheTooltip = document.createElement('div');
+    detalheTooltip.className = 'hover-tooltip-detail';
+    tooltip.replaceChildren(tituloTooltip, detalheTooltip);
+
+    map.on('mousemove', e => {
       if (window.innerWidth <= 768) return;
+      const feicao = feicaoInterativa(e.point);
+      if (!feicao || (feicao.layer.id === 'estados-fill' && !dadosGeoJSONAtual)) {
+        esconderTooltipMapa();
+        return;
+      }
+
+      destacarFeicao(feicao);
+      const p = feicao.properties;
+      const { titulo, detalhe } = feicao.layer.id === 'censo-circles'
+        ? { titulo: `${p.nm_mun} (${p.uf})`, detalhe: resumoRespondentes(p.total_usuarios) }
+        : resumoEstado(p);
+      tituloTooltip.textContent = titulo;
+      detalheTooltip.textContent = detalhe;
+      tooltip.style.display = 'block';
+      const larguraMapa = map.getContainer().clientWidth;
+      const alturaMapa = map.getContainer().clientHeight;
+      tooltip.style.left = `${posicaoTooltip(e.point.x, tooltip.offsetWidth, larguraMapa)}px`;
+      tooltip.style.top = `${posicaoTooltip(e.point.y, tooltip.offsetHeight, alturaMapa)}px`;
       map.getCanvas().style.cursor = 'pointer';
-      if (e.features.length > 0) {
-        if (hoveredMunId !== null) {
-          map.setFeatureState({ source: 'censo-qgis', id: hoveredMunId }, { hover: false });
-        }
-        hoveredMunId = e.features[0].id;
-        map.setFeatureState({ source: 'censo-qgis', id: hoveredMunId }, { hover: true });
-
-        const p = e.features[0].properties;
-        tooltip.style.display = 'block';
-        tooltip.style.left = `${e.point.x + 14}px`;
-        tooltip.style.top = `${e.point.y + 14}px`;
-        tooltip.innerHTML = `<strong>${p.nm_mun} (${p.uf})</strong> &bull; ${p.total_usuarios} resp.`;
-      }
     });
 
-    map.on('mouseleave', 'censo-circles', () => {
-      map.getCanvas().style.cursor = '';
-      tooltip.style.display = 'none';
-      if (hoveredMunId !== null) {
-        map.setFeatureState({ source: 'censo-qgis', id: hoveredMunId }, { hover: false });
-        hoveredMunId = null;
+    map.on('mouseout', esconderTooltipMapa);
+
+    map.on('click', e => {
+      const feicao = feicaoInterativa(e.point);
+      if (!feicao) return;
+      if (feicao.layer.id === 'censo-circles') {
+        abrirPopupMunicipio(feicao.geometry.coordinates.slice(), feicao.properties);
+      } else if (dadosGeoJSONAtual) {
+        const { titulo, detalhe } = resumoEstado(feicao.properties);
+        const conteudo = document.createElement('div');
+        const nome = document.createElement('div');
+        nome.className = 'popup-title';
+        nome.textContent = titulo;
+        conteudo.append(nome, detalhe);
+        new maplibregl.Popup().setLngLat(e.lngLat).setDOMContent(conteudo).addTo(map);
       }
     });
-
   }
 
   function abrirPopupMunicipio(coords, props) {
     const html = `
       <div class="popup-title">${props.nm_mun} (${props.uf})</div>
-      <div class="popup-count">${props.total_usuarios} ${props.total_usuarios > 1 ? 'respondentes' : 'respondente'}</div>
+      <div class="popup-count">${resumoRespondentes(props.total_usuarios)}</div>
       <div class="popup-detail">
         <strong>Principais áreas:</strong> ${props.top_areas}<br/>
         <strong>Setor:</strong> ${props.top_setor}<br/>
@@ -973,12 +1070,7 @@
     const source = map.getSource('censo-qgis');
     if (!source) return;
 
-    if (hoveredMunId !== null) {
-      map.removeFeatureState({ source: 'censo-qgis', id: hoveredMunId }, 'hover');
-      hoveredMunId = null;
-      document.getElementById('hover-tooltip').style.display = 'none';
-      map.getCanvas().style.cursor = '';
-    }
+    if (feicaoDestacada?.source === 'censo-qgis') esconderTooltipMapa();
 
     if (!filtroAtivo) {
       source.setData(dadosGeoJSONAtual);
@@ -1036,6 +1128,7 @@
 
   function alternarCamada(grupo, visivel) {
     const vis = visivel ? 'visible' : 'none';
+    if ((grupo === 'censo' || grupo === 'coropletico') && !visivel) esconderTooltipMapa();
     if (grupo === 'censo') {
       if (!map.getLayer('censo-circles')) return;
       map.setLayoutProperty('censo-circles', 'visibility', vis);
