@@ -19,6 +19,35 @@
 
     #map { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+    .map-loading {
+      position: absolute;
+      z-index: 14;
+      inset: 0 16px 0 361px;
+      display: grid;
+      place-items: center;
+      padding-inline: 16px;
+      pointer-events: none;
+    }
+    .map-loading[hidden] { display: none; }
+    .map-loading-card {
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      color: var(--qgis-dark);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .map-loading-card span {
+      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+    }
+    @media (max-width: 768px) {
+      .map-loading { inset: 48px 0 215px; }
+      body:has(.sidebar.expanded) .map-loading { inset: min(48px, 11vh) 0 78vh; }
+    }
+
     /* =====================================================================
        BARRA SUPERIOR DE BUSCA + BOTÃO CAMADAS (FLEXBOX SEM SOBREPOSIÇÃO)
        ===================================================================== */
@@ -434,6 +463,12 @@
 <body>
 
 <div id="map"></div>
+<div id="map-loading" class="map-loading" role="status" hidden>
+  <div class="map-loading-card">
+    <img src="./loading-qgis.svg" width="72" height="72" alt="" />
+    <span>Carregando dados do censo…</span>
+  </div>
+</div>
 <div id="hover-tooltip" class="hover-tooltip"></div>
 
 <!-- Barra Superior Unificada (Busca + Botão Camadas no Mobile) -->
@@ -1241,6 +1276,8 @@
   async function carregarDados() {
     if (!mapaPronto || carregandoDados) return;
     carregandoDados = true;
+    const indicador = document.getElementById('map-loading');
+    indicador.hidden = false;
     try {
       document.getElementById('last-update').textContent = 'Sincronizando...';
       const resp = await fetch(API_URL, { cache: 'no-store' });
@@ -1281,6 +1318,7 @@
       console.error(err);
     } finally {
       carregandoDados = false;
+      indicador.hidden = true;
     }
   }
 
