@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidade e Tratamento de Dados — Censo QGIS Brasil</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f8f4; color: #1f2937; font: 1rem/1.65 system-ui, sans-serif; }
+    main { max-width: 48rem; margin: 0 auto; padding: clamp(1.25rem, 5vw, 3rem); }
+    article { background: #fff; border: 1px solid #dce5d7; border-top: 4px solid #589632; border-radius: 12px; padding: clamp(1rem, 4vw, 2.5rem); }
+    nav { margin-bottom: 1rem; }
+    a { color: #365b20; text-underline-offset: 0.18em; }
+    h1 { margin: 0 0 1rem; color: #24441a; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; }
+    h2 { margin: 1.6rem 0 0.4rem; font-size: 1.15rem; line-height: 1.35; }
+    p { margin: 0 0 0.75rem; }
+    ul { padding-inline-start: 1.25rem; }
+    li + li { margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Navegação do Censo"><a href="./index.html">← Voltar ao mapa do censo</a></nav>
+    <article>
+      <h1>Política de Privacidade e Tratamento de Dados — Censo QGIS Brasil</h1>
+      <p>A comunidade QGIS Brasil está comprometida com a transparência e a segurança dos seus dados, conforme a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm">Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018)</a>.</p>
+
+      <h2>1. Quais dados coletamos?</h2>
+      <p>Coletamos dados de identificação básica (nome e e-mail) e dados de perfil (estado, município, área de atuação, tempo de uso do QGIS, sistema operacional e preferências de contato).</p>
+
+      <h2>2. Para que usamos seus dados?</h2>
+      <ul>
+        <li><strong>Nome e e-mail.</strong> Usamos esses dados para validação interna e, quando você autoriza, para contato sobre iniciativas da comunidade.</li>
+        <li><strong>Perfil e localização.</strong> Agregamos essas informações para gerar estatísticas e mapas interativos sem exibir registros individuais.</li>
+      </ul>
+
+      <h2>3. Como protegemos a sua privacidade?</h2>
+      <p>O painel público apresenta totais por município e estatísticas resumidas de perfil. Nome, e-mail e coordenadas exatas da residência ficam fora das visualizações e dos arquivos públicos. O acesso aos dados brutos é restrito à coordenação do projeto.</p>
+
+      <h2>4. Compartilhamento de dados</h2>
+      <p>Os dados agregados são públicos e podem ser baixados em CSV ou GeoJSON. Os dados brutos ficam em ambiente restrito, com apoio dos serviços usados para coletar e processar as respostas, como Tally e Google Sheets.</p>
+
+      <h2>5. Seus direitos</h2>
+      <p>Você pode solicitar, a qualquer momento, a revogação do consentimento ou a exclusão dos dados tratados com base nesse consentimento, observadas as hipóteses de conservação previstas na LGPD.</p>
+      <p><strong>E-mail para solicitações.</strong> qgisbrasil@gmail.com</p>
+
+      <h2>6. Consentimento</h2>
+      <p>Ao marcar a caixa de consentimento no formulário, você declara que leu e compreendeu esta política e concorda com o tratamento dos seus dados para as finalidades descritas acima.</p>
+    </article>
+  </main>
+</body>
+</html>
