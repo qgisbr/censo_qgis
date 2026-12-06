@@ -158,6 +158,21 @@
     }
     .btn-cta:hover { background: #467a26; }
 
+    .link-historico {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 7px 4px;
+      font-size: 0.76rem;
+      color: #783309;
+      text-underline-offset: 2px;
+    }
+    .link-historico:hover { color: #9a410b; }
+    .link-historico:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .kpi-card {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
@@ -508,6 +523,7 @@
       &#128247; PNG
     </button>
   </div>
+  <a href="./censo_2014.html" class="link-historico">Ver resultados do Censo 2014</a>
 
   <div class="footer-info">
     <span id="last-update">Atualizando...</span>
@@ -853,7 +869,10 @@
       id: 'censo-circles',
       type: 'circle',
       source: 'censo-qgis',
-      layout: { visibility: visibilidadeCirculos },
+      layout: {
+        visibility: visibilidadeCirculos,
+        'circle-sort-key': ['get', 'total_usuarios']
+      },
       paint: {
         'circle-color': [
           'interpolate', ['linear'], ['get', 'total_usuarios'],

@@ -1,0 +1,4358 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "total_respostas": 669,
+    "total_municipios": 224,
+    "total_ufs": 27,
+    "por_uf": {
+      "MS": 105,
+      "MG": 56,
+      "SP": 56,
+      "RS": 55,
+      "CE": 47,
+      "PA": 43,
+      "RJ": 40,
+      "BA": 32,
+      "PR": 32,
+      "SC": 28,
+      "MT": 22,
+      "DF": 20,
+      "GO": 17,
+      "PB": 14,
+      "MA": 13,
+      "RN": 12,
+      "PE": 11,
+      "RO": 10,
+      "AM": 8,
+      "ES": 8,
+      "PI": 8,
+      "RR": 6,
+      "SE": 6,
+      "TO": 6,
+      "AC": 5,
+      "AL": 4,
+      "AP": 4
+    },
+    "sistema_operacional": {
+      "Windows": 625,
+      "Linux": 110,
+      "Mac OS": 23
+    },
+    "areas_tematicas": {
+      "Acadêmico": 243,
+      "Meio Ambiente": 122,
+      "Gestão Territorial": 95,
+      "Outras áreas": 88,
+      "Pesquisa": 75,
+      "Desenvolvimento de Software": 15,
+      "ONG": 10,
+      "Energia": 6,
+      "Cartografia": 5,
+      "Agricultura": 3,
+      "Mineração": 3,
+      "Saneamento": 3,
+      "Geoprocessamento": 1
+    },
+    "vinculos": {},
+    "tempo_uso": {
+      "1 ano": 127,
+      "Menos de 1 ano": 124,
+      "2 anos": 122,
+      "Recém comecei": 111,
+      "Mais de 3 anos": 98,
+      "3 anos": 60,
+      "Tenho interesse em usar": 27
+    },
+    "atualizado_em": "2026-12-06",
+    "edicao": "1º Censo QGIS Brasil",
+    "periodo_respostas": {
+      "inicio": "2014-05-26",
+      "fim": "2025-09-09"
+    },
+    "respostas_por_ano": {
+      "2014": 583,
+      "2015": 30,
+      "2016": 14,
+      "2017": 12,
+      "2018": 24,
+      "2019": 2,
+      "2020": 2,
+      "2021": 1,
+      "2025": 1
+    },
+    "total_respostas_mapeadas": 668,
+    "respostas_sem_localizacao_confirmada": 1,
+    "fonte_das_coordenadas": "IBGE, Malha Municipal 2024 (BR_Municipios_2024), ponto na superfície em WGS 84",
+    "criterios": {
+      "unidade": "Uma linha do formulário histórico corresponde a uma resposta. Reenvios potenciais foram conservados.",
+      "localizacao": "Código IBGE conferido com nome e UF. Correspondência oficial única de nome e UF corrige código divergente. Código existente com UF correspondente pode identificar município com nome ausente ou inconsistente. Conflitos sem confirmação ficam apenas no total nacional.",
+      "areas": "Categorias recorrentes padronizadas. Demais respostas reunidas em Outras áreas.",
+      "sistema_operacional": "Seleção múltipla.",
+      "setor": "O formulário histórico não coletou setor em campo estruturado."
+    },
+    "registros_por_criterio_geografico": {
+      "codigo": 654,
+      "nome_uf": 10,
+      "revisar_nome": 4,
+      "indefinido": 1
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.537439,
+          -13.136193
+        ]
+      },
+      "properties": {
+        "cd_mun": "1100064",
+        "nm_mun": "Colorado do Oeste",
+        "uf": "RO",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.810125,
+          -11.862872
+        ]
+      },
+      "properties": {
+        "cd_mun": "1100189",
+        "nm_mun": "Pimenta Bueno",
+        "uf": "RO",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.994606,
+          -8.988166
+        ]
+      },
+      "properties": {
+        "cd_mun": "1100205",
+        "nm_mun": "Porto Velho",
+        "uf": "RO",
+        "total_usuarios": 6,
+        "top_areas": "Gestão Territorial (2); Meio Ambiente (2); Pesquisa (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (5); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -61.752447,
+          -11.741027
+        ]
+      },
+      "properties": {
+        "cd_mun": "1100288",
+        "nm_mun": "Rolim de Moura",
+        "uf": "RO",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Energia (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -72.733854,
+          -7.958135
+        ]
+      },
+      "properties": {
+        "cd_mun": "1200203",
+        "nm_mun": "Cruzeiro do Sul",
+        "uf": "AC",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Mac OS (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.159318,
+          -9.994385
+        ]
+      },
+      "properties": {
+        "cd_mun": "1200401",
+        "nm_mun": "Rio Branco",
+        "uf": "AC",
+        "total_usuarios": 3,
+        "top_areas": "Acadêmico (1); Gestão Territorial (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (3)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.370348,
+          -2.575493
+        ]
+      },
+      "properties": {
+        "cd_mun": "1302603",
+        "nm_mun": "Manaus",
+        "uf": "AM",
+        "total_usuarios": 8,
+        "top_areas": "Meio Ambiente (3); Acadêmico (2); Cartografia (1); Gestão Territorial (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (8)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.744283,
+          3.01752
+        ]
+      },
+      "properties": {
+        "cd_mun": "1400100",
+        "nm_mun": "Boa Vista",
+        "uf": "RR",
+        "total_usuarios": 6,
+        "top_areas": "Acadêmico (2); Meio Ambiente (2); Pesquisa (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (5); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.262612,
+          -6.31683
+        ]
+      },
+      "properties": {
+        "cd_mun": "1500602",
+        "nm_mun": "Altamira",
+        "uf": "PA",
+        "total_usuarios": 3,
+        "top_areas": "Acadêmico (2); ONG (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (3); Linux (1); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.391217,
+          -1.343255
+        ]
+      },
+      "properties": {
+        "cd_mun": "1500800",
+        "nm_mun": "Ananindeua",
+        "uf": "PA",
+        "total_usuarios": 4,
+        "top_areas": "Acadêmico (2); Agricultura (1); Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (4); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.502214,
+          -1.272657
+        ]
+      },
+      "properties": {
+        "cd_mun": "1501402",
+        "nm_mun": "Belém",
+        "uf": "PA",
+        "total_usuarios": 20,
+        "top_areas": "Meio Ambiente (5); Pesquisa (5); Acadêmico (4); Gestão Territorial (3); Desenvolvimento de Software (1); Mineração (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (18); Mac OS (2); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.771226,
+          -5.028501
+        ]
+      },
+      "properties": {
+        "cd_mun": "1501576",
+        "nm_mun": "Bom Jesus do Tocantins",
+        "uf": "PA",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.128244,
+          -1.188281
+        ]
+      },
+      "properties": {
+        "cd_mun": "1502202",
+        "nm_mun": "Capanema",
+        "uf": "PA",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.936884,
+          -1.264177
+        ]
+      },
+      "properties": {
+        "cd_mun": "1502400",
+        "nm_mun": "Castanhal",
+        "uf": "PA",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.975787,
+          -1.881102
+        ]
+      },
+      "properties": {
+        "cd_mun": "1502756",
+        "nm_mun": "Concórdia do Pará",
+        "uf": "PA",
+        "total_usuarios": 1,
+        "top_areas": "Agricultura (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -56.236678,
+          -2.646695
+        ]
+      },
+      "properties": {
+        "cd_mun": "1503903",
+        "nm_mun": "Juruti",
+        "uf": "PA",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.944474,
+          -5.524735
+        ]
+      },
+      "properties": {
+        "cd_mun": "1504208",
+        "nm_mun": "Marabá",
+        "uf": "PA",
+        "total_usuarios": 6,
+        "top_areas": "Gestão Territorial (4); Acadêmico (1); Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (6)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.761109,
+          0.07519
+        ]
+      },
+      "properties": {
+        "cd_mun": "1505106",
+        "nm_mun": "Óbidos",
+        "uf": "PA",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -50.429805,
+          -6.198719
+        ]
+      },
+      "properties": {
+        "cd_mun": "1505536",
+        "nm_mun": "Parauapebas",
+        "uf": "PA",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.536046,
+          -2.668762
+        ]
+      },
+      "properties": {
+        "cd_mun": "1506807",
+        "nm_mun": "Santarém",
+        "uf": "PA",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.259407,
+          -2.660119
+        ]
+      },
+      "properties": {
+        "cd_mun": "1508001",
+        "nm_mun": "Tomé-Açu",
+        "uf": "PA",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -50.953103,
+          0.571554
+        ]
+      },
+      "properties": {
+        "cd_mun": "1600303",
+        "nm_mun": "Macapá",
+        "uf": "AP",
+        "total_usuarios": 4,
+        "top_areas": "Gestão Territorial (2); Acadêmico (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (4); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.55255,
+          -10.552379
+        ]
+      },
+      "properties": {
+        "cd_mun": "1718204",
+        "nm_mun": "Porto Nacional",
+        "uf": "TO",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.111914,
+          -10.191685
+        ]
+      },
+      "properties": {
+        "cd_mun": "1721000",
+        "nm_mun": "Palmas",
+        "uf": "TO",
+        "total_usuarios": 5,
+        "top_areas": "Desenvolvimento de Software (2); Gestão Territorial (1); Meio Ambiente (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (5); Linux (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.113033,
+          -4.702721
+        ]
+      },
+      "properties": {
+        "cd_mun": "2100055",
+        "nm_mun": "Açailândia",
+        "uf": "MA",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.259947,
+          -8.287103
+        ]
+      },
+      "properties": {
+        "cd_mun": "2101400",
+        "nm_mun": "Balsas",
+        "uf": "MA",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.432964,
+          -3.772515
+        ]
+      },
+      "properties": {
+        "cd_mun": "2103208",
+        "nm_mun": "Chapadinha",
+        "uf": "MA",
+        "total_usuarios": 2,
+        "top_areas": "Meio Ambiente (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.576111,
+          -5.39056
+        ]
+      },
+      "properties": {
+        "cd_mun": "2105302",
+        "nm_mun": "Imperatriz",
+        "uf": "MA",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -44.272003,
+          -2.636265
+        ]
+      },
+      "properties": {
+        "cd_mun": "2111300",
+        "nm_mun": "São Luís",
+        "uf": "MA",
+        "total_usuarios": 8,
+        "top_areas": "Meio Ambiente (3); Pesquisa (2); Acadêmico (1); Energia (1); Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (8); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.699188,
+          -5.186369
+        ]
+      },
+      "properties": {
+        "cd_mun": "2211001",
+        "nm_mun": "Teresina",
+        "uf": "PI",
+        "total_usuarios": 8,
+        "top_areas": "Acadêmico (2); Meio Ambiente (2); Outras áreas (2); Gestão Territorial (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (8); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.550586,
+          -3.583896
+        ]
+      },
+      "properties": {
+        "cd_mun": "2300507",
+        "nm_mun": "Alcântaras",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.790161,
+          -2.967486
+        ]
+      },
+      "properties": {
+        "cd_mun": "2302602",
+        "nm_mun": "Camocim",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.245898,
+          -6.943876
+        ]
+      },
+      "properties": {
+        "cd_mun": "2302701",
+        "nm_mun": "Campos Sales",
+        "uf": "CE",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.790443,
+          -3.771589
+        ]
+      },
+      "properties": {
+        "cd_mun": "2303709",
+        "nm_mun": "Caucaia",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.667462,
+          -5.208947
+        ]
+      },
+      "properties": {
+        "cd_mun": "2304103",
+        "nm_mun": "Crateús",
+        "uf": "CE",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -39.482259,
+          -7.288703
+        ]
+      },
+      "properties": {
+        "cd_mun": "2304202",
+        "nm_mun": "Crato",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.528097,
+          -3.793328
+        ]
+      },
+      "properties": {
+        "cd_mun": "2304400",
+        "nm_mun": "Fortaleza",
+        "uf": "CE",
+        "total_usuarios": 25,
+        "top_areas": "Acadêmico (13); Gestão Territorial (4); Meio Ambiente (4); Outras áreas (2); Cartografia (1); Saneamento (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (24); Linux (5)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.775319,
+          -4.044538
+        ]
+      },
+      "properties": {
+        "cd_mun": "2304657",
+        "nm_mun": "Graça",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.462611,
+          -4.093959
+        ]
+      },
+      "properties": {
+        "cd_mun": "2305233",
+        "nm_mun": "Horizonte",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -39.282802,
+          -6.352788
+        ]
+      },
+      "properties": {
+        "cd_mun": "2305506",
+        "nm_mun": "Iguatu",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.510271,
+          -2.874709
+        ]
+      },
+      "properties": {
+        "cd_mun": "2307254",
+        "nm_mun": "Jijoca de Jericoacoara",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.096253,
+          -5.128058
+        ]
+      },
+      "properties": {
+        "cd_mun": "2307601",
+        "nm_mun": "Limoeiro do Norte",
+        "uf": "CE",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (2); Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.630903,
+          -3.88493
+        ]
+      },
+      "properties": {
+        "cd_mun": "2307650",
+        "nm_mun": "Maracanaú",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.596975,
+          -3.952647
+        ]
+      },
+      "properties": {
+        "cd_mun": "2309706",
+        "nm_mun": "Pacatuba",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -39.329943,
+          -5.186619
+        ]
+      },
+      "properties": {
+        "cd_mun": "2311405",
+        "nm_mun": "Quixeramobim",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.759302,
+          -4.263002
+        ]
+      },
+      "properties": {
+        "cd_mun": "2311603",
+        "nm_mun": "Redenção",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.043894,
+          -3.856544
+        ]
+      },
+      "properties": {
+        "cd_mun": "2312908",
+        "nm_mun": "Sobral",
+        "uf": "CE",
+        "total_usuarios": 4,
+        "top_areas": "Acadêmico (3); Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (4); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -36.636618,
+          -6.430338
+        ]
+      },
+      "properties": {
+        "cd_mun": "2400109",
+        "nm_mun": "Acari",
+        "uf": "RN",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.048572,
+          -5.021594
+        ]
+      },
+      "properties": {
+        "cd_mun": "2401107",
+        "nm_mun": "Areia Branca",
+        "uf": "RN",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -35.223911,
+          -5.917975
+        ]
+      },
+      "properties": {
+        "cd_mun": "2403251",
+        "nm_mun": "Parnamirim",
+        "uf": "RN",
+        "total_usuarios": 2,
+        "top_areas": "Meio Ambiente (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -35.269766,
+          -5.677804
+        ]
+      },
+      "properties": {
+        "cd_mun": "2403608",
+        "nm_mun": "Extremoz",
+        "uf": "RN",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.353015,
+          -5.185435
+        ]
+      },
+      "properties": {
+        "cd_mun": "2408003",
+        "nm_mun": "Mossoró",
+        "uf": "RN",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -35.216884,
+          -5.80185
+        ]
+      },
+      "properties": {
+        "cd_mun": "2408102",
+        "nm_mun": "Natal",
+        "uf": "RN",
+        "total_usuarios": 5,
+        "top_areas": "Acadêmico (1); Gestão Territorial (1); Meio Ambiente (1); Outras áreas (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (5)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.922738,
+          -7.125512
+        ]
+      },
+      "properties": {
+        "cd_mun": "2501807",
+        "nm_mun": "Bayeux",
+        "uf": "PB",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -35.950664,
+          -7.270898
+        ]
+      },
+      "properties": {
+        "cd_mun": "2504009",
+        "nm_mun": "Campina Grande",
+        "uf": "PB",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.852413,
+          -7.150906
+        ]
+      },
+      "properties": {
+        "cd_mun": "2507507",
+        "nm_mun": "João Pessoa",
+        "uf": "PB",
+        "total_usuarios": 7,
+        "top_areas": "Acadêmico (3); Gestão Territorial (1); Meio Ambiente (1); Outras áreas (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (7); Linux (3)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.981798,
+          -7.097744
+        ]
+      },
+      "properties": {
+        "cd_mun": "2513703",
+        "nm_mun": "Santa Rita",
+        "uf": "PB",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -35.724552,
+          -6.744268
+        ]
+      },
+      "properties": {
+        "cd_mun": "2516003",
+        "nm_mun": "Solânea",
+        "uf": "PB",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.241963,
+          -6.75242
+        ]
+      },
+      "properties": {
+        "cd_mun": "2516201",
+        "nm_mun": "Sousa",
+        "uf": "PB",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -36.502703,
+          -8.93668
+        ]
+      },
+      "properties": {
+        "cd_mun": "2606002",
+        "nm_mun": "Garanhuns",
+        "uf": "PE",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -35.001886,
+          -8.149031
+        ]
+      },
+      "properties": {
+        "cd_mun": "2607901",
+        "nm_mun": "Jaboatão dos Guararapes",
+        "uf": "PE",
+        "total_usuarios": 1,
+        "top_areas": "Energia (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.870902,
+          -7.999566
+        ]
+      },
+      "properties": {
+        "cd_mun": "2609600",
+        "nm_mun": "Olinda",
+        "uf": "PE",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.518769,
+          -9.052989
+        ]
+      },
+      "properties": {
+        "cd_mun": "2611101",
+        "nm_mun": "Petrolina",
+        "uf": "PE",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.928219,
+          -8.042073
+        ]
+      },
+      "properties": {
+        "cd_mun": "2611606",
+        "nm_mun": "Recife",
+        "uf": "PE",
+        "total_usuarios": 7,
+        "top_areas": "Outras áreas (3); Acadêmico (2); Gestão Territorial (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (6); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -36.643252,
+          -9.758423
+        ]
+      },
+      "properties": {
+        "cd_mun": "2700300",
+        "nm_mun": "Arapiraca",
+        "uf": "AL",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -35.707583,
+          -9.542074
+        ]
+      },
+      "properties": {
+        "cd_mun": "2704302",
+        "nm_mun": "Maceió",
+        "uf": "AL",
+        "total_usuarios": 2,
+        "top_areas": "Meio Ambiente (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (2); Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.463825,
+          -9.529375
+        ]
+      },
+      "properties": {
+        "cd_mun": "2708402",
+        "nm_mun": "São José da Tapera",
+        "uf": "AL",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.090924,
+          -11.011999
+        ]
+      },
+      "properties": {
+        "cd_mun": "2800308",
+        "nm_mun": "Aracaju",
+        "uf": "SE",
+        "total_usuarios": 4,
+        "top_areas": "Acadêmico (3); Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (4)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.554751,
+          -10.184879
+        ]
+      },
+      "properties": {
+        "cd_mun": "2804508",
+        "nm_mun": "Nossa Senhora da Glória",
+        "uf": "SE",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.158192,
+          -10.873336
+        ]
+      },
+      "properties": {
+        "cd_mun": "2804805",
+        "nm_mun": "Nossa Senhora do Socorro",
+        "uf": "SE",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -45.307885,
+          -12.013343
+        ]
+      },
+      "properties": {
+        "cd_mun": "2903201",
+        "nm_mun": "Barreiras",
+        "uf": "BA",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -41.867328,
+          -11.847682
+        ]
+      },
+      "properties": {
+        "cd_mun": "2903235",
+        "nm_mun": "Barro Alto",
+        "uf": "BA",
+        "total_usuarios": 1,
+        "top_areas": "Desenvolvimento de Software (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -39.230926,
+          -12.576006
+        ]
+      },
+      "properties": {
+        "cd_mun": "2904852",
+        "nm_mun": "Cabaceiras do Paraguaçu",
+        "uf": "BA",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.515518,
+          -13.985926
+        ]
+      },
+      "properties": {
+        "cd_mun": "2905206",
+        "nm_mun": "Caetité",
+        "uf": "BA",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.404164,
+          -12.325431
+        ]
+      },
+      "properties": {
+        "cd_mun": "2907509",
+        "nm_mun": "Catu",
+        "uf": "BA",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -39.769324,
+          -12.216248
+        ]
+      },
+      "properties": {
+        "cd_mun": "2914000",
+        "nm_mun": "Ipirá",
+        "uf": "BA",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -41.837491,
+          -11.295941
+        ]
+      },
+      "properties": {
+        "cd_mun": "2914604",
+        "nm_mun": "Irecê",
+        "uf": "BA",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.307956,
+          -9.513883
+        ]
+      },
+      "properties": {
+        "cd_mun": "2918407",
+        "nm_mun": "Juazeiro",
+        "uf": "BA",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.322303,
+          -12.860219
+        ]
+      },
+      "properties": {
+        "cd_mun": "2919207",
+        "nm_mun": "Lauro de Freitas",
+        "uf": "BA",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.488132,
+          -12.875447
+        ]
+      },
+      "properties": {
+        "cd_mun": "2927408",
+        "nm_mun": "Salvador",
+        "uf": "BA",
+        "total_usuarios": 19,
+        "top_areas": "Gestão Territorial (7); Acadêmico (6); Meio Ambiente (4); Outras áreas (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (18); Linux (5); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -39.229517,
+          -13.016097
+        ]
+      },
+      "properties": {
+        "cd_mun": "2928703",
+        "nm_mun": "Santo Antônio de Jesus",
+        "uf": "BA",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.126002,
+          -10.480787
+        ]
+      },
+      "properties": {
+        "cd_mun": "2930105",
+        "nm_mun": "Senhor do Bonfim",
+        "uf": "BA",
+        "total_usuarios": 2,
+        "top_areas": "Meio Ambiente (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.950334,
+          -19.918034
+        ]
+      },
+      "properties": {
+        "cd_mun": "3106200",
+        "nm_mun": "Belo Horizonte",
+        "uf": "MG",
+        "total_usuarios": 16,
+        "top_areas": "Outras áreas (6); Meio Ambiente (4); Acadêmico (3); Gestão Territorial (3)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (16)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -45.634718,
+          -21.057679
+        ]
+      },
+      "properties": {
+        "cd_mun": "3107109",
+        "nm_mun": "Boa Esperança",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.341794,
+          -21.898381
+        ]
+      },
+      "properties": {
+        "cd_mun": "3110301",
+        "nm_mun": "Caldas",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.651548,
+          -19.714363
+        ]
+      },
+      "properties": {
+        "cd_mun": "3111408",
+        "nm_mun": "Campo Florido",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Energia (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.921274,
+          -20.558805
+        ]
+      },
+      "properties": {
+        "cd_mun": "3115102",
+        "nm_mun": "Cássia",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -44.086798,
+          -19.891324
+        ]
+      },
+      "properties": {
+        "cd_mun": "3118601",
+        "nm_mun": "Contagem",
+        "uf": "MG",
+        "total_usuarios": 2,
+        "top_areas": "Gestão Territorial (1); Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.636911,
+          -17.912781
+        ]
+      },
+      "properties": {
+        "cd_mun": "3121605",
+        "nm_mun": "Diamantina",
+        "uf": "MG",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -44.963768,
+          -20.113754
+        ]
+      },
+      "properties": {
+        "cd_mun": "3122306",
+        "nm_mun": "Divinópolis",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.863902,
+          -18.855908
+        ]
+      },
+      "properties": {
+        "cd_mun": "3128006",
+        "nm_mun": "Guanhães",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.28554,
+          -22.345542
+        ]
+      },
+      "properties": {
+        "cd_mun": "3130606",
+        "nm_mun": "Inconfidentes",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Mac OS (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.452014,
+          -21.759954
+        ]
+      },
+      "properties": {
+        "cd_mun": "3136702",
+        "nm_mun": "Juiz de Fora",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.680645,
+          -21.544609
+        ]
+      },
+      "properties": {
+        "cd_mun": "3138401",
+        "nm_mun": "Leopoldina",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.636457,
+          -21.144009
+        ]
+      },
+      "properties": {
+        "cd_mun": "3142205",
+        "nm_mun": "Miraí",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.889438,
+          -16.614908
+        ]
+      },
+      "properties": {
+        "cd_mun": "3143302",
+        "nm_mun": "Montes Claros",
+        "uf": "MG",
+        "total_usuarios": 2,
+        "top_areas": "Meio Ambiente (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.484189,
+          -15.206327
+        ]
+      },
+      "properties": {
+        "cd_mun": "3143450",
+        "nm_mun": "Montezuma",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.774441,
+          -17.108747
+        ]
+      },
+      "properties": {
+        "cd_mun": "3147006",
+        "nm_mun": "Paracatu",
+        "uf": "MG",
+        "total_usuarios": 2,
+        "top_areas": "Outras áreas (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.734033,
+          -21.084193
+        ]
+      },
+      "properties": {
+        "cd_mun": "3154408",
+        "nm_mun": "Ressaquinha",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.825668,
+          -19.846018
+        ]
+      },
+      "properties": {
+        "cd_mun": "3156700",
+        "nm_mun": "Sabará",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.111032,
+          -16.085591
+        ]
+      },
+      "properties": {
+        "cd_mun": "3157005",
+        "nm_mun": "Salinas",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -41.893319,
+          -19.288238
+        ]
+      },
+      "properties": {
+        "cd_mun": "3168408",
+        "nm_mun": "Tarumirim",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -45.208327,
+          -21.698107
+        ]
+      },
+      "properties": {
+        "cd_mun": "3169307",
+        "nm_mun": "Três Corações",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.953902,
+          -21.111322
+        ]
+      },
+      "properties": {
+        "cd_mun": "3169901",
+        "nm_mun": "Ubá",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.316303,
+          -19.004784
+        ]
+      },
+      "properties": {
+        "cd_mun": "3170206",
+        "nm_mun": "Uberlândia",
+        "uf": "MG",
+        "total_usuarios": 9,
+        "top_areas": "Gestão Territorial (3); Desenvolvimento de Software (2); Meio Ambiente (2); Acadêmico (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (7); Windows (4); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -45.403694,
+          -21.571551
+        ]
+      },
+      "properties": {
+        "cd_mun": "3170701",
+        "nm_mun": "Varginha",
+        "uf": "MG",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.877652,
+          -20.746842
+        ]
+      },
+      "properties": {
+        "cd_mun": "3171303",
+        "nm_mun": "Viçosa",
+        "uf": "MG",
+        "total_usuarios": 5,
+        "top_areas": "Acadêmico (2); Gestão Territorial (1); Meio Ambiente (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (4); Linux (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.441511,
+          -20.307263
+        ]
+      },
+      "properties": {
+        "cd_mun": "3201308",
+        "nm_mun": "Cariacica",
+        "uf": "ES",
+        "total_usuarios": 2,
+        "top_areas": "Outras áreas (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.308879,
+          -20.13691
+        ]
+      },
+      "properties": {
+        "cd_mun": "3205002",
+        "nm_mun": "Serra",
+        "uf": "ES",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.377121,
+          -20.427751
+        ]
+      },
+      "properties": {
+        "cd_mun": "3205200",
+        "nm_mun": "Vila Velha",
+        "uf": "ES",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40.315142,
+          -20.279706
+        ]
+      },
+      "properties": {
+        "cd_mun": "3205309",
+        "nm_mun": "Vitória",
+        "uf": "ES",
+        "total_usuarios": 4,
+        "top_areas": "Gestão Territorial (3); Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (4); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -44.230586,
+          -23.151169
+        ]
+      },
+      "properties": {
+        "cd_mun": "3300100",
+        "nm_mun": "Angra dos Reis",
+        "uf": "RJ",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -41.326086,
+          -21.649947
+        ]
+      },
+      "properties": {
+        "cd_mun": "3301009",
+        "nm_mun": "Campos dos Goytacazes",
+        "uf": "RJ",
+        "total_usuarios": 2,
+        "top_areas": "Gestão Territorial (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -42.882952,
+          -22.755813
+        ]
+      },
+      "properties": {
+        "cd_mun": "3301900",
+        "nm_mun": "Itaboraí",
+        "uf": "RJ",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.588578,
+          -22.666064
+        ]
+      },
+      "properties": {
+        "cd_mun": "3302270",
+        "nm_mun": "Japeri",
+        "uf": "RJ",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.034952,
+          -22.918954
+        ]
+      },
+      "properties": {
+        "cd_mun": "3303302",
+        "nm_mun": "Niterói",
+        "uf": "RJ",
+        "total_usuarios": 4,
+        "top_areas": "Acadêmico (1); Gestão Territorial (1); Outras áreas (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (4)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.465437,
+          -22.695596
+        ]
+      },
+      "properties": {
+        "cd_mun": "3303500",
+        "nm_mun": "Nova Iguaçu",
+        "uf": "RJ",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.175259,
+          -22.388
+        ]
+      },
+      "properties": {
+        "cd_mun": "3303906",
+        "nm_mun": "Petrópolis",
+        "uf": "RJ",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.464756,
+          -22.938202
+        ]
+      },
+      "properties": {
+        "cd_mun": "3304557",
+        "nm_mun": "Rio de Janeiro",
+        "uf": "RJ",
+        "total_usuarios": 25,
+        "top_areas": "Outras áreas (9); Gestão Territorial (6); Cartografia (3); Acadêmico (2); Meio Ambiente (2); Energia (1); ONG (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (23); Linux (4); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.708255,
+          -22.751834
+        ]
+      },
+      "properties": {
+        "cd_mun": "3305554",
+        "nm_mun": "Seropédica",
+        "uf": "RJ",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -44.090246,
+          -22.523467
+        ]
+      },
+      "properties": {
+        "cd_mun": "3306305",
+        "nm_mun": "Volta Redonda",
+        "uf": "RJ",
+        "total_usuarios": 1,
+        "top_areas": "Desenvolvimento de Software (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Mac OS (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.086486,
+          -22.560709
+        ]
+      },
+      "properties": {
+        "cd_mun": "3500709",
+        "nm_mun": "Agudos",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -50.485197,
+          -21.142836
+        ]
+      },
+      "properties": {
+        "cd_mun": "3502804",
+        "nm_mun": "Araçatuba",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.585984,
+          -23.129464
+        ]
+      },
+      "properties": {
+        "cd_mun": "3504107",
+        "nm_mun": "Atibaia",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.925844,
+          -23.063013
+        ]
+      },
+      "properties": {
+        "cd_mun": "3504503",
+        "nm_mun": "Avaré",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.557506,
+          -22.480427
+        ]
+      },
+      "properties": {
+        "cd_mun": "3505302",
+        "nm_mun": "Barra Bonita",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.155121,
+          -22.23894
+        ]
+      },
+      "properties": {
+        "cd_mun": "3506003",
+        "nm_mun": "Bauru",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.988942,
+          -22.895232
+        ]
+      },
+      "properties": {
+        "cd_mun": "3509502",
+        "nm_mun": "Campinas",
+        "uf": "SP",
+        "total_usuarios": 5,
+        "top_areas": "Gestão Territorial (2); Agricultura (1); Meio Ambiente (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (4); Linux (1); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.460195,
+          -23.391981
+        ]
+      },
+      "properties": {
+        "cd_mun": "3518800",
+        "nm_mun": "Guarulhos",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.882284,
+          -23.896363
+        ]
+      },
+      "properties": {
+        "cd_mun": "3522406",
+        "nm_mun": "Itapeva",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.559359,
+          -22.302096
+        ]
+      },
+      "properties": {
+        "cd_mun": "3525300",
+        "nm_mun": "Jaú",
+        "uf": "SP",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Saneamento (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.678262,
+          -20.91181
+        ]
+      },
+      "properties": {
+        "cd_mun": "3531506",
+        "nm_mun": "Monte Azul Paulista",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.856221,
+          -22.954521
+        ]
+      },
+      "properties": {
+        "cd_mun": "3534708",
+        "nm_mun": "Ourinhos",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.81384,
+          -22.711323
+        ]
+      },
+      "properties": {
+        "cd_mun": "3538709",
+        "nm_mun": "Piracicaba",
+        "uf": "SP",
+        "total_usuarios": 3,
+        "top_areas": "Acadêmico (2); Desenvolvimento de Software (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (2); Windows (2); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.322852,
+          -21.96357
+        ]
+      },
+      "properties": {
+        "cd_mun": "3541406",
+        "nm_mun": "Presidente Prudente",
+        "uf": "SP",
+        "total_usuarios": 4,
+        "top_areas": "Acadêmico (1); Gestão Territorial (1); Meio Ambiente (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (4)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.797622,
+          -24.495213
+        ]
+      },
+      "properties": {
+        "cd_mun": "3542602",
+        "nm_mun": "Registro",
+        "uf": "SP",
+        "total_usuarios": 2,
+        "top_areas": "Meio Ambiente (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.80082,
+          -21.214411
+        ]
+      },
+      "properties": {
+        "cd_mun": "3543402",
+        "nm_mun": "Ribeirão Preto",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.562674,
+          -22.398014
+        ]
+      },
+      "properties": {
+        "cd_mun": "3543907",
+        "nm_mun": "Rio Claro",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.504749,
+          -23.710764
+        ]
+      },
+      "properties": {
+        "cd_mun": "3547809",
+        "nm_mun": "Santo André",
+        "uf": "SP",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.526976,
+          -23.804308
+        ]
+      },
+      "properties": {
+        "cd_mun": "3548708",
+        "nm_mun": "São Bernardo do Campo",
+        "uf": "SP",
+        "total_usuarios": 3,
+        "top_areas": "Outras áreas (2); Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (3)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.564301,
+          -23.625032
+        ]
+      },
+      "properties": {
+        "cd_mun": "3548807",
+        "nm_mun": "São Caetano do Sul",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.856756,
+          -21.879603
+        ]
+      },
+      "properties": {
+        "cd_mun": "3548906",
+        "nm_mun": "São Carlos",
+        "uf": "SP",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.367628,
+          -20.784095
+        ]
+      },
+      "properties": {
+        "cd_mun": "3549805",
+        "nm_mun": "São José do Rio Preto",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -45.957505,
+          -23.061549
+        ]
+      },
+      "properties": {
+        "cd_mun": "3549904",
+        "nm_mun": "São José dos Campos",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.716986,
+          -23.682308
+        ]
+      },
+      "properties": {
+        "cd_mun": "3550308",
+        "nm_mun": "São Paulo",
+        "uf": "SP",
+        "total_usuarios": 16,
+        "top_areas": "Acadêmico (4); Outras áreas (3); Pesquisa (3); Gestão Territorial (2); Meio Ambiente (2); Energia (1); ONG (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (14); Linux (3); Mac OS (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.263888,
+          -21.219851
+        ]
+      },
+      "properties": {
+        "cd_mun": "3556008",
+        "nm_mun": "Urupês",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.985061,
+          -22.980144
+        ]
+      },
+      "properties": {
+        "cd_mun": "3556206",
+        "nm_mun": "Valinhos",
+        "uf": "SP",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.328395,
+          -25.305829
+        ]
+      },
+      "properties": {
+        "cd_mun": "4100400",
+        "nm_mun": "Almirante Tamandaré",
+        "uf": "PR",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.693006,
+          -25.266351
+        ]
+      },
+      "properties": {
+        "cd_mun": "4104204",
+        "nm_mun": "Campo Largo",
+        "uf": "PR",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.363276,
+          -24.126079
+        ]
+      },
+      "properties": {
+        "cd_mun": "4104303",
+        "nm_mun": "Campo Mourão",
+        "uf": "PR",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.300882,
+          -25.057562
+        ]
+      },
+      "properties": {
+        "cd_mun": "4104808",
+        "nm_mun": "Cascavel",
+        "uf": "PR",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.285063,
+          -25.495207
+        ]
+      },
+      "properties": {
+        "cd_mun": "4106902",
+        "nm_mun": "Curitiba",
+        "uf": "PR",
+        "total_usuarios": 3,
+        "top_areas": "Gestão Territorial (1); Outras áreas (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (3)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.553101,
+          -25.454648
+        ]
+      },
+      "properties": {
+        "cd_mun": "4108304",
+        "nm_mun": "Foz do Iguaçu",
+        "uf": "PR",
+        "total_usuarios": 3,
+        "top_areas": "Acadêmico (1); Meio Ambiente (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (3); Mac OS (2); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.103606,
+          -26.0679
+        ]
+      },
+      "properties": {
+        "cd_mun": "4108403",
+        "nm_mun": "Francisco Beltrão",
+        "uf": "PR",
+        "total_usuarios": 4,
+        "top_areas": "Acadêmico (1); Desenvolvimento de Software (1); Gestão Territorial (1); Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (4); Linux (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.470653,
+          -25.325925
+        ]
+      },
+      "properties": {
+        "cd_mun": "4109401",
+        "nm_mun": "Guarapuava",
+        "uf": "PR",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.117947,
+          -23.47619
+        ]
+      },
+      "properties": {
+        "cd_mun": "4113700",
+        "nm_mun": "Londrina",
+        "uf": "PR",
+        "total_usuarios": 3,
+        "top_areas": "Gestão Territorial (1); Outras áreas (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (3)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.121399,
+          -24.588347
+        ]
+      },
+      "properties": {
+        "cd_mun": "4114609",
+        "nm_mun": "Marechal Cândido Rondon",
+        "uf": "PR",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.960694,
+          -23.406079
+        ]
+      },
+      "properties": {
+        "cd_mun": "4115200",
+        "nm_mun": "Maringá",
+        "uf": "PR",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.831329,
+          -24.294421
+        ]
+      },
+      "properties": {
+        "cd_mun": "4117909",
+        "nm_mun": "Palotina",
+        "uf": "PR",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.658088,
+          -26.152172
+        ]
+      },
+      "properties": {
+        "cd_mun": "4118501",
+        "nm_mun": "Pato Branco",
+        "uf": "PR",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.466257,
+          -25.648651
+        ]
+      },
+      "properties": {
+        "cd_mun": "4119954",
+        "nm_mun": "Pontal do Paraná",
+        "uf": "PR",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.44447,
+          -24.265201
+        ]
+      },
+      "properties": {
+        "cd_mun": "4126306",
+        "nm_mun": "Sengés",
+        "uf": "PR",
+        "total_usuarios": 2,
+        "top_areas": "Outras áreas (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.809642,
+          -24.697637
+        ]
+      },
+      "properties": {
+        "cd_mun": "4127700",
+        "nm_mun": "Toledo",
+        "uf": "PR",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.110366,
+          -26.121172
+        ]
+      },
+      "properties": {
+        "cd_mun": "4128203",
+        "nm_mun": "União da Vitória",
+        "uf": "PR",
+        "total_usuarios": 2,
+        "top_areas": "Mineração (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.941968,
+          -24.996115
+        ]
+      },
+      "properties": {
+        "cd_mun": "4128559",
+        "nm_mun": "Vera Cruz do Oeste",
+        "uf": "PR",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.028291,
+          -26.631085
+        ]
+      },
+      "properties": {
+        "cd_mun": "4203154",
+        "nm_mun": "Calmon",
+        "uf": "SC",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.5954,
+          -27.111138
+        ]
+      },
+      "properties": {
+        "cd_mun": "4204202",
+        "nm_mun": "Chapecó",
+        "uf": "SC",
+        "total_usuarios": 2,
+        "top_areas": "Gestão Territorial (1); Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Mac OS (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.523047,
+          -27.611153
+        ]
+      },
+      "properties": {
+        "cd_mun": "4205407",
+        "nm_mun": "Florianópolis",
+        "uf": "SC",
+        "total_usuarios": 18,
+        "top_areas": "Acadêmico (7); Pesquisa (4); Gestão Territorial (3); Outras áreas (2); Desenvolvimento de Software (1); Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (17); Linux (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.759766,
+          -26.96754
+        ]
+      },
+      "properties": {
+        "cd_mun": "4208203",
+        "nm_mun": "Itajaí",
+        "uf": "SC",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -50.305658,
+          -28.000946
+        ]
+      },
+      "properties": {
+        "cd_mun": "4209300",
+        "nm_mun": "Lages",
+        "uf": "SC",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.203226,
+          -26.753517
+        ]
+      },
+      "properties": {
+        "cd_mun": "4210506",
+        "nm_mun": "Maravilha",
+        "uf": "SC",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.63436,
+          -26.808599
+        ]
+      },
+      "properties": {
+        "cd_mun": "4210555",
+        "nm_mun": "Marema",
+        "uf": "SC",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.173336,
+          -26.72717
+        ]
+      },
+      "properties": {
+        "cd_mun": "4213203",
+        "nm_mun": "Pomerode",
+        "uf": "SC",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.818504,
+          -27.143946
+        ]
+      },
+      "properties": {
+        "cd_mun": "4214607",
+        "nm_mun": "Rio do Oeste",
+        "uf": "SC",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.834295,
+          -27.585949
+        ]
+      },
+      "properties": {
+        "cd_mun": "4217253",
+        "nm_mun": "São Pedro de Alcântara",
+        "uf": "SC",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.752367,
+          -29.764154
+        ]
+      },
+      "properties": {
+        "cd_mun": "4300406",
+        "nm_mun": "Alegrete",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -50.395113,
+          -28.546409
+        ]
+      },
+      "properties": {
+        "cd_mun": "4302303",
+        "nm_mun": "Bom Jesus",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.996828,
+          -29.689024
+        ]
+      },
+      "properties": {
+        "cd_mun": "4304630",
+        "nm_mun": "Capão da Canoa",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.745521,
+          -28.13586
+        ]
+      },
+      "properties": {
+        "cd_mun": "4305207",
+        "nm_mun": "Cerro Largo",
+        "uf": "RS",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.381064,
+          -27.323809
+        ]
+      },
+      "properties": {
+        "cd_mun": "4308508",
+        "nm_mun": "Frederico Westphalen",
+        "uf": "RS",
+        "total_usuarios": 16,
+        "top_areas": "Acadêmico (9); Meio Ambiente (4); Pesquisa (3)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (15); Linux (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.941572,
+          -29.835883
+        ]
+      },
+      "properties": {
+        "cd_mun": "4308805",
+        "nm_mun": "General Câmara",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.316672,
+          -27.99286
+        ]
+      },
+      "properties": {
+        "cd_mun": "4309001",
+        "nm_mun": "Giruá",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Geoprocessamento (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.913022,
+          -28.297481
+        ]
+      },
+      "properties": {
+        "cd_mun": "4310207",
+        "nm_mun": "Ijuí",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Desenvolvimento de Software (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -56.389835,
+          -29.137713
+        ]
+      },
+      "properties": {
+        "cd_mun": "4310603",
+        "nm_mun": "Itaqui",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.988581,
+          -29.448927
+        ]
+      },
+      "properties": {
+        "cd_mun": "4311403",
+        "nm_mun": "Lajeado",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.599905,
+          -27.320777
+        ]
+      },
+      "properties": {
+        "cd_mun": "4313805",
+        "nm_mun": "Palmitinho",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.341957,
+          -31.561471
+        ]
+      },
+      "properties": {
+        "cd_mun": "4314407",
+        "nm_mun": "Pelotas",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.188643,
+          -30.100871
+        ]
+      },
+      "properties": {
+        "cd_mun": "4314902",
+        "nm_mun": "Porto Alegre",
+        "uf": "RS",
+        "total_usuarios": 9,
+        "top_areas": "Outras áreas (3); Acadêmico (2); Meio Ambiente (2); Gestão Territorial (1); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (9); Linux (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.415358,
+          -32.207529
+        ]
+      },
+      "properties": {
+        "cd_mun": "4315602",
+        "nm_mun": "Rio Grande",
+        "uf": "RS",
+        "total_usuarios": 4,
+        "top_areas": "Pesquisa (2); Acadêmico (1); Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (4); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.770296,
+          -29.777573
+        ]
+      },
+      "properties": {
+        "cd_mun": "4316907",
+        "nm_mun": "Santa Maria",
+        "uf": "RS",
+        "total_usuarios": 6,
+        "top_areas": "Acadêmico (5); Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (6)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.304164,
+          -28.248559
+        ]
+      },
+      "properties": {
+        "cd_mun": "4317509",
+        "nm_mun": "Santo Ângelo",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.129124,
+          -27.795357
+        ]
+      },
+      "properties": {
+        "cd_mun": "4318457",
+        "nm_mun": "São José das Missões",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.127766,
+          -29.822616
+        ]
+      },
+      "properties": {
+        "cd_mun": "4320008",
+        "nm_mun": "Sapucaia do Sul",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.498315,
+          -27.40553
+        ]
+      },
+      "properties": {
+        "cd_mun": "4321329",
+        "nm_mun": "Taquaruçu do Sul",
+        "uf": "RS",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.776045,
+          -27.358704
+        ]
+      },
+      "properties": {
+        "cd_mun": "4321402",
+        "nm_mun": "Tenente Portela",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.999418,
+          -29.008339
+        ]
+      },
+      "properties": {
+        "cd_mun": "4322202",
+        "nm_mun": "Tupanciretã",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.852851,
+          -30.352411
+        ]
+      },
+      "properties": {
+        "cd_mun": "4323457",
+        "nm_mun": "Vila Nova do Sul",
+        "uf": "RS",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -56.533259,
+          -20.965859
+        ]
+      },
+      "properties": {
+        "cd_mun": "5002209",
+        "nm_mun": "Bonito",
+        "uf": "MS",
+        "total_usuarios": 1,
+        "top_areas": "ONG (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.347317,
+          -20.875522
+        ]
+      },
+      "properties": {
+        "cd_mun": "5002704",
+        "nm_mun": "Campo Grande",
+        "uf": "MS",
+        "total_usuarios": 98,
+        "top_areas": "Acadêmico (67); Meio Ambiente (13); Pesquisa (13); Outras áreas (2); Desenvolvimento de Software (1); Gestão Territorial (1); Saneamento (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (97); Linux (9)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -56.563714,
+          -19.057903
+        ]
+      },
+      "properties": {
+        "cd_mun": "5003207",
+        "nm_mun": "Corumbá",
+        "uf": "MS",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.53468,
+          -22.160275
+        ]
+      },
+      "properties": {
+        "cd_mun": "5003702",
+        "nm_mun": "Dourados",
+        "uf": "MS",
+        "total_usuarios": 2,
+        "top_areas": "Acadêmico (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.522616,
+          -20.581402
+        ]
+      },
+      "properties": {
+        "cd_mun": "5007109",
+        "nm_mun": "Ribas do Rio Pardo",
+        "uf": "MS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.899437,
+          -21.084646
+        ]
+      },
+      "properties": {
+        "cd_mun": "5007901",
+        "nm_mun": "Sidrolândia",
+        "uf": "MS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.325746,
+          -20.404906
+        ]
+      },
+      "properties": {
+        "cd_mun": "5008305",
+        "nm_mun": "Três Lagoas",
+        "uf": "MS",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -56.401812,
+          -10.041636
+        ]
+      },
+      "properties": {
+        "cd_mun": "5100250",
+        "nm_mun": "Alta Floresta",
+        "uf": "MT",
+        "total_usuarios": 2,
+        "top_areas": "ONG (2)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (2)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.65356,
+          -16.842348
+        ]
+      },
+      "properties": {
+        "cd_mun": "5100409",
+        "nm_mun": "Alto Garças",
+        "uf": "MT",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -59.717893,
+          -10.103419
+        ]
+      },
+      "properties": {
+        "cd_mun": "5101407",
+        "nm_mun": "Aripuanã",
+        "uf": "MT",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Mac OS (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.88641,
+          -15.529879
+        ]
+      },
+      "properties": {
+        "cd_mun": "5103403",
+        "nm_mun": "Cuiabá",
+        "uf": "MT",
+        "total_usuarios": 13,
+        "top_areas": "Gestão Territorial (4); Meio Ambiente (4); Desenvolvimento de Software (2); Outras áreas (2); ONG (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (13)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -59.174631,
+          -11.492326
+        ]
+      },
+      "properties": {
+        "cd_mun": "5105150",
+        "nm_mun": "Juína",
+        "uf": "MT",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -53.531827,
+          -10.194253
+        ]
+      },
+      "properties": {
+        "cd_mun": "5106422",
+        "nm_mun": "Peixoto de Azevedo",
+        "uf": "MT",
+        "total_usuarios": 1,
+        "top_areas": "ONG (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -54.750684,
+          -16.584434
+        ]
+      },
+      "properties": {
+        "cd_mun": "5107602",
+        "nm_mun": "Rondonópolis",
+        "uf": "MT",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.404353,
+          -11.742591
+        ]
+      },
+      "properties": {
+        "cd_mun": "5107909",
+        "nm_mun": "Sinop",
+        "uf": "MT",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -56.291705,
+          -15.558774
+        ]
+      },
+      "properties": {
+        "cd_mun": "5108402",
+        "nm_mun": "Várzea Grande",
+        "uf": "MT",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.086621,
+          -16.194859
+        ]
+      },
+      "properties": {
+        "cd_mun": "5203401",
+        "nm_mun": "Bom Jardim de Goiás",
+        "uf": "GO",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.621477,
+          -18.383264
+        ]
+      },
+      "properties": {
+        "cd_mun": "5205471",
+        "nm_mun": "Chapadão do Céu",
+        "uf": "GO",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -52.546396,
+          -16.898932
+        ]
+      },
+      "properties": {
+        "cd_mun": "5207253",
+        "nm_mun": "Doverlândia",
+        "uf": "GO",
+        "total_usuarios": 1,
+        "top_areas": "Pesquisa (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.248411,
+          -15.286209
+        ]
+      },
+      "properties": {
+        "cd_mun": "5208004",
+        "nm_mun": "Formosa",
+        "uf": "GO",
+        "total_usuarios": 1,
+        "top_areas": "Outras áreas (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.265307,
+          -16.642766
+        ]
+      },
+      "properties": {
+        "cd_mun": "5208707",
+        "nm_mun": "Goiânia",
+        "uf": "GO",
+        "total_usuarios": 8,
+        "top_areas": "Acadêmico (3); Meio Ambiente (2); Outras áreas (2); Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (8); Linux (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.366125,
+          -13.499665
+        ]
+      },
+      "properties": {
+        "cd_mun": "5213087",
+        "nm_mun": "Minaçu",
+        "uf": "GO",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Linux (1); Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.21431,
+          -13.279936
+        ]
+      },
+      "properties": {
+        "cd_mun": "5218003",
+        "nm_mun": "Porangatu",
+        "uf": "GO",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -50.607564,
+          -17.788961
+        ]
+      },
+      "properties": {
+        "cd_mun": "5219308",
+        "nm_mun": "Santa Helena de Goiás",
+        "uf": "GO",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.239291,
+          -16.072198
+        ]
+      },
+      "properties": {
+        "cd_mun": "5219753",
+        "nm_mun": "Santo Antônio do Descoberto",
+        "uf": "GO",
+        "total_usuarios": 1,
+        "top_areas": "Meio Ambiente (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.995383,
+          -16.093233
+        ]
+      },
+      "properties": {
+        "cd_mun": "5221858",
+        "nm_mun": "Valparaíso de Goiás",
+        "uf": "GO",
+        "total_usuarios": 1,
+        "top_areas": "Gestão Territorial (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (1)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.779631,
+          -15.775903
+        ]
+      },
+      "properties": {
+        "cd_mun": "5300108",
+        "nm_mun": "Brasília",
+        "uf": "DF",
+        "total_usuarios": 20,
+        "top_areas": "Gestão Territorial (5); Meio Ambiente (4); Outras áreas (4); Acadêmico (2); ONG (2); Pesquisa (2); Desenvolvimento de Software (1)",
+        "top_setor": "Não coletado",
+        "top_so": "Windows (16); Linux (4); Mac OS (3)"
+      }
+    }
+  ]
+}
