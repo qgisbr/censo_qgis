@@ -688,6 +688,7 @@
   let malhaEstadosGeoJSON = null;
   let hoveredMunId = null;
   let filtroAtivo = null;
+  let carregandoDados = false;
 
   async function carregarMalhaIBGE(sourceId, url, salvarEmEstados = false) {
     try {
@@ -771,17 +772,35 @@
       }
     });
 
+    map.on('error', (e) => {
+      if (e && e.sourceId === 'basemap-osm' && e.error && e.error.status === 403) {
+        const radioClaro = document.querySelector('input[name="basemap"][value="claro"]');
+        if (radioClaro) radioClaro.checked = true;
+        trocarBasemap('claro');
+      }
+    });
+
+    mapaPronto = true;
+    carregarDados();
+    carregarMalhaIBGE('malha-estados', IBGE_UF_GEOJSON, true);
+    carregarMalhaIBGE('malha-municipios', IBGE_MUN_GEOJSON, false);
+  });
+
+  function criarCamadasCenso(geojson) {
+    const visibilidadeCirculos = document.getElementById('chk-censo').checked ? 'visible' : 'none';
+    const visibilidadeCalor = document.getElementById('chk-heat').checked ? 'visible' : 'none';
+
     map.addSource('censo-qgis', {
       type: 'geojson',
       generateId: true,
-      data: { type: 'FeatureCollection', features: [] }
+      data: geojson
     });
 
     map.addLayer({
       id: 'censo-heatmap',
       type: 'heatmap',
       source: 'censo-qgis',
-      layout: { visibility: 'none' },
+      layout: { visibility: visibilidadeCalor },
       paint: {
         'heatmap-weight': ['interpolate', ['linear'], ['get', 'total_usuarios'], 1, 0.4, 10, 1],
         'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 3, 1, 9, 3],
@@ -803,6 +822,7 @@
       id: 'censo-circles',
       type: 'circle',
       source: 'censo-qgis',
+      layout: { visibility: visibilidadeCirculos },
       paint: {
         'circle-color': [
           'interpolate', ['linear'], ['get', 'total_usuarios'],
@@ -828,9 +848,11 @@
       source: 'censo-qgis',
       filter: ['>=', ['get', 'total_usuarios'], 2],
       layout: {
+        visibility: visibilidadeCirculos,
         'text-field': ['to-string', ['get', 'total_usuarios']],
         'text-size': 11,
-        'text-font': ['Noto Sans Bold', 'Open Sans Bold', 'Arial Unicode MS Bold']
+        // O servidor de glifos precisa hospedar a combinação exata pedida em text-font.
+        'text-font': ['Noto Sans Bold']
       },
       paint: { 'text-color': '#ffffff' }
     });
@@ -868,19 +890,7 @@
       }
     });
 
-    map.on('error', (e) => {
-      if (e && e.sourceId === 'basemap-osm' && e.error && e.error.status === 403) {
-        const radioClaro = document.querySelector('input[name="basemap"][value="claro"]');
-        if (radioClaro) radioClaro.checked = true;
-        trocarBasemap('claro');
-      }
-    });
-
-    mapaPronto = true;
-    carregarDados();
-    carregarMalhaIBGE('malha-estados', IBGE_UF_GEOJSON, true);
-    carregarMalhaIBGE('malha-municipios', IBGE_MUN_GEOJSON, false);
-  });
+  }
 
   function abrirPopupMunicipio(coords, props) {
     const html = `
@@ -951,6 +961,31 @@
     }
 
     filtroAtivo = { tipo, valor };
+    atualizarFonteCenso();
+
+    const sidebar = document.getElementById('sidebar');
+    if (window.innerWidth <= 768 && sidebar.classList.contains('expanded')) {
+      toggleMobileSidebar();
+    }
+  }
+
+  function atualizarFonteCenso() {
+    const source = map.getSource('censo-qgis');
+    if (!source) return;
+
+    if (hoveredMunId !== null) {
+      map.removeFeatureState({ source: 'censo-qgis', id: hoveredMunId }, 'hover');
+      hoveredMunId = null;
+      document.getElementById('hover-tooltip').style.display = 'none';
+      map.getCanvas().style.cursor = '';
+    }
+
+    if (!filtroAtivo) {
+      source.setData(dadosGeoJSONAtual);
+      return;
+    }
+
+    const { tipo, valor } = filtroAtivo;
     const filtradas = dadosGeoJSONAtual.features.filter(f => {
       const p = f.properties;
       if (tipo === 'uf') return p.uf === valor;
@@ -959,24 +994,19 @@
       return true;
     });
 
-    map.getSource('censo-qgis').setData({ type: 'FeatureCollection', features: filtradas });
+    source.setData({ type: 'FeatureCollection', features: filtradas });
 
     const banner = document.getElementById('filter-banner');
     document.getElementById('filter-label').textContent = `Filtro: ${valor} (${filtradas.length} mun.)`;
     banner.style.display = 'flex';
     atualizarDestaqueBarras();
-
-    const sidebar = document.getElementById('sidebar');
-    if (window.innerWidth <= 768 && sidebar.classList.contains('expanded')) {
-      toggleMobileSidebar();
-    }
   }
 
   function limparFiltro() {
     filtroAtivo = null;
     document.getElementById('filter-banner').style.display = 'none';
     if (dadosGeoJSONAtual && mapaPronto) {
-      map.getSource('censo-qgis').setData(dadosGeoJSONAtual);
+      atualizarFonteCenso();
     }
     atualizarDestaqueBarras();
   }
@@ -1007,9 +1037,11 @@
   function alternarCamada(grupo, visivel) {
     const vis = visivel ? 'visible' : 'none';
     if (grupo === 'censo') {
+      if (!map.getLayer('censo-circles')) return;
       map.setLayoutProperty('censo-circles', 'visibility', vis);
       map.setLayoutProperty('censo-labels', 'visibility', vis);
     } else if (grupo === 'heat') {
+      if (!map.getLayer('censo-heatmap')) return;
       map.setLayoutProperty('censo-heatmap', 'visibility', vis);
     } else if (grupo === 'coropletico') {
       map.setLayoutProperty('estados-fill', 'visibility', vis);
@@ -1095,6 +1127,8 @@
   }
 
   async function carregarDados() {
+    if (!mapaPronto || carregandoDados) return;
+    carregandoDados = true;
     try {
       document.getElementById('last-update').textContent = 'Sincronizando...';
       const resp = await fetch(API_URL, { cache: 'no-store' });
@@ -1104,19 +1138,20 @@
         document.getElementById('last-update').textContent = 'Erro: ' + geojson.erro;
         return;
       }
+      if (!resp.ok || geojson.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
+        throw new Error('Resposta inválida da API do censo');
+      }
 
       dadosGeoJSONAtual = geojson;
       document.getElementById('btn-dl-geojson').disabled = false;
       document.getElementById('btn-dl-csv').disabled = false;
 
-      if (mapaPronto && map.getSource('censo-qgis')) {
-        if (filtroAtivo) {
-          aplicarFiltro(filtroAtivo.tipo, filtroAtivo.valor);
-        } else {
-          map.getSource('censo-qgis').setData(geojson);
-        }
-        atualizarCoropleticoEstados();
+      if (map.getSource('censo-qgis')) {
+        atualizarFonteCenso();
+      } else {
+        criarCamadasCenso(geojson);
       }
+      atualizarCoropleticoEstados();
 
       const meta = geojson.metadata || {};
       document.getElementById('kpi-respostas').textContent = meta.total_respostas ?? 0;
@@ -1132,6 +1167,8 @@
     } catch (err) {
       document.getElementById('last-update').textContent = 'Falha na conexão';
       console.error(err);
+    } finally {
+      carregandoDados = false;
     }
   }
 
