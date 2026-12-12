@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mapa Interativo — Censo QGIS Brasil</title>
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -12,9 +12,19 @@
       --qgis-light: #93b023;
       --qgis-dark: #1e293b;
       --bg-panel: rgba(255, 255, 255, 0.97);
+      --fonte-interface: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --texto-painel: 0.78rem;
+      --texto-controle: 0.75rem;
+      --texto-auxiliar: 0.7rem;
+      --texto-secundario: #475569;
+      --titulo-secao: #334155;
+      --borda-painel: #e2e8f0;
+      --fundo-controle: #f1f5f9;
+      --raio-painel: 10px;
+      --padding-painel: 12px 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--fonte-interface); }
     body, html { width: 100%; height: 100%; overflow: hidden; background: #0f172a; }
 
     #map { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -90,6 +100,13 @@
       outline: none;
     }
 
+    .btn-clear-search {
+      width: 26px; height: 26px; flex: 0 0 26px; border: 0; border-radius: 50%;
+      background: transparent; color: #64748b; cursor: pointer; display: grid; place-items: center;
+    }
+    .btn-clear-search:hover { background: #e2e8f0; color: #1e293b; }
+    .btn-clear-search[hidden] { display: none; }
+
     .search-results {
       margin-top: 4px;
       background: var(--bg-panel);
@@ -110,26 +127,6 @@
     }
     .search-item:hover { background: #f0fdf4; color: var(--qgis-green); font-weight: 600; }
 
-    /* Botão Mobile de Camadas (oculto no desktop) */
-    .btn-mobile-layers {
-      display: none;
-      flex-shrink: 0;
-      height: 40px;
-      padding: 0 12px;
-      background: var(--bg-panel);
-      color: var(--qgis-dark);
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.18);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
     /* =====================================================================
        PAINEL LATERAL ESQUERDO (DESKTOP)
        ===================================================================== */
@@ -142,7 +139,7 @@
       background: var(--bg-panel);
       border-radius: 12px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.22);
-      padding: 18px;
+      padding: 0 18px 18px;
       overflow-y: auto;
       z-index: 12;
       border-top: 5px solid var(--qgis-green);
@@ -151,7 +148,7 @@
 
     .mobile-sheet-header { display: none; }
 
-    .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .header { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px; margin-bottom: 8px; }
     .header h1 { font-size: 1.15rem; color: var(--qgis-dark); font-weight: 700; }
     .badge-live {
       display: inline-flex; align-items: center; gap: 6px;
@@ -181,28 +178,23 @@
     }
     .cta-text { font-size: 0.78rem; color: #14532d; font-weight: 600; margin-bottom: 6px; }
     .btn-cta {
-      display: block; width: 100%; background: var(--qgis-green); color: #fff;
+      display: block; width: 100%; background: var(--qgis-green); color: #fff; text-align: center;
       text-decoration: none; font-size: 0.82rem; font-weight: 700;
       padding: 9px 10px; border-radius: 7px; transition: background 0.2s;
     }
     .btn-cta:hover { background: #467a26; }
 
-    .link-historico {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 7px 4px;
+    .sidebar-links {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px;
+      border-top: 1px solid var(--borda-painel); margin-top: 6px; padding-top: 3px;
       font-size: 0.76rem;
-      color: #783309;
-      text-underline-offset: 2px;
     }
-    .link-historico:hover { color: #9a410b; }
-    .link-historico:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 2px;
-      border-radius: 3px;
-    }
+    .sidebar-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--texto-secundario); text-underline-offset: 2px; }
+    .sidebar-links a:first-child { color: #783309; }
+    .sidebar-links a:hover { color: var(--qgis-dark); }
+    .sidebar-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; }
     .kpi-card {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
       padding: 8px 6px; text-align: center;
@@ -210,10 +202,55 @@
     .kpi-val { font-size: 1.3rem; font-weight: 800; color: var(--qgis-green); }
     .kpi-label { font-size: 0.68rem; color: #64748b; text-transform: uppercase; margin-top: 2px; }
 
+    #abrir-metas { background: #f3f7ef; border-color: #d6e4cf; color: #275321; }
+    #abrir-metas:not(:disabled):hover { background: #e7f1e1; }
+    .metas-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .metas-botao {
+      padding: 3px 9px; border: 1px solid var(--borda-painel); border-radius: 5px; background: var(--fundo-controle);
+      color: var(--qgis-dark); font-size: var(--texto-controle); font-weight: 700; cursor: pointer;
+    }
+    .meta-progresso { display: block; width: 100%; height: 6px; margin: 7px 0 4px; border: 0; appearance: none; background: #e5e7eb; border-radius: 99px; overflow: hidden; accent-color: #2e6b18; }
+    .meta-progresso::-webkit-progress-bar { background: #e5e7eb; }
+    .meta-progresso::-webkit-progress-value { background: #2e6b18; }
+    .meta-progresso::-moz-progress-bar { background: #2e6b18; }
+    .meta-fracao { display: block; font-size: .72rem; font-weight: 700; }
+    .meta-resumo { color: #475569; font-size: .7rem; line-height: 1.35; margin-top: 3px; }
+    .meta-badge { color: #475569; background: #f1f5f9; border-radius: 6px; padding: 4px 7px; font-size: .69rem; font-weight: 700; margin-bottom: 8px; text-align: center; }
+    .meta-badge.conquistada { color: #166534; background: #dcfce7; }
+    .metas-dialogo {
+      margin: auto; width: min(720px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+      border: 1px solid #dce5d7; border-top: 4px solid #589632; border-radius: 12px;
+      padding: 18px; color: var(--qgis-dark); box-shadow: 0 12px 48px #0f172a40;
+    }
+    .metas-dialogo::backdrop { background: #0f172a90; }
+    .metas-dialogo h2 { font-size: 1.15rem; }
+    .metas-dialogo button { min-width: 44px; min-height: 44px; }
+    .metas-dialogo :focus-visible { outline: 2px solid #2e6b18; outline-offset: 2px; }
+    .metas-dialogo-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .metas-trilhas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .metas-trilhas ol { padding-left: 24px; }
+    .metas-trilhas li { margin-top: 6px; padding: 8px; border: 1px solid var(--borda-painel); border-radius: 7px; font-size: var(--texto-painel); }
+    .metas-trilhas .conquistada { background: #f0fdf4; }
+    .metas-trilhas .ativa { background: #f4f8f1; border-color: #82a974; }
+    .meta-estado { display: block; color: #465466; font-size: .72rem; font-weight: 700; }
+    .conquistada .meta-estado, .ativa .meta-estado { color: #275321; }
+    .metas-acoes { margin-top: 12px; }
+    #metas-copia { width: 100%; margin-top: 6px; min-height: 72px; }
+    .search-results button.search-item { width: 100%; min-height: 44px; border: 0; border-bottom: 1px solid #e2e8f0; background: #fff; text-align: left; gap: 8px; }
+    .search-results button.search-item:hover, .search-results button.search-item:focus-visible { background: #eff8eb; color: #275321; }
+    .popup-convite .btn-cta { margin-top: 10px; min-height: 44px; }
+    .ranking-tabs.metas-abas { display: none; }
+    @media (min-width: 581px) { .metas-trilhas > [hidden] { display: block; } }
+    @media (max-width: 580px) {
+      .ranking-tabs.metas-abas { display: flex; }
+      .metas-trilhas { grid-template-columns: 1fr; }
+    }
+
     .filter-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       background: #fef3c7;
       border: 1px solid #fcd34d;
       color: #92400e;
@@ -223,17 +260,29 @@
       margin-bottom: 10px;
     }
     .filter-banner button {
+      flex-shrink: 0;
       background: #92400e; color: #fff; border: none; border-radius: 4px;
       padding: 3px 8px; font-size: 0.72rem; cursor: pointer; font-weight: 600;
     }
 
-    .section-title {
+    .section-title, .layer-control h3 {
+      font-family: var(--fonte-interface);
+      padding: 0;
       font-size: 0.75rem; font-weight: 700; color: #334155;
       text-transform: uppercase; letter-spacing: 0.04em;
       margin: 12px 0 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .section-hint { font-size: 0.65rem; font-weight: 400; color: #94a3b8; text-transform: none; }
+    .ranking-tabs { display: flex; gap: 4px; margin: 10px 0 6px; border-bottom: 1px solid #e2e8f0; }
+    .ranking-tabs button {
+      flex: 1; padding: 8px 4px; border: 0; border-bottom: 2px solid transparent;
+      background: transparent; color: var(--titulo-secao); font-family: var(--fonte-interface);
+      font-size: var(--texto-controle); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; cursor: pointer;
+    }
+    .ranking-tabs button[aria-selected="true"] { color: var(--qgis-dark); border-bottom-color: var(--qgis-green); font-weight: 700; }
+    .ranking-tabs button:focus-visible { outline: 2px solid var(--qgis-green); outline-offset: -2px; }
+
+    .section-hint { font-size: 0.65rem; font-weight: 400; color: #4b5563; text-transform: none; }
 
     .bar-row {
       margin-bottom: 7px; font-size: 0.79rem; cursor: pointer;
@@ -242,6 +291,8 @@
     .bar-row:hover { background: #f1f5f9; }
     .bar-row.active-filter { background: #dcfce7; outline: 1px solid var(--qgis-green); }
     .bar-header { display: flex; justify-content: space-between; margin-bottom: 3px; color: #1e293b; gap: 8px; }
+    .bar-header strong { white-space: nowrap; }
+    #chart-areas .bar-header span { white-space: normal; line-height: 1.25; max-height: 2.5em; overflow-wrap: anywhere; }
     .bar-header span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bar-bg { width: 100%; height: 6px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--qgis-green), var(--qgis-light)); border-radius: 4px; }
@@ -256,96 +307,201 @@
     .btn-download:hover { background: #e2e8f0; border-color: #94a3b8; }
     .btn-download:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .footer-info {
-      margin-top: 12px; padding-top: 8px; border-top: 1px solid #e2e8f0;
-      display: flex; justify-content: space-between; align-items: center;
+    .sidebar-heading { padding-top: 18px; position: sticky; top: 0; z-index: 10; background: #fff; }
+    .update-info { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: var(--texto-auxiliar); color: var(--texto-secundario); }
+    .btn-refresh, .btn-close-layers { cursor: pointer; border: 0; background: transparent; color: #2d5a12; font: inherit; font-weight: 700; }
+    .layers-control { position: absolute; bottom: 52px; right: 12px; z-index: 3; pointer-events: auto; }
+    .layer-control {
+      width: min(235px, calc(100vw - 24px)); max-height: calc(100vh - 180px); overflow-y: auto;
+      padding: var(--padding-painel); border-radius: var(--raio-painel); background: var(--bg-panel);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.22); color: var(--qgis-dark); font-size: var(--texto-painel);
+    }
+    .layers-control > button, .sidebar-reopen {
+      display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 10px;
+      background: var(--bg-panel); color: var(--qgis-dark); box-shadow: 0 2px 8px #0f172a22;
+      font-size: var(--texto-controle); font-weight: 700; cursor: pointer;
+    }
+    .layers-control > button[hidden], .sidebar-reopen[hidden] { display: none; }
+    .layer-control-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      position: sticky; top: -12px; z-index: 1; background: #fff; margin-bottom: 6px;
+    }
+    .map-legend h2 { color: var(--texto-secundario); font-size: var(--texto-auxiliar); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .layer-control-header h3 {
+      flex: 1; margin: 0; padding: 0; border: 0;
       font-size: 0.7rem; color: #64748b;
     }
-    .btn-refresh {
-      background: var(--qgis-green); color: white; border: none;
-      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 600;
+    .layer-control > h3 {
+      margin: 9px 0 6px; padding: 8px 0 0; border-top: 1px solid #e2e8f0; border-bottom: 0;
+      font-size: 0.7rem; color: #64748b;
     }
-    .btn-refresh:hover { background: #467a26; }
+    .layer-item { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 3px 0; cursor: pointer; }
+    .layer-item input { accent-color: var(--qgis-green); width: 15px; height: 15px; flex: 0 0 15px; cursor: pointer; }
+    .layer-swatch { width: 14px; height: 10px; flex: 0 0 14px; border-radius: 2px; }
+    .layer-swatch.circulos { background: #3d7026; border-radius: 50%; width: 10px; flex-basis: 10px; }
+    .layer-swatch.calor { background: linear-gradient(90deg, #a1dab4, #253494); }
+    .layer-swatch.estados { background: rgba(70, 128, 38, 0.48); }
+    .layer-swatch.cidades { background: #207b87; }
+    .layers-control .btn-close-layers, #recolher-sidebar { width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; }
+    #recolher-sidebar { width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
+    .sidebar-collapse, .layers-control .btn-close-layers {
+      display: inline-grid; place-items: center; flex: 0 0 auto;
+      border: 1px solid #e2e8f0; border-radius: 8px;
+      background: var(--fundo-controle); color: var(--qgis-dark);
+      font-size: 1.25rem; line-height: 1; cursor: pointer;
+    }
+    .sidebar-collapse:hover, .layers-control .btn-close-layers:hover { background: #e2e8f0; }
+    .update-info #last-update { flex: 1; }
+    .update-info .btn-refresh { flex: 0 0 auto; }
+    .sidebar-reopen { position: absolute; top: 16px; left: 16px; z-index: 15; height: 40px; }
+    @media (min-width: 769px) {
+      .sidebar {
+        display: flex; flex-direction: column; overflow: hidden; padding-bottom: 8px;
+        transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease, visibility 250ms;
+      }
+      .sidebar-heading, .sidebar-links { flex: 0 0 auto; }
+      #sidebar-conteudo { min-height: 0; overflow-y: auto; padding: 0 2px 4px; }
+      .layer-control .layer-item { min-height: 0; margin-bottom: 6px; padding: 0; user-select: none; }
+      .layer-control .layer-item:last-child { margin-bottom: 0; }
+      .layers-control .btn-close-layers { width: 24px; height: 24px; min-width: 24px; min-height: 24px; border-radius: 5px; }
+      body.sidebar-recolhida .sidebar {
+        transform: translateX(calc(-100% - 32px));
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+      }
+      .top-bar, .map-legend, .maplibregl-ctrl-bottom-left, .map-loading {
+        transition: left 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      body.sidebar-recolhida .top-bar { left: 156px; }
+      body.sidebar-recolhida .map-legend { left: 12px; }
+      body.sidebar-recolhida .maplibregl-ctrl-bottom-left { left: 0; }
+      body.sidebar-recolhida .map-loading { left: 16px; }
+    }
+    .map-legend {
+      position: absolute; z-index: 2; left: 372px; bottom: 38px; padding: var(--padding-painel);
+      border: 1px solid var(--borda-painel); border-radius: var(--raio-painel); background: var(--bg-panel);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.22); color: var(--qgis-dark); font-size: var(--texto-painel);
+    }
+    .map-legend h2 { margin: 0 0 6px; color: #64748b; }
+    .map-legend ul { list-style: none; padding: 0; margin: 0; }
+    .map-legend li { display: flex; align-items: center; gap: 7px; min-height: 23px; }
+    .legend-sample { display: inline-flex; width: 44px; justify-content: center; align-items: center; }
+    .legend-sample i { display: block; box-sizing: content-box; }
+    .legend-note { margin: 5px 0 0; max-width: 190px; color: var(--texto-secundario); font-size: var(--texto-auxiliar); }
+    .legend-camada { display: grid; gap: 3px; margin-bottom: 6px; font-size: var(--texto-auxiliar); }
+    .legend-camada[hidden] { display: none; }
+    .legend-camada select {
+      width: 100%; padding: 4px; border: 1px solid var(--borda-painel); border-radius: 5px;
+      background: var(--fundo-controle); color: var(--qgis-dark); font-size: var(--texto-controle);
+    }
+    .legend-metric {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 0 0 8px; padding: 3px;
+      border: 1px solid var(--borda-painel); border-radius: 6px; background: var(--fundo-controle);
+    }
+    .legend-metric[hidden] { display: none; }
+    .legend-metric button {
+      min-height: 44px; padding: 3px 9px; border: 1px solid transparent; border-radius: 5px;
+      background: transparent; color: var(--texto-secundario); font-size: var(--texto-controle); font-weight: 600; cursor: pointer;
+    }
+    .legend-metric button:hover { background: #e7efe2; }
+    .legend-metric button[aria-pressed="true"] {
+      border-color: var(--borda-painel); background: #fff; color: var(--qgis-dark);
+      box-shadow: 0 1px 3px #2746231a;
+    }
+    .maplibregl-ctrl-group:not(.layers-control) button { width: 44px; height: 44px; }
+    .sidebar button, .sidebar .btn-cta, .sidebar .bar-row { min-height: 44px; min-width: 44px; }
+    /* Densidade dos controles da versão publicada para uso com mouse. */
+    @media (min-width: 769px) and (pointer: fine) {
+      .sidebar-heading { padding-top: 18px; }
+      .sidebar-links a { min-height: 28px; }
+      .sidebar button, .sidebar .btn-cta, .sidebar .bar-row { min-height: 0; }
+      .sidebar .btn-refresh { padding: 5px 10px; }
+      .maplibregl-ctrl-group:not(.layers-control) button { width: 29px; height: 29px; }
 
-    /* Controle de Camadas e Basemaps (Desktop) */
-    .layer-control {
-      position: absolute;
-      bottom: 28px;
-      right: 12px;
-      background: var(--bg-panel);
-      padding: 12px 14px;
-      border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.22);
-      z-index: 14;
-      font-size: 0.78rem;
-      color: var(--qgis-dark);
-      min-width: 235px;
-      max-height: calc(100vh - 180px);
-      overflow-y: auto;
+      .kpi-card { padding: 8px 6px; }
+      .meta-badge { padding: 2px 4px; }
+      .meta-progresso { margin-top: 5px; }
+      .ranking-tabs { margin-top: 8px; }
+      .ranking-tabs button { padding: 5px 4px; font-size: var(--texto-controle); }
+      .bar-row { margin-bottom: 7px; }
+
+      .map-legend li { min-height: 0; margin-bottom: 4px; }
+      .map-legend li:last-child { margin-bottom: 0; }
+      .legend-metric { padding: 2px; margin-bottom: 6px; }
+      .legend-metric button { min-height: 26px; padding: 3px 6px; }
+      .search-results button.search-item { min-height: 0; }
     }
-    .layer-control-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+    .sidebar-reopen:focus-visible, .layers-control > button:focus-visible, .sidebar button:focus-visible, .bar-row:focus-visible, .layer-control :focus-visible, .map-legend button:focus-visible {
+      outline: 2px solid #166534; outline-offset: -2px;
     }
-    .btn-close-layers {
-      display: none;
-      background: #e2e8f0;
-      border: none;
-      border-radius: 5px;
-      padding: 3px 9px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--qgis-dark);
-      cursor: pointer;
-    }
-    .layer-control h3 {
-      font-size: 0.7rem; text-transform: uppercase; color: #64748b;
-      margin-bottom: 6px; letter-spacing: 0.04em;
-    }
-    .layer-control h3.group-sep {
-      margin-top: 9px; padding-top: 8px; border-top: 1px solid #e2e8f0;
-    }
-    .layer-item {
-      display: flex; align-items: center; gap: 7px;
-      margin-bottom: 6px; cursor: pointer; user-select: none;
-    }
-    .layer-item:last-child { margin-bottom: 0; }
-    .layer-item input { accent-color: var(--qgis-green); cursor: pointer; width: 15px; height: 15px; }
-    .legend-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--qgis-green); display: inline-block; }
-    .legend-heat { width: 12px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #93b023, #eab308, #dc2626); display: inline-block; }
-    .legend-choropleth { width: 12px; height: 10px; border-radius: 2px; background: rgba(88, 150, 50, 0.45); border: 1px solid #589632; display: inline-block; }
-    .legend-line-uf { width: 14px; height: 2.5px; background: #334155; display: inline-block; }
-    .legend-line-mun { width: 14px; height: 1.5px; background: #94a3b8; display: inline-block; }
+    .maplibregl-ctrl-bottom-left { left: 362px; }
+    #map:fullscreen .map-legend { left: 8px; bottom: 38px; }
+    #map:fullscreen .maplibregl-ctrl-bottom-left { left: 0; }
 
     .hover-tooltip {
-      position: absolute;
-      pointer-events: none;
-      background: #0f172a;
-      padding: 9px 12px;
-      border: 1px solid #475569;
-      border-radius: 8px;
-      width: max-content;
-      max-width: min(280px, calc(100% - 16px));
-      overflow-wrap: anywhere;
-      line-height: 1.35;
-      z-index: 20;
-      display: none;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      position: absolute; pointer-events: none; z-index: 20; display: none;
+      width: max-content; max-width: min(255px, calc(100% - 16px)); overflow-wrap: anywhere;
+      padding: 10px 12px; background: #0f172a; color: #f8fafc;
+      border-left: 3px solid var(--qgis-green); border-radius: 10px;
+      font-size: .78rem; line-height: 1.35; box-shadow: 0 2px 8px #0004;
     }
-    .hover-tooltip-title {
-      display: block;
-      color: #fff;
-      font-size: 0.875rem;
+    .hover-tooltip-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .hover-tooltip-title { font-size: .875rem; }
+    .hover-tooltip-pill {
+      flex: 0 0 auto; padding: 2px 6px; border-radius: 12px; font-size: .7rem;
+      background: rgba(88,150,50,.25); color: #bbf7d0;
     }
-    .hover-tooltip-detail {
-      margin-top: 3px;
-      color: #e2e8f0;
-      font-size: 0.8125rem;
+    .hover-tooltip-pill.pioneiro { background: rgba(250,204,21,.18); color: #fde047; }
+    .hover-tooltip-area { color: #cbd5e1; font-size: .76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hover-tooltip-total { margin: 5px 0 3px; }
+    .hover-tooltip-total strong { font-size: 1rem; font-weight: 800; color: #fff; }
+    .hover-tooltip-share { color: #94a3b8; }
+    .hover-tooltip-bar { display: block; height: 4px; margin-top: 4px; border-radius: 4px; background: #1e293b; overflow: hidden; }
+    .hover-tooltip-bar span { display: block; height: 100%; background: #589632; }
+    .hover-tooltip-cta {
+      margin-top: 7px; padding-top: 6px; border-top: 1px solid #1e293b;
+      color: #86efac; font-size: .72rem; font-weight: 600;
     }
+    .estado-dados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0 0; }
+    .estado-dados > div { padding: 7px; background: #f6f8f4; border-radius: 6px; }
+    .estado-dados dt { color: #475569; font-size: .68rem; line-height: 1.2; }
+    .estado-dados dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; }
+    .estado-ranking, .estado-concentracao { margin: 8px 0 0; border-top: 1px solid #e2e8f0; padding-top: 6px; }
+    .estado-ranking ol { margin: 4px 0 0; padding-left: 18px; }
+    .estado-ranking li { margin-top: 3px; padding: 1px 4px; border-radius: 4px; }
+    .estado-ranking-linha, .estado-concentracao-rotulos { display: flex; justify-content: space-between; gap: 6px; }
+    .estado-ranking-linha strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .estado-concentracao-rotulos { flex-wrap: wrap; font-size: .7rem; color: #475569; }
+    .estado-concentracao-barra { display: block; height: 6px; margin: 4px 0; background: #dce9d7; border-radius: 6px; overflow: hidden; }
+    .estado-concentracao-barra span { display: block; height: 100%; background: #589632; }
+    .municipio-dados { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .municipio-dados > div { padding: 5px; }
+    .municipio-dados dd { overflow-wrap: anywhere; }
+    .municipio-categorias { margin-top: 8px; }
+    .municipio-categorias ul { list-style: none; margin: 3px 0 0; padding: 0; }
+    .municipio-categorias li { margin-top: 4px; }
+    .municipio-categoria-linha { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .municipio-categoria-linha strong { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .municipio-categoria-barra { display: block; height: 4px; margin-top: 2px; border-radius: 4px; background: #e2e8f0; overflow: hidden; }
+    .municipio-categoria-barra span { display: block; height: 100%; background: #589632; }
+    .municipio-convite { margin-top: 8px; padding: 6px 8px; border-left: 2px solid #ca8a04; background: #fffbeb; color: #713f12; }
+    .estado-ficha { max-height: max(180px, calc(100dvh - 210px)); overflow-y: auto; }
+    .estado-filtro { margin-top: 8px; min-height: 32px; padding: 4px 8px; }
+    @media (pointer: coarse) { .estado-filtro { min-height: 44px; } }
 
-    .maplibregl-popup-content { border-radius: 10px; padding: 14px; max-width: 280px; }
+    .popup-territorial .maplibregl-popup-content {
+      border-radius: 10px; padding: 14px; max-width: 280px; color: var(--qgis-dark);
+    }
+    .popup-territorial .maplibregl-popup-close-button {
+      top: 4px; right: 4px; width: 44px; height: 44px; border: 0; border-radius: 8px;
+      display: grid; place-items: center; color: #334155; background: #f1f5ef;
+      font: 400 25px/1 sans-serif; cursor: pointer;
+    }
+    .popup-territorial .maplibregl-popup-close-button:hover { background: #e2edde; color: #275321; }
+    .popup-territorial .maplibregl-popup-close-button:focus-visible { outline: 2px solid #166534; outline-offset: -2px; }
+    .popup-territorial .popup-title { display: flex; align-items: center; min-height: 34px; padding-right: 40px; }
     .popup-title { font-size: 0.95rem; font-weight: 700; color: var(--qgis-dark); margin-bottom: 4px; }
     .popup-count { font-size: 0.85rem; font-weight: 700; color: var(--qgis-green); margin-bottom: 8px; }
     .popup-detail { font-size: 0.78rem; color: #334155; line-height: 1.45; }
@@ -363,31 +519,15 @@
         gap: 8px;
       }
 
-      .btn-mobile-layers {
-        display: inline-flex;
-      }
-
-      /* 2. Painel de camadas vira um modal retrátil abaixo da top-bar */
-      .layer-control {
-        display: none;
-        top: 60px;
-        bottom: auto;
-        right: 12px;
-        left: 12px;
-        min-width: auto;
-        max-height: 60vh;
-        z-index: 18;
-        box-shadow: 0 12px 30px rgba(0,0,0,0.3);
-      }
-      .layer-control.open {
-        display: block;
-      }
-      .btn-close-layers {
-        display: inline-block;
-      }
-      .layer-item {
-        padding: 3px 0;
-      }
+      .map-legend { left: 8px; bottom: 139px; max-width: calc(100% - 72px); max-height: calc(100dvh - 284px); overflow-y: auto; }
+      .layers-control { bottom: 155px; }
+      .layer-control { max-height: calc(100dvh - 231px); }
+      .sidebar-reopen, .sidebar:not(.expanded) #recolher-sidebar { display: none; }
+      #recolher-sidebar { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+      body:has(.sidebar.expanded) .layers-control { visibility: hidden; }
+      #map:fullscreen .layers-control { bottom: 52px; }
+      #map:fullscreen .layer-control { max-height: calc(100dvh - 98px); }
+      body:has(.sidebar.expanded) .map-legend { visibility: hidden; }
 
       /* 3. Controles do MapLibre posicionados abaixo da top-bar */
       .maplibregl-ctrl-top-right {
@@ -414,15 +554,16 @@
         overflow: hidden;
         box-shadow: 0 -6px 24px rgba(0,0,0,0.22);
       }
+      .sidebar-heading { padding-top: 0; }
+      .sidebar:not(.expanded) #sidebar-conteudo, .sidebar:not(.expanded) .sidebar-links { display: none; }
       .sidebar.expanded {
         max-height: 78vh;
         overflow-y: auto;
       }
 
       .mobile-sheet-header {
-        display: flex;
+        display: flex; width: 100%; align-items: center; border: 0; background: #fff;
         flex-direction: column;
-        align-items: center;
         padding-bottom: 6px;
         cursor: pointer;
         user-select: none;
@@ -437,7 +578,7 @@
       .toggle-sheet-text {
         font-size: 0.7rem;
         font-weight: 700;
-        color: var(--qgis-green);
+        color: #3d7026;
         text-transform: uppercase;
         letter-spacing: 0.03em;
       }
@@ -453,7 +594,7 @@
       .cta-text { display: none; }
       .btn-cta { padding: 8px 10px; font-size: 0.8rem; }
 
-      .kpi-grid { margin-bottom: 12px; gap: 6px; }
+      .kpi-grid { gap: 6px; }
       .kpi-card { padding: 6px 4px; }
       .kpi-val { font-size: 1.15rem; }
       .kpi-label { font-size: 0.64rem; }
@@ -471,133 +612,161 @@
 </div>
 <div id="hover-tooltip" class="hover-tooltip"></div>
 
-<!-- Barra Superior Unificada (Busca + Botão Camadas no Mobile) -->
+<!-- Busca de municípios -->
 <div class="top-bar">
   <div class="search-box">
     <div class="search-input-wrap">
       <span>&#128269;</span>
-      <input type="text" id="search-input" placeholder="Buscar município..." autocomplete="off" />
+      <input type="text" id="search-input" placeholder="Buscar município..." aria-label="Buscar município" autocomplete="off" />
+      <button type="button" id="clear-search" class="btn-clear-search" aria-label="Limpar busca" title="Limpar busca" hidden>&times;</button>
     </div>
     <div id="search-results" class="search-results"></div>
   </div>
 
-  <button class="btn-mobile-layers" onclick="toggleMobileLayers()">
-    &#128506; Camadas
-  </button>
 </div>
 
 <!-- Painel Lateral (Desktop) / Bottom Sheet (Mobile) -->
+<button type="button" class="sidebar-reopen" id="abrir-sidebar" aria-controls="sidebar" aria-expanded="false" title="Mostrar indicadores do censo" aria-label="Expandir painel de indicadores" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7 5 5-5 5m6-10 5 5-5 5M4 5v14"/></svg><span>Dados e Metas</span></button>
 <aside class="sidebar" id="sidebar">
-  <div class="mobile-sheet-header" onclick="toggleMobileSidebar()">
-    <div class="drag-pill"></div>
-    <span class="toggle-sheet-text" id="toggle-sheet-label">&#9650; Ver Gráficos, Filtros e Downloads</span>
-  </div>
+  <div class="sidebar-heading">
+    <button type="button" class="mobile-sheet-header" id="toggle-sheet" aria-expanded="false" aria-controls="sidebar-conteudo" onclick="toggleMobileSidebar()">
+      <div class="drag-pill"></div>
+      <span class="toggle-sheet-text" id="toggle-sheet-label">&#9650; Ver Gráficos, Filtros e Downloads</span>
+    </button>
 
-  <div class="header">
-    <h1>Censo QGIS Brasil</h1>
-    <span class="badge-live"><span class="dot"></span> AO VIVO</span>
-  </div>
-  <p class="subtitle">
-    Distribuição geográfica anônima dos respondentes do Censo Nacional de Usuários QGIS Brasil.
-  </p>
-
-  <div class="cta-box">
-    <div class="cta-text">Ainda não colocou seu município no mapa?</div>
-    <a href="https://tally.so/r/ArLEON" target="_blank" rel="noopener noreferrer" class="btn-cta">
-      Participar do Censo QGIS Brasil &rarr;
-    </a>
-  </div>
-
-  <div class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-val" id="kpi-respostas">-</div>
-      <div class="kpi-label">Respostas</div>
+    <div class="header">
+      <h1>Censo QGIS Brasil</h1>
+      <span class="badge-live"><span class="dot"></span> AO VIVO</span>
+      <button type="button" class="sidebar-collapse" id="recolher-sidebar" aria-controls="sidebar" aria-expanded="true" title="Recolher menu lateral" aria-label="Recolher menu lateral"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7l-5 5 5 5m6-10-5 5 5 5M4 5v14"/></svg></button>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-val" id="kpi-municipios">-</div>
-      <div class="kpi-label">Municípios</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-val" id="kpi-ufs">-</div>
-      <div class="kpi-label">Estados</div>
+    <p class="subtitle">
+      Distribuição geográfica anônima dos respondentes do Censo Nacional de Usuários QGIS Brasil.
+    </p>
+
+    <div class="update-info">
+      <span id="last-update" role="status" aria-atomic="true">Aguardando dados do censo…</span>
+      <button type="button" class="btn-refresh" onclick="carregarDados()" title="Atualizar respostas do censo" aria-label="Atualizar respostas do censo">↻ Atualizar</button>
     </div>
   </div>
+  <div id="sidebar-conteudo">
+    <div id="filter-banner" class="filter-banner">
+      <span id="filter-label" role="status" aria-atomic="true"></span>
+      <button type="button" onclick="limparFiltro()">Limpar filtro</button>
+    </div>
 
-  <div id="filter-banner" class="filter-banner">
-    <span id="filter-label">Filtro ativo</span>
-    <button onclick="limparFiltro()">Limpar</button>
+    <div class="cta-box">
+      <div class="cta-text">Ainda não colocou seu município no mapa?</div>
+      <a href="https://tally.so/r/ArLEON" target="_blank" rel="noopener noreferrer" class="btn-cta">
+        Participar do Censo QGIS Brasil &rarr;
+      </a>
+    </div>
+
+    <div class="section-title metas-heading">
+      <span id="titulo-metas-painel">Metas do Censo</span>
+      <button type="button" id="abrir-metas" class="metas-botao" aria-haspopup="dialog" aria-controls="metas-censo" disabled>👑 Todas as metas (0/10) ›</button>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-respostas">-</div>
+        <div class="kpi-label">Respostas</div>
+        <div id="meta-respostas" hidden>
+          <progress class="meta-progresso" max="100" value="0" aria-label="Progresso da meta de respostas"></progress>
+          <span class="meta-fracao"></span>
+          <p class="meta-resumo"></p>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-municipios">-</div>
+        <div class="kpi-label">Municípios</div>
+        <div id="meta-municipios" hidden>
+          <progress class="meta-progresso" max="100" value="0" aria-label="Progresso da meta de municípios"></progress>
+          <span class="meta-fracao"></span>
+          <p class="meta-resumo"></p>
+        </div>
+      </div>
+    </div>
+    <p id="meta-ufs" class="meta-badge" title="26 Estados + Distrito Federal" hidden></p>
+
+    <div class="ranking-tabs" role="tablist" aria-label="Ranking territorial">
+      <button type="button" role="tab" id="tab-uf" aria-selected="true" aria-controls="chart-uf">Top UFs</button>
+      <button type="button" role="tab" id="tab-cidades" aria-selected="false" aria-controls="chart-cidades" tabindex="-1">Top Cidades</button>
+    </div>
+    <div id="chart-uf" role="tabpanel" aria-labelledby="tab-uf">Carregando dados...</div>
+    <div id="chart-cidades" role="tabpanel" aria-labelledby="tab-cidades" hidden>Carregando dados...</div>
+    <p class="section-hint" id="escopo-rankings" hidden></p>
+
+    <div class="section-title">Dados Abertos e Exportação</div>
+    <div class="download-grid">
+      <button class="btn-download" type="button" title="Baixar dados nacionais em GeoJSON" aria-label="Baixar dados nacionais em GeoJSON" id="btn-dl-geojson" onclick="baixarGeoJSON()" disabled>
+        &#11015; GeoJSON
+      </button>
+      <button class="btn-download" type="button" title="Baixar dados nacionais em CSV" aria-label="Baixar dados nacionais em CSV" id="btn-dl-csv" onclick="baixarCSV()" disabled>
+        &#11015; CSV
+      </button>
+      <button class="btn-download" id="btn-dl-png" type="button" aria-label="Exportar mapa e legenda em PNG" title="Exportar mapa e legenda em PNG" onclick="baixarPNG()" disabled>
+        &#128247; PNG
+      </button>
+    </div>
+    <p id="export-status" class="legend-note" role="status" hidden></p>
+    <div class="ranking-tabs" role="tablist" aria-label="Perfil dos respondentes">
+      <button type="button" role="tab" id="tab-so" aria-selected="true" aria-controls="painel-so">Sistema Operacional</button>
+      <button type="button" role="tab" id="tab-areas" aria-selected="false" aria-controls="painel-areas" tabindex="-1">Áreas Temáticas</button>
+    </div>
+    <div id="painel-so" role="tabpanel" aria-labelledby="tab-so">
+      <p class="section-hint">Múltipla escolha · toque para filtrar</p>
+      <p class="section-hint" id="escopo-so" hidden></p>
+      <div id="chart-so">-</div>
+    </div>
+    <div id="painel-areas" role="tabpanel" aria-labelledby="tab-areas" hidden>
+      <p class="section-hint">Toque para filtrar</p>
+      <p class="section-hint" id="escopo-areas" hidden></p>
+      <div id="chart-areas">-</div>
+    </div>
+
   </div>
-
-  <div class="section-title">
-    Top Estados (UF)
-    <span class="section-hint">toque para filtrar</span>
-  </div>
-  <div id="chart-uf">Carregando dados...</div>
-
-  <div class="section-title">
-    Sistema Operacional
-    <span class="section-hint">toque para filtrar</span>
-  </div>
-  <div id="chart-so">-</div>
-
-  <div class="section-title">
-    Principais Áreas Temáticas
-    <span class="section-hint">toque para filtrar</span>
-  </div>
-  <div id="chart-areas">-</div>
-
-  <div class="section-title">Dados Abertos e Exportação</div>
-  <div class="download-grid">
-    <button class="btn-download" id="btn-dl-geojson" onclick="baixarGeoJSON()" disabled>
-      &#11015; GeoJSON
-    </button>
-    <button class="btn-download" id="btn-dl-csv" onclick="baixarCSV()" disabled>
-      &#11015; CSV
-    </button>
-    <button class="btn-download" id="btn-dl-png" onclick="baixarPNG()">
-      &#128247; PNG
-    </button>
-  </div>
-  <a href="./censo_2014.html" class="link-historico">Ver resultados do Censo 2014</a>
-
-  <p style="margin-top: 12px; font-size: 0.78rem;"><a href="./privacidade.html" style="color: inherit;">Política de privacidade</a></p>
-
-  <div class="footer-info">
-    <span id="last-update">Atualizando...</span>
-    <button class="btn-refresh" onclick="carregarDados()">Atualizar</button>
-  </div>
+  <nav class="sidebar-links" aria-label="Links do censo">
+    <a href="./censo_2014.html">Censo 2014</a>
+    <a href="./privacidade.html">Política de privacidade</a>
+  </nav>
 </aside>
 
-<!-- Controle de Camadas Temáticas e Mapas Base -->
-<div class="layer-control" id="layer-control">
-  <div class="layer-control-header">
-    <h3 style="margin-bottom:0;">Visualização dos Dados</h3>
-    <button class="btn-close-layers" onclick="toggleMobileLayers()">Fechar &#10005;</button>
+<dialog class="metas-dialogo" id="metas-censo" aria-labelledby="metas-titulo">
+  <header class="metas-dialogo-header">
+    <h2 id="metas-titulo">Metas do Censo QGIS Brasil (0 de 10 concluídas)</h2>
+    <form method="dialog"><button class="metas-botao" aria-label="Fechar trilha de metas" autofocus>Fechar</button></form>
+  </header>
+  <div class="ranking-tabs metas-abas" role="tablist" aria-label="Trilhas de metas">
+    <button type="button" role="tab" id="aba-meta-respostas" aria-controls="trilha-meta-respostas" aria-selected="true">Respostas</button>
+    <button type="button" role="tab" id="aba-meta-municipios" aria-controls="trilha-meta-municipios" aria-selected="false" tabindex="-1">Municípios</button>
   </div>
-  <label class="layer-item">
-    <input type="checkbox" id="chk-censo" checked onchange="alternarCamada('censo', this.checked)" />
-    <span class="legend-dot"></span> Círculos Proporcionais
-  </label>
-  <label class="layer-item">
-    <input type="checkbox" id="chk-heat" onchange="alternarCamada('heat', this.checked)" />
-    <span class="legend-heat"></span> Mapa de Calor (Heatmap)
-  </label>
-  <label class="layer-item">
-    <input type="checkbox" id="chk-coropletico" checked onchange="alternarCamada('coropletico', this.checked)" />
-    <span class="legend-choropleth"></span> Densidade por Estado (UFs)
-  </label>
+  <div class="metas-trilhas">
+    <section id="trilha-meta-respostas" role="tabpanel" aria-labelledby="aba-meta-respostas"></section>
+    <section id="trilha-meta-municipios" role="tabpanel" aria-labelledby="aba-meta-municipios" hidden></section>
+  </div>
+  <div class="metas-acoes">
+    <button type="button" class="metas-botao" id="compartilhar-metas">Compartilhar progresso</button>
+    <p class="meta-resumo" id="metas-status" role="status"></p>
+    <textarea readonly hidden id="metas-copia" aria-label="Resumo para copiar"></textarea>
+  </div>
+</dialog>
 
-  <h3 class="group-sep">Limites Territoriais (IBGE)</h3>
-  <label class="layer-item">
-    <input type="checkbox" id="chk-uf" checked onchange="alternarCamada('uf', this.checked)" />
-    <span class="legend-line-uf"></span> Limite dos Estados
-  </label>
-  <label class="layer-item">
-    <input type="checkbox" id="chk-mun" checked onchange="alternarCamada('mun', this.checked)" />
-    <span class="legend-line-mun"></span> Limite dos Municípios (Zoom &ge; 6)
-  </label>
-
-  <h3 class="group-sep">Mapa Base (Sem API Key)</h3>
+<!-- Controle de Camadas Temáticas e Mapas Base -->
+<button type="button" id="abrir-camadas" aria-controls="layer-control" aria-expanded="false" title="Abrir camadas do mapa" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Camadas</span></button>
+<div class="layer-control" id="layer-control" hidden>
+  <div class="layer-control-header">
+    <h3>Camadas e Mapa Base</h3>
+    <button type="button" class="btn-close-layers" title="Fechar camadas" aria-label="Fechar camadas" aria-controls="layer-control" aria-expanded="true">&times;</button>
+  </div>
+  <div role="group" aria-label="Visualização dos dados">
+    <label class="layer-item"><input type="checkbox" name="tema" value="censo" checked /> <span class="layer-swatch circulos" aria-hidden="true"></span> Círculos Proporcionais</label>
+    <label class="layer-item"><input type="checkbox" name="tema" value="heat" /> <span class="layer-swatch calor" aria-hidden="true"></span> Mapa de Calor</label>
+    <label class="layer-item"><input type="checkbox" name="tema" value="coropletico" checked /> <span class="layer-swatch estados" aria-hidden="true"></span> Densidade por UF</label>
+    <label class="layer-item"><input type="checkbox" name="tema" value="densidade-mun" /> <span class="layer-swatch cidades" aria-hidden="true"></span> Respostas por Cidade</label>
+  </div>
+  <h3 class="section-title">Limites Territoriais (IBGE)</h3>
+  <label class="layer-item"><input type="checkbox" id="chk-uf" checked onchange="alternarCamada('uf', this.checked)" /> Limites das UFs</label>
+  <label class="layer-item"><input type="checkbox" id="chk-mun" onchange="alternarCamada('mun', this.checked)" /> Limite dos Municípios (zoom ≥ 6)</label>
+  <h3 class="section-title">Mapa Base</h3>
   <label class="layer-item">
     <input type="radio" name="basemap" value="claro" checked onchange="trocarBasemap(this.value)" />
     Claro Minimalista (Esri Gray)
@@ -624,10 +793,192 @@
   </label>
 </div>
 
+<section id="map-legend" class="map-legend" aria-labelledby="legend-title">
+  <h2 id="legend-title"></h2>
+  <label class="legend-camada" id="legend-camada" hidden>
+    Legenda da camada
+    <select id="legend-tema"></select>
+  </label>
+  <div id="legend-metric" class="legend-metric" role="group" aria-label="Medida estadual" hidden>
+    <button type="button" data-metrica="contagem" title="Mostrar contagem estadual" aria-label="Mostrar contagem estadual" aria-pressed="true">Contagem</button>
+    <button type="button" data-metrica="taxa" title="Mostrar respostas por 100 mil habitantes" aria-label="Mostrar respostas por 100 mil habitantes" aria-pressed="false">Por 100 mil hab.</button>
+  </div>
+  <ul id="legend-classes"></ul>
+  <p id="legend-note" class="legend-note" hidden></p>
+</section>
+
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbykmu65_6sQ5LQ7nmUw1q_vd6W4TGanrwKdKKW_dDvr20O_PSI-W3tAwcCcxrcunbyy/exec';
 
+  const FORMULARIO_CENSO = 'https://tally.so/r/ArLEON';
+  const IBGE_LOCALIDADES = 'https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome';
+  const METAS_CENSO = {
+    respostas: { titulo: 'Respostas', campo: 'total_respostas', niveis: [
+      [670, 'Recorde Histórico (Censo 2014)', 'Superar os 669 participantes da primeira edição.'],
+      [1000, 'Grande Auditório de Congresso', 'Lotar o auditório principal de um grande evento nacional.'],
+      [1500, 'Theatro Municipal Lotado', 'Capacidade equivalente ao Theatro Municipal de SP/RJ.', 'Theatro Municipal'],
+      [3000, 'Pavilhão de Convenções Completo', 'Público de uma feira nacional completa de geotecnologias.'],
+      [5000, 'Arena Poliesportiva Lotada', 'Capacidade de uma arena indoor nacional, como a Arena Carioca.']
+    ] },
+    municipios: { titulo: 'Municípios Alcançados', campo: 'total_municipios', niveis: [
+      [225, 'Recorde Histórico (Censo 2014)', 'Superar os 224 municípios da primeira edição.', 'Recorde Histórico'],
+      [500, '500 Cidades no Mapa (~9% do Brasil)', 'Quase 1 em cada 11 municípios brasileiros representados.', '~9% do Brasil'],
+      [750, 'Interiorização Consolidada (~13,5%)', 'Cerca de 1 em cada 7 cidades do país conectadas.', 'Interiorização (~13,5%)'],
+      [1000, 'O Marco de 1.000 Municípios (~18%)', 'Quase 1 em cada 5 municípios brasileiros no mapa.', '~18% do Brasil'],
+      [1500, 'Mais de 1/4 do País (~27%)', 'Presença em mais de um quarto de todas as prefeituras do Brasil.', '~27% do Brasil']
+    ] }
+  };
+  const inteiro = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0, useGrouping: 'always' });
+  const dialogoMetas = document.getElementById('metas-censo');
+  const abrirMetas = document.getElementById('abrir-metas');
+
+  function progressoMeta(meta, atual) {
+    const faltam = Math.max(0, meta - atual);
+    return { faltam, percentual: 100 * (meta - faltam) / meta };
+  }
+
+  function resumoMetas(trilha, metadata) {
+    const atual = Math.max(0, Number(metadata[trilha.campo]) || 0);
+    const conquistadas = trilha.niveis.filter(([meta]) => atual >= meta).length;
+    const ativa = trilha.niveis[conquistadas];
+    return { atual, conquistadas, ativa };
+  }
+
+  function preencherProgresso(bloco, atual, nivel, etapa) {
+    const [meta, titulo, , curto = titulo] = nivel;
+    const { faltam, percentual } = progressoMeta(meta, atual);
+    const progresso = bloco.querySelector('progress');
+    progresso.value = percentual;
+    progresso.setAttribute('aria-valuetext', `${inteiro.format(percentual)}% · faltam ${inteiro.format(faltam)}`);
+    bloco.querySelector('.meta-fracao').textContent = `${inteiro.format(atual)} / ${inteiro.format(meta)}`;
+    bloco.querySelector('.meta-resumo').textContent = faltam
+      ? `Meta ${etapa}: ${curto} · ${faltam === 1 ? 'falta' : 'faltam'} ${inteiro.format(faltam)}`
+      : '✓ Todas as metas conquistadas';
+  }
+
+  function atualizarMetas(metadata) {
+    let total = 0;
+    let conquistas = 0;
+    for (const [id, trilha] of Object.entries(METAS_CENSO)) {
+      const { atual, conquistadas, ativa } = resumoMetas(trilha, metadata);
+      document.getElementById(`kpi-${id}`).textContent = inteiro.format(atual);
+      const bloco = document.getElementById(`meta-${id}`);
+      preencherProgresso(bloco, atual, ativa || trilha.niveis.at(-1), conquistadas + 1);
+      bloco.hidden = false;
+      total += trilha.niveis.length;
+      conquistas += conquistadas;
+    }
+    const ufs = Number(metadata.total_ufs) || 0;
+    const faixa = document.getElementById('meta-ufs');
+    const completa = ufs === 27;
+    faixa.textContent = completa
+      ? '✓ 27 de 27 UFs representadas (26 Estados + DF)'
+      : `${ufs} de 27 ${ufs === 1 ? 'UF representada' : 'UFs representadas'}`;
+    faixa.classList.toggle('conquistada', completa);
+    faixa.hidden = false;
+    abrirMetas.textContent = `👑 Todas as metas (${conquistas}/${total}) ›`;
+    document.getElementById('metas-titulo').textContent = `Metas do Censo QGIS Brasil (${conquistas} de ${total} concluídas)`;
+    abrirMetas.disabled = false;
+    if (dialogoMetas.open) renderizarTrilhas(metadata);
+  }
+
+  function renderizarTrilhas(metadata) {
+    for (const [id, trilha] of Object.entries(METAS_CENSO)) {
+      const { atual, conquistadas } = resumoMetas(trilha, metadata);
+      const secao = document.getElementById(`trilha-meta-${id}`);
+      const titulo = document.createElement('h3');
+      titulo.textContent = trilha.titulo;
+      const lista = document.createElement('ol');
+      trilha.niveis.forEach(([meta, nome, descricao], indice) => {
+        const item = document.createElement('li');
+        const conquistada = indice < conquistadas;
+        const ativa = indice === conquistadas;
+        item.className = conquistada ? 'conquistada' : ativa ? 'ativa' : '';
+        const estado = document.createElement('span');
+        estado.className = 'meta-estado';
+        estado.textContent = conquistada ? '✓ Concluída' : ativa ? 'Meta Atual' : 'Próxima Meta';
+        const rotulo = document.createElement('strong');
+        rotulo.textContent = `${inteiro.format(meta)} · ${nome}`;
+        const contexto = document.createElement('p');
+        contexto.className = 'meta-resumo';
+        contexto.textContent = descricao;
+        item.append(estado, rotulo, contexto);
+        if (ativa) {
+          const progresso = document.createElement('div');
+          progresso.innerHTML = '<progress class="meta-progresso" max="100" value="0"></progress><span class="meta-fracao"></span><p class="meta-resumo"></p>';
+          progresso.querySelector('progress').setAttribute('aria-label', `Progresso em ${trilha.titulo.toLowerCase()}`);
+          preencherProgresso(progresso, atual, trilha.niveis[indice], indice + 1);
+          item.append(progresso);
+        }
+        lista.append(item);
+      });
+      secao.replaceChildren(titulo, lista);
+    }
+  }
+
+  abrirMetas.addEventListener('click', () => {
+    renderizarTrilhas(dadosGeoJSONAtual.metadata || {});
+    document.getElementById('metas-status').textContent = '';
+    document.getElementById('metas-copia').hidden = true;
+    dialogoMetas.showModal();
+  });
+
+  document.getElementById('compartilhar-metas').addEventListener('click', async () => {
+    const metadata = dadosGeoJSONAtual.metadata || {};
+    const linhas = Object.values(METAS_CENSO).map(trilha => {
+      const { atual, conquistadas, ativa } = resumoMetas(trilha, metadata);
+      const proxima = ativa ? ` Próxima meta: ${inteiro.format(ativa[0])} (${ativa[1]}).` : '';
+      return `${trilha.titulo}: ${inteiro.format(atual)} · ${conquistadas}/${trilha.niveis.length} metas.${proxima}`;
+    });
+    const link = /^https?:$/.test(location.protocol) ? new URL(location.pathname, location.origin).href : FORMULARIO_CENSO;
+    const resumo = ['Metas do Censo QGIS Brasil', ...linhas, link].join('\n');
+    const status = document.getElementById('metas-status');
+    const campo = document.getElementById('metas-copia');
+    try {
+      await navigator.clipboard.writeText(resumo);
+      campo.hidden = true;
+      status.textContent = 'Progresso copiado.';
+    } catch {
+      campo.value = resumo;
+      campo.hidden = false;
+      campo.focus();
+      campo.select();
+      status.textContent = 'Selecione e copie o resumo para compartilhar.';
+    }
+  });
+
+  const TEMAS = {
+    censo: { nome: 'Círculos Proporcionais', camadas: ['censo-circles', 'censo-labels'] },
+    heat: { nome: 'Mapa de Calor', camadas: ['censo-heatmap'] },
+    coropletico: { nome: 'Densidade por UF', camadas: ['estados-tematico', 'estados-bordas-tematicas'] },
+    'densidade-mun': { nome: 'Respostas por Cidade', camadas: ['municipios-fill'] }
+  };
+  const CORES_ESTADUAIS = [
+    'rgba(88, 150, 50, 0.02)', 'rgba(147, 176, 35, 0.22)',
+    'rgba(88, 150, 50, 0.38)', 'rgba(70, 128, 38, 0.48)', 'rgba(45, 90, 18, 0.55)'
+  ];
+  const FAIXAS_ESTADUAIS = {
+    contagem: [[0, '0'], [10, '10'], [25, '25'], [50, '50'], [100, '100+']],
+    taxa: [[0, '0'], [0.25, '0,25'], [0.5, '0,5'], [1, '1'], [2, '2+']]
+  };
+  const FAIXAS_MUNICIPAIS = [
+    [1, '#D5EFED', '1–4'], [5, '#84C7C4', '5–9'], [10, '#48A5A6', '10–14'],
+    [15, '#207B87', '15–29'], [30, '#075064', '30+']
+  ];
+  const FAIXAS_CIRCULOS = [
+    [1, 5, '#3D7026', '1 resposta'], [2, 8, '#3D7026', '2–9 respostas'],
+    [10, 13, '#3D7026', '10–24 respostas'], [25, 19, '#3D7026', '25+ respostas']
+  ];
+  const CORES_CALOR = ['#A1DAB4', '#41B6C4', '#2C7FB8', '#253494'];
+  const IBGE_POPULACAO = 'https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/2026/variaveis/9324?localidades=N3%5Ball%5D';
+  const temasAtivos = new Set(['censo', 'coropletico']);
+  let temaLegenda = 'censo';
+  let metricaEstadual = 'contagem';
+  let populacaoUF = {};
+  let estadoPopulacao = 'pendente';
+
   const IBGE_UF_GEOJSON = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF';
+  const ZOOM_LIMITES_MUNICIPAIS = 6;
   const IBGE_MUN_GEOJSON = 'https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=municipio';
 
   const COD_PARA_UF = {
@@ -637,6 +988,13 @@
     '50':'MS','51':'MT','52':'GO','53':'DF'
   };
 
+  const CODIGOS_CAPITAIS = {
+    AC: '1200401', AL: '2704302', AP: '1600303', AM: '1302603', BA: '2927408',
+    CE: '2304400', ES: '3205309', GO: '5208707', MA: '2111300', MT: '5103403',
+    MS: '5002704', MG: '3106200', PA: '1501402', PB: '2507507', PR: '4106902',
+    PE: '2611606', PI: '2211001', RJ: '3304557', RN: '2408102', RS: '4314902',
+    RO: '1100205', RR: '1400100', SC: '4205407', SP: '3550308', SE: '2800308', TO: '1721000'
+  };
   const NOMES_UF = {
     AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará',
     DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão',
@@ -653,14 +1011,10 @@
     const sidebar = document.getElementById('sidebar');
     const label = document.getElementById('toggle-sheet-label');
     const expanded = sidebar.classList.toggle('expanded');
+    document.getElementById('toggle-sheet').setAttribute('aria-expanded', String(expanded));
     label.innerHTML = expanded
       ? '&#9660; Recolher Painel e Ver Mapa'
       : '&#9650; Ver Gráficos, Filtros e Downloads';
-  }
-
-  function toggleMobileLayers() {
-    const lc = document.getElementById('layer-control');
-    lc.classList.toggle('open');
   }
 
   const estiloMapa = {
@@ -724,7 +1078,16 @@
     style: estiloMapa,
     center: isMobile ? [-53.0, -16.5] : [-52.5, -14.5],
     zoom: isMobile ? 3.2 : 3.8,
-    preserveDrawingBuffer: true
+    preserveDrawingBuffer: true,
+    locale: {
+      'NavigationControl.ZoomIn': 'Aproximar mapa',
+      'NavigationControl.ZoomOut': 'Afastar mapa',
+      'NavigationControl.ResetBearing': 'Restaurar orientação do mapa',
+      'GeolocateControl.FindMyLocation': 'Localizar minha posição',
+      'GeolocateControl.LocationNotAvailable': 'Localização indisponível',
+      'FullscreenControl.EnterFullscreen': 'Abrir mapa em tela cheia',
+      'FullscreenControl.ExitFullscreen': 'Sair da tela cheia'
+    }
   });
 
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
@@ -734,13 +1097,25 @@
     trackUserLocation: false
   }), 'top-right');
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: 'metric' }), 'bottom-left');
+  const rotulosMapa = {
+    'zoom-in': 'Aproximar mapa', 'zoom-out': 'Afastar mapa', compass: 'Restaurar orientação do mapa',
+    fullscreen: 'Alternar tela cheia', geolocate: 'Localizar minha posição'
+  };
+  for (const [classe, rotulo] of Object.entries(rotulosMapa)) {
+    const botao = map.getContainer().querySelector(`.maplibregl-ctrl-${classe}`);
+    if (botao) {
+      botao.title = rotulo;
+      botao.setAttribute('aria-label', rotulo);
+    }
+  }
 
   class ResetViewControl {
     onAdd(mapInstance) {
       this._btn = document.createElement('button');
       this._btn.className = 'maplibregl-ctrl-icon';
       this._btn.type = 'button';
-      this._btn.title = 'Visão Geral do Brasil';
+      this._btn.title = 'Visão geral do Brasil';
+      this._btn.setAttribute('aria-label', this._btn.title);
       this._btn.innerHTML = '&#127463;&#127479;';
       this._btn.style.fontSize = '15px';
       this._btn.onclick = () => {
@@ -761,12 +1136,189 @@
   }
   map.addControl(new ResetViewControl(), 'top-right');
 
+  const painelCamadas = document.getElementById('layer-control');
+  const botaoCamadas = document.getElementById('abrir-camadas');
+  const controleCamadas = document.createElement('div');
+  controleCamadas.className = 'layers-control';
+  controleCamadas.append(botaoCamadas, painelCamadas);
+  map.getContainer().append(controleCamadas);
+  const legenda = document.getElementById('map-legend');
+  map.getContainer().append(legenda);
+
+  function mostrarCamadas(aberto, devolverFoco = false) {
+    painelCamadas.hidden = !aberto;
+    botaoCamadas.hidden = aberto;
+    botaoCamadas.setAttribute('aria-expanded', String(aberto));
+    if (devolverFoco) botaoCamadas.focus();
+  }
+
+  mostrarCamadas(true);
+  botaoCamadas.addEventListener('click', () => {
+    mostrarCamadas(true);
+    painelCamadas.querySelector('.btn-close-layers').focus();
+  });
+  painelCamadas.querySelector('.btn-close-layers').addEventListener('click', () => mostrarCamadas(false, true));
+  controleCamadas.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !painelCamadas.hidden) {
+      e.stopPropagation();
+      mostrarCamadas(false, true);
+    }
+  });
+  painelCamadas.addEventListener('change', e => {
+    if (e.target.name === 'tema') alternarTema(e.target.value, e.target.checked);
+  });
+
+  const abrirSidebar = document.getElementById('abrir-sidebar');
+  const recolherSidebar = document.getElementById('recolher-sidebar');
+
+  function mostrarSidebarDesktop(aberto) {
+    document.body.classList.toggle('sidebar-recolhida', !aberto);
+    abrirSidebar.hidden = aberto;
+    recolherSidebar.setAttribute('aria-expanded', String(aberto));
+    (aberto ? recolherSidebar : abrirSidebar).focus();
+  }
+
+  abrirSidebar.addEventListener('click', () => mostrarSidebarDesktop(true));
+  recolherSidebar.addEventListener('click', () => {
+    if (window.innerWidth <= 768) {
+      toggleMobileSidebar();
+      document.getElementById('toggle-sheet').focus();
+    } else {
+      mostrarSidebarDesktop(false);
+    }
+  });
+
+  const seletorLegenda = document.getElementById('legend-tema');
+  seletorLegenda.addEventListener('change', () => {
+    temaLegenda = seletorLegenda.value;
+    atualizarLegenda();
+  });
+
+  function itensLegenda(tema = temaLegenda) {
+    if (!tema) return [];
+    if (tema === 'censo') {
+      return FAIXAS_CIRCULOS.map(([, raio, cor, rotulo]) => ({ raio, cor, rotulo }));
+    }
+    if (tema === 'heat') {
+      return [{ cor: `linear-gradient(90deg, ${CORES_CALOR.join(',')})`, rotulo: 'Menor → maior concentração' }];
+    }
+    if (tema === 'coropletico') {
+      return FAIXAS_ESTADUAIS[metricaEstadual].map(([, rotulo], i) => ({ cor: CORES_ESTADUAIS[i], rotulo }));
+    }
+    return FAIXAS_MUNICIPAIS.map(([, cor, rotulo]) => ({ cor, rotulo }));
+  }
+
+  function notaLegenda(tema = temaLegenda) {
+    if (tema === 'densidade-mun') return 'Respostas por município';
+    if (tema === 'coropletico') {
+      if (estadoPopulacao === 'erro') return 'População IBGE indisponível. Selecione a taxa para tentar novamente.';
+      if (estadoPopulacao === 'carregando') return 'Consultando a população do IBGE…';
+      return metricaEstadual === 'taxa' ? 'Escala contínua · respostas por 100 mil hab. (IBGE 2026)' : 'Escala contínua · respostas por UF';
+    }
+    return '';
+  }
+
+  function atualizarLegenda() {
+    legenda.hidden = temasAtivos.size === 0;
+    document.getElementById('legend-camada').hidden = temasAtivos.size < 2;
+    seletorLegenda.replaceChildren(...[...temasAtivos].map(tema => {
+      const opcao = document.createElement('option');
+      opcao.value = tema;
+      opcao.textContent = TEMAS[tema].nome;
+      return opcao;
+    }));
+    seletorLegenda.value = temaLegenda || '';
+    document.getElementById('legend-title').textContent = TEMAS[temaLegenda]?.nome || '';
+    document.getElementById('legend-metric').hidden = temaLegenda !== 'coropletico';
+    document.querySelectorAll('[data-metrica]').forEach(botao => {
+      botao.setAttribute('aria-pressed', String(botao.dataset.metrica === metricaEstadual));
+    });
+    const nota = document.getElementById('legend-note');
+    nota.textContent = notaLegenda();
+    nota.hidden = !nota.textContent;
+    document.getElementById('legend-classes').replaceChildren(...itensLegenda().map(({ cor, rotulo, raio }) => {
+      const item = document.createElement('li');
+      const amostra = document.createElement('span');
+      amostra.className = 'legend-sample';
+      amostra.setAttribute('aria-hidden', 'true');
+      const simbolo = document.createElement('i');
+      simbolo.style.background = cor;
+      simbolo.style.width = raio ? `${raio * 2}px` : '40px';
+      simbolo.style.height = raio ? `${raio * 2}px` : '12px';
+      simbolo.style.border = raio ? '2px solid #fff' : '1px solid #64748b';
+      simbolo.style.borderRadius = raio ? '50%' : '2px';
+      if (raio) simbolo.style.boxShadow = '0 0 0 1px #64748b';
+      amostra.append(simbolo);
+      item.append(amostra, rotulo);
+      return item;
+    }));
+  }
+
+  function corEstados() {
+    const propriedade = metricaEstadual === 'taxa' ? 'taxa_uf' : 'total_uf';
+    const rampa = ['interpolate', ['linear'], ['number', ['get', propriedade], 0],
+      ...FAIXAS_ESTADUAIS[metricaEstadual].flatMap(([valor], i) => [valor, CORES_ESTADUAIS[i]])];
+    return metricaEstadual === 'taxa' ? ['case', ['==', ['get', propriedade], null], '#e2e8f0', rampa] : rampa;
+  }
+
+  async function carregarPopulacao() {
+    if (estadoPopulacao === 'carregando' || estadoPopulacao === 'pronto') return;
+    estadoPopulacao = 'carregando';
+    atualizarLegenda();
+    try {
+      const resposta = await fetch(IBGE_POPULACAO, { signal: AbortSignal.timeout(12000) });
+      if (!resposta.ok) throw new Error('Consulta ao IBGE indisponível');
+      const dados = await resposta.json();
+      populacaoUF = Object.fromEntries(dados[0].resultados[0].series.map(({ localidade, serie }) =>
+        [COD_PARA_UF[localidade.id], Number(serie['2026'])]
+      ));
+      if (!Object.values(COD_PARA_UF).every(uf => populacaoUF[uf] > 0)) throw new Error('População incompleta');
+      estadoPopulacao = 'pronto';
+      atualizarCoropleticoEstados();
+      if (map.getLayer('estados-tematico')) map.setPaintProperty('estados-tematico', 'fill-color', corEstados());
+    } catch (erro) {
+      populacaoUF = {};
+      estadoPopulacao = 'erro';
+      metricaEstadual = 'contagem';
+      if (map.getLayer('estados-tematico')) map.setPaintProperty('estados-tematico', 'fill-color', corEstados());
+      console.warn(erro);
+    }
+    atualizarLegenda();
+    const taxaFicha = popupTerritorial?.getElement().querySelector('[data-taxa-uf]');
+    if (taxaFicha) taxaFicha.textContent = textoTaxaUF(taxaFicha.dataset.taxaUf, taxaFicha.dataset.respostas);
+  }
+
+  document.getElementById('legend-metric').addEventListener('click', e => {
+    const metrica = e.target.dataset.metrica;
+    if (!metrica) return;
+    metricaEstadual = metrica;
+    if (metrica === 'taxa') carregarPopulacao();
+    if (map.getLayer('estados-tematico')) map.setPaintProperty('estados-tematico', 'fill-color', corEstados());
+    atualizarLegenda();
+  });
+  atualizarLegenda();
+
   let mapaPronto = false;
   let dadosGeoJSONAtual = null;
   let malhaEstadosGeoJSON = null;
+  let estadosPorUF = new Map();
+  let popupTerritorial = null;
+  let feicaoPopupAtiva = null;
+  let chaveTooltip = null;
+  let rankingUFs = [];
+  let municipiosPorUF = new Map();
+  let statsMunicipios = new Map();
+  let codigosMunicipais = new Set();
+  let geometriasMunicipais = new Map();
+  let totaisMunicipaisPorUF = {};
+  let municipiosColoridos = new Map();
   let feicaoDestacada = null;
   let filtroAtivo = null;
   let carregandoDados = false;
+  let ultimaAtualizacao = null;
+  const formatoAtualizacao = new Intl.DateTimeFormat('pt-BR', {
+    hour: '2-digit', minute: '2-digit'
+  });
 
   async function carregarMalhaIBGE(sourceId, url, salvarEmEstados = false) {
     try {
@@ -777,7 +1329,18 @@
         malhaEstadosGeoJSON = data;
         atualizarCoropleticoEstados();
       } else if (map.getSource(sourceId)) {
+        geometriasMunicipais = new Map(data.features.map(f => [String(f.properties.codarea), f.geometry]));
+        codigosMunicipais = new Set(geometriasMunicipais.keys());
+        totaisMunicipaisPorUF = {};
+        for (const codigo of codigosMunicipais) {
+          const uf = COD_PARA_UF[codigo.slice(0, 2)];
+          if (/^\d{7}$/.test(codigo) && uf) {
+            totaisMunicipaisPorUF[uf] = (totaisMunicipaisPorUF[uf] || 0) + 1;
+          }
+        }
         map.getSource(sourceId).setData(data);
+        atualizarCoropleticoEstados();
+        if (dadosGeoJSONAtual) atualizarFonteCenso();
       }
     } catch (e) {
       console.warn(`Aviso ao carregar malha ${sourceId}:`, e);
@@ -788,16 +1351,32 @@
     if (!malhaEstadosGeoJSON || !map.getSource('malha-estados')) return;
     const porUF = (dadosGeoJSONAtual && dadosGeoJSONAtual.metadata && dadosGeoJSONAtual.metadata.por_uf) || {};
 
+    const municipiosComResposta = {};
+    for (const { properties: p } of dadosGeoJSONAtual?.features || []) {
+      const codigo = String(p.cd_mun);
+      const uf = COD_PARA_UF[codigo.slice(0, 2)];
+      if (p.total_usuarios > 0 && uf && /^\d{7}$/.test(codigo) &&
+          (!codigosMunicipais.size || codigosMunicipais.has(codigo))) {
+        (municipiosComResposta[uf] ||= new Set()).add(codigo);
+      }
+    }
+
     const featuresEnriquecidas = malhaEstadosGeoJSON.features.map(f => {
       const cod = String(f.properties.codarea || '').slice(0, 2);
       const sigla = COD_PARA_UF[cod] || '';
       const qtd = porUF[sigla] || 0;
       return {
         ...f,
-        properties: { ...f.properties, sigla_uf: sigla, total_uf: qtd }
+        properties: {
+          ...f.properties, sigla_uf: sigla, total_uf: Number(qtd),
+          taxa_uf: populacaoUF[sigla] > 0 ? 100000 * qtd / populacaoUF[sigla] : null,
+          total_municipios: totaisMunicipaisPorUF[sigla] || 0,
+          municipios_com_resposta: municipiosComResposta[sigla]?.size || 0
+        }
       };
     });
 
+    estadosPorUF = new Map(featuresEnriquecidas.map(f => [f.properties.sigla_uf, f]));
     map.getSource('malha-estados').setData({
       type: 'FeatureCollection',
       features: featuresEnriquecidas
@@ -807,17 +1386,19 @@
   map.on('load', () => {
     map.addSource('malha-municipios', {
       type: 'geojson',
+      promoteId: 'codarea',
       data: { type: 'FeatureCollection', features: [] }
     });
     map.addLayer({
       id: 'municipios-outline',
       type: 'line',
       source: 'malha-municipios',
-      minzoom: 5.5,
+      minzoom: ZOOM_LIMITES_MUNICIPAIS,
+      layout: { visibility: document.getElementById('chk-mun').checked ? 'visible' : 'none' },
       paint: {
-        'line-color': '#94a3b8',
-        'line-width': ['interpolate', ['linear'], ['zoom'], 5.5, 0.4, 9, 1.1],
-        'line-opacity': 0.7
+        'line-color': '#1e293b',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.45, 6, 0.75, 9, 1.25],
+        'line-opacity': 0.9
       }
     });
 
@@ -830,18 +1411,36 @@
       id: 'estados-fill',
       type: 'fill',
       source: 'malha-estados',
-      paint: {
-        'fill-color': [
-          'interpolate', ['linear'], ['get', 'total_uf'],
-          0, 'rgba(88, 150, 50, 0.02)',
-          1, 'rgba(147, 176, 35, 0.22)',
-          5, 'rgba(88, 150, 50, 0.38)',
-          15, 'rgba(45, 90, 18, 0.55)'
-        ]
-      }
+      paint: { 'fill-color': 'rgba(0, 0, 0, 0)' }
     });
     map.addLayer({
+      id: 'estados-tematico', type: 'fill', source: 'malha-estados',
+      paint: { 'fill-color': corEstados() }
+    });
+    map.addLayer({
+      id: 'estados-bordas-tematicas', type: 'line', source: 'malha-estados',
+      paint: {
+        'line-color': 'rgba(51, 65, 85, 0.36)',
+        'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 1.6, 0.7]
+      }
+    });
+    map.moveLayer('municipios-outline');
+    map.addLayer({
+      id: 'municipios-fill',
+      type: 'fill',
+      source: 'malha-municipios',
+      paint: {
+        'fill-color': [
+          'step', ['number', ['feature-state', 'respostas'], 0],
+          'rgba(0, 0, 0, 0)', ...FAIXAS_MUNICIPAIS.flatMap(([minimo, cor]) => [minimo, cor])
+        ],
+        'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.9, 0.72]
+      }
+    }, 'municipios-outline');
+
+    map.addLayer({
       id: 'estados-outline',
+      layout: { visibility: document.getElementById('chk-uf').checked ? 'visible' : 'none' },
       type: 'line',
       source: 'malha-estados',
       paint: {
@@ -863,93 +1462,71 @@
       }
     });
 
+    map.moveLayer('estados-bordas-tematicas');
     configurarInteracaoMapa();
     mapaPronto = true;
+    atualizarVisibilidadeTemas();
+    trocarBasemap(document.querySelector('input[name=basemap]:checked').value);
     carregarDados();
     carregarMalhaIBGE('malha-estados', IBGE_UF_GEOJSON, true);
     carregarMalhaIBGE('malha-municipios', IBGE_MUN_GEOJSON, false);
   });
 
   function criarCamadasCenso(geojson) {
-    const visibilidadeCirculos = document.getElementById('chk-censo').checked ? 'visible' : 'none';
-    const visibilidadeCalor = document.getElementById('chk-heat').checked ? 'visible' : 'none';
-
-    map.addSource('censo-qgis', {
-      type: 'geojson',
-      generateId: true,
-      data: geojson
-    });
+    map.addSource('censo-qgis', { type: 'geojson', generateId: true, data: geojson });
+    const respostas = ['to-number', ['get', 'total_usuarios'], 0];
 
     map.addLayer({
       id: 'censo-heatmap',
       type: 'heatmap',
       source: 'censo-qgis',
-      layout: { visibility: visibilidadeCalor },
       paint: {
         'heatmap-weight': ['interpolate', ['linear'], ['get', 'total_usuarios'], 1, 0.4, 10, 1],
         'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 3, 1, 9, 3],
         'heatmap-color': [
           'interpolate', ['linear'], ['heatmap-density'],
-          0, 'rgba(88,150,50,0)',
-          0.2, '#bbf7d0',
-          0.4, '#93b023',
-          0.6, '#589632',
-          0.8, '#eab308',
-          1, '#dc2626'
+          0, 'rgba(232, 245, 233, 0)',
+          0.2, CORES_CALOR[0], 0.45, CORES_CALOR[1], 0.7, CORES_CALOR[2], 1, CORES_CALOR[3]
         ],
         'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 3, 18, 8, 36],
         'heatmap-opacity': 0.82
       }
-    });
+    }, 'municipios-outline');
 
     map.addLayer({
       id: 'censo-circles',
       type: 'circle',
       source: 'censo-qgis',
-      layout: {
-        visibility: visibilidadeCirculos,
-        'circle-sort-key': ['get', 'total_usuarios']
-      },
+      layout: { 'circle-sort-key': ['-', 0, respostas] },
       paint: {
-        'circle-color': [
-          'interpolate', ['linear'], ['get', 'total_usuarios'],
-          1, '#93b023',
-          5, '#589632',
-          20, '#2d5a12'
-        ],
-        'circle-radius': [
-          'case',
-          ['boolean', ['feature-state', 'hover'], false],
-          ['+', ['interpolate', ['linear'], ['get', 'total_usuarios'], 1, 7, 5, 13, 20, 20, 50, 28], 3],
-          ['interpolate', ['linear'], ['get', 'total_usuarios'], 1, 7, 5, 13, 20, 20, 50, 28]
-        ],
-        'circle-opacity': 0.9,
-        'circle-stroke-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, 1.5],
-        'circle-stroke-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#facc15', '#ffffff']
+        'circle-color': FAIXAS_CIRCULOS[0][2],
+        'circle-radius': ['step', respostas, FAIXAS_CIRCULOS[0][1],
+          ...FAIXAS_CIRCULOS.slice(1).flatMap(([minimo, raio]) => [minimo, raio])],
+        'circle-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 1, 0.88],
+        'circle-stroke-width': ['case', ['boolean', ['feature-state', 'hover'], false], 3, 2],
+        'circle-stroke-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#FACC15', '#FFFFFF']
       }
     });
 
     map.addLayer({
-      id: 'censo-labels',
-      type: 'symbol',
-      source: 'censo-qgis',
-      filter: ['>=', ['get', 'total_usuarios'], 2],
+      id: 'censo-labels', type: 'symbol', source: 'censo-qgis',
+      filter: ['>=', respostas, 2],
       layout: {
-        visibility: visibilidadeCirculos,
-        'text-field': ['to-string', ['get', 'total_usuarios']],
+        'text-field': ['to-string', respostas],
         'text-size': 11,
-        // O servidor de glifos precisa hospedar a combinação exata pedida em text-font.
         'text-font': ['Noto Sans Bold']
       },
       paint: { 'text-color': '#ffffff' }
     });
+    atualizarVisibilidadeTemas();
   }
 
   function feicaoInterativa(ponto) {
-    const layers = ['censo-circles', 'estados-fill'].filter(id => map.getLayer(id));
+    const layers = ['censo-circles', 'municipios-fill', 'estados-fill'].filter(id => map.getLayer(id));
     const feicoes = map.queryRenderedFeatures(ponto, { layers });
     const municipio = feicoes.find(f => f.layer.id === 'censo-circles');
-    return municipio || feicoes.find(f => f.properties.sigla_uf);
+    return municipio || feicoes.find(f => f.layer.id === 'municipios-fill' &&
+      municipiosColoridos.has(String(f.id))) || feicoes.find(f => f.properties.sigla_uf);
   }
 
   function destacarFeicao(feicao) {
@@ -965,22 +1542,157 @@
     }
   }
 
-  function resumoRespondentes(total) {
-    const totalNacional = dadosGeoJSONAtual?.metadata?.total_respostas || 0;
-    const respostas = `${total} ${total === 1 ? 'respondente' : 'respondentes'}`;
-    return totalNacional > 0
-      ? `${respostas} · ${formatoPercentual.format(total / totalNacional)} do total nacional`
-      : respostas;
+  function tituloEstado(sigla) {
+    return `${NOMES_UF[sigla] || sigla} (${sigla})`;
   }
 
-  function resumoEstado(props) {
-    const sigla = props.sigla_uf;
-    const titulo = `${NOMES_UF[sigla] || sigla} (${sigla})`;
-    const detalhe = resumoRespondentes(props.total_uf);
-    return { titulo, detalhe };
+  function indexarRankings(geojson) {
+    rankingUFs = Object.values(geojson.metadata?.por_uf || {})
+      .map(Number).filter(total => total > 0).sort((a, b) => b - a);
+    const municipios = geojson.features.map(f => f.properties).filter(p => p.total_usuarios > 0)
+      .sort((a, b) => b.total_usuarios - a.total_usuarios ||
+        a.nm_mun.localeCompare(b.nm_mun, 'pt-BR') || String(a.cd_mun).localeCompare(String(b.cd_mun)));
+    municipiosPorUF = new Map();
+    statsMunicipios = new Map();
+    municipios.forEach((municipio, indice) => {
+      if (!municipiosPorUF.has(municipio.uf)) municipiosPorUF.set(municipio.uf, []);
+      const grupo = municipiosPorUF.get(municipio.uf);
+      grupo.push(municipio);
+      const total = Number(municipio.total_usuarios);
+      const totalUF = Number(geojson.metadata?.por_uf?.[municipio.uf]) || total;
+      statsMunicipios.set(String(municipio.cd_mun), {
+        rankNacional: indice + 1,
+        rankEstadual: grupo.length,
+        percentualUF: total / totalUF
+      });
+    });
+    for (const grupo of municipiosPorUF.values()) {
+      for (const municipio of grupo) statsMunicipios.get(String(municipio.cd_mun)).totalCidadesUF = grupo.length;
+    }
+  }
+
+  function parsearCategorias(texto) {
+    return String(texto || '').split(/[;\n]/)
+      .flatMap(item => {
+        const partes = item.match(/^\s*(.+?)\s*\(\s*(\d+(?:\.\d{3})*)\s*\)\s*$/);
+        return partes ? [{ nome: partes[1].trim(), qtd: Number(partes[2].replaceAll('.', '')) }] : [];
+      })
+      .sort((a, b) => b.qtd - a.qtd);
+  }
+
+  function coberturaUF(props) {
+    const total = Number(props.total_municipios) || 0;
+    const cobertura = Number(props.municipios_com_resposta) || 0;
+    return {
+      proporcao: total ? cobertura / total : 0,
+      rotulo: total ? `${inteiro.format(cobertura)} de ${inteiro.format(total)} ${props.sigla_uf === 'DF' ? (total === 1 ? 'unidade territorial' : 'unidades territoriais') : 'municípios'}` : 'Cobertura indisponível',
+      percentual: total ? formatoPercentual.format(cobertura / total) : ''
+    };
+  }
+
+  function textoTaxaUF(sigla, respostas) {
+    const populacao = populacaoUF[sigla];
+    if (populacao > 0) return (Number(respostas) * 100000 / populacao).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+    return estadoPopulacao === 'erro' ? 'Indisponível' : 'Consultando…';
+  }
+
+  function dadosEstado(props) {
+    const totalNacional = dadosGeoJSONAtual?.metadata?.total_respostas || 0;
+    const cobertura = coberturaUF(props);
+    const taxa = textoTaxaUF(props.sigla_uf, props.total_uf);
+    const linhas = [
+      ['Respondentes', inteiro.format(props.total_uf)],
+      ['Participação nacional', totalNacional ? formatoPercentual.format(props.total_uf / totalNacional) : '—'],
+      [props.sigla_uf === 'DF' ? 'Cobertura territorial' : 'Cobertura municipal', cobertura.percentual ? `${cobertura.rotulo} (${cobertura.percentual})` : 'Indisponível'],
+      ['Respostas / 100 mil hab.', taxa]
+    ];
+    const lista = document.createElement('dl');
+    lista.className = 'estado-dados';
+    linhas.forEach(([rotulo, valor], indice) => {
+      const celula = document.createElement('div');
+      const termo = document.createElement('dt');
+      const dado = document.createElement('dd');
+      termo.textContent = rotulo;
+      dado.textContent = valor;
+      if (indice === 3) {
+        dado.dataset.taxaUf = props.sigla_uf;
+        dado.dataset.respostas = props.total_uf;
+      }
+      celula.append(termo, dado);
+      lista.append(celula);
+    });
+    return lista;
+  }
+
+  function montarHoverTerritorial(tipo, props) {
+    const estado = tipo === 'uf';
+    const cluster = tipo === 'cluster';
+    const sigla = estado ? props.sigla_uf : props.uf;
+    const total = Number(estado ? props.total_uf : cluster ? props.total_usuarios ?? props.respostas_cluster : props.total_usuarios);
+    const meta = dadosGeoJSONAtual.metadata || {};
+    const stats = !estado && !cluster ? statsMunicipios.get(String(props.cd_mun)) : null;
+    const rankingUF = estado ? rankingUFs.indexOf(total) + 1 : 0;
+    const pioneiro = !estado && !cluster && total === 1;
+    const badge = pioneiro ? '★ Pioneiro' : rankingUF ? `#${rankingUF} no país`
+      : stats ? `#${stats.rankEstadual} ${sigla} · #${stats.rankNacional} BR` : '';
+    const topo = document.createElement('div');
+    topo.className = 'hover-tooltip-header';
+    const titulo = document.createElement('strong');
+    titulo.className = 'hover-tooltip-title';
+    titulo.textContent = estado ? tituloEstado(sigla) : cluster ? `Agrupamento · ${inteiro.format(props.point_count)} cidades`
+      : `${props.nm_mun} (${sigla})`;
+    topo.append(titulo);
+    if (badge) {
+      const selo = document.createElement('span');
+      selo.className = pioneiro ? 'hover-tooltip-pill pioneiro' : 'hover-tooltip-pill';
+      selo.textContent = badge;
+      topo.append(selo);
+    }
+    const linha = document.createElement('p');
+    linha.className = 'hover-tooltip-total';
+    const numero = document.createElement('strong');
+    const unidade = cluster ? 'respondentes agrupados' : total === 1 ? 'respondente' : 'respondentes';
+    numero.textContent = Number.isFinite(total) ? `${inteiro.format(total)} ${unidade}` : 'Total de respondentes indisponível';
+    linha.append(numero);
+    const proporcao = estado && meta.total_respostas > 0 ? total / meta.total_respostas : stats?.percentualUF;
+    if (proporcao != null) {
+      const participacao = document.createElement('span');
+      participacao.className = 'hover-tooltip-share';
+      participacao.textContent = ` (${formatoPercentual.format(proporcao)} ${estado ? 'do Brasil' : `da UF ${sigla}`})`;
+      linha.append(participacao);
+    }
+    const elementos = [topo, linha];
+    const complemento = document.createElement('div');
+    if (estado) {
+      const { rotulo, percentual, proporcao } = coberturaUF(props);
+      complemento.textContent = percentual ? `${rotulo} (${percentual})` : rotulo;
+      if (percentual) complemento.append(barraComparacao('hover-tooltip-bar', proporcao));
+    } else if (!cluster) {
+      const area = parsearCategorias(props.top_areas)[0]?.nome;
+      complemento.className = 'hover-tooltip-area';
+      complemento.textContent = area ? `Área líder: ${area}` : '';
+    }
+    if (estado || complemento.textContent) elementos.push(complemento);
+    const convite = document.createElement('p');
+    convite.className = 'hover-tooltip-cta';
+    convite.textContent = estado ? 'Clique para ver cidades e detalhes →' : cluster ? 'Clique para aproximar →'
+      : 'Clique para ver perfil e setores →';
+    elementos.push(convite);
+    return elementos;
+  }
+
+  function barraComparacao(classe, proporcao) {
+    const barra = document.createElement('span');
+    barra.className = classe;
+    barra.setAttribute('aria-hidden', 'true');
+    const preenchimento = document.createElement('span');
+    preenchimento.style.width = `${Math.max(0, Math.min(1, proporcao)) * 100}%`;
+    barra.append(preenchimento);
+    return barra;
   }
 
   function esconderTooltipMapa() {
+    chaveTooltip = null;
     destacarFeicao(null);
     document.getElementById('hover-tooltip').style.display = 'none';
     map.getCanvas().style.cursor = '';
@@ -997,27 +1709,29 @@
 
   function configurarInteracaoMapa() {
     const tooltip = document.getElementById('hover-tooltip');
-    const tituloTooltip = document.createElement('strong');
-    tituloTooltip.className = 'hover-tooltip-title';
-    const detalheTooltip = document.createElement('div');
-    detalheTooltip.className = 'hover-tooltip-detail';
-    tooltip.replaceChildren(tituloTooltip, detalheTooltip);
-
     map.on('mousemove', e => {
-      if (window.innerWidth <= 768) return;
+      if (e.originalEvent?.pointerType === 'touch') return;
       const feicao = feicaoInterativa(e.point);
-      if (!feicao || (feicao.layer.id === 'estados-fill' && !dadosGeoJSONAtual)) {
+      if (!feicao || !dadosGeoJSONAtual) {
+        esconderTooltipMapa();
+        return;
+      }
+
+      const tipo = feicao.layer.id === 'estados-fill' ? 'uf' : feicao.properties.cluster ? 'cluster' : 'cidade';
+      const props = feicao.layer.id === 'municipios-fill'
+        ? municipiosColoridos.get(String(feicao.id)) : feicao.properties;
+      const id = String(tipo === 'uf' ? props?.sigla_uf : tipo === 'cluster' ? props?.cluster_id : props?.cd_mun);
+      if (!props || (feicaoPopupAtiva?.tipo === tipo && feicaoPopupAtiva.id === id)) {
         esconderTooltipMapa();
         return;
       }
 
       destacarFeicao(feicao);
-      const p = feicao.properties;
-      const { titulo, detalhe } = feicao.layer.id === 'censo-circles'
-        ? { titulo: `${p.nm_mun} (${p.uf})`, detalhe: resumoRespondentes(p.total_usuarios) }
-        : resumoEstado(p);
-      tituloTooltip.textContent = titulo;
-      detalheTooltip.textContent = detalhe;
+      const chave = `${tipo}:${id}`;
+      if (chave !== chaveTooltip) {
+        tooltip.replaceChildren(...montarHoverTerritorial(tipo, props));
+        chaveTooltip = chave;
+      }
       tooltip.style.display = 'block';
       const larguraMapa = map.getContainer().clientWidth;
       const alturaMapa = map.getContainer().clientHeight;
@@ -1028,84 +1742,353 @@
 
     map.on('mouseout', esconderTooltipMapa);
 
-    map.on('click', e => {
+    map.on('click', async e => {
       const feicao = feicaoInterativa(e.point);
-      if (!feicao) return;
-      if (feicao.layer.id === 'censo-circles') {
+      if (!feicao) {
+        popupTerritorial?.remove();
+        return;
+      }
+      if (feicao.properties.cluster && feicao.layer.id === 'censo-circles') {
+        popupTerritorial?.remove();
+        try {
+          const zoom = await map.getSource('censo-qgis').getClusterExpansionZoom(feicao.properties.cluster_id);
+          map.easeTo({ center: feicao.geometry.coordinates, zoom });
+        } catch (erro) {
+          console.warn('O agrupamento mudou. Selecione-o novamente.', erro);
+        }
+      } else if (feicao.layer.id === 'censo-circles') {
         abrirPopupMunicipio(feicao.geometry.coordinates.slice(), feicao.properties);
+      } else if (feicao.layer.id === 'municipios-fill') {
+        abrirPopupMunicipio(e.lngLat, municipiosColoridos.get(String(feicao.id)));
       } else if (dadosGeoJSONAtual) {
-        const { titulo, detalhe } = resumoEstado(feicao.properties);
-        const conteudo = document.createElement('div');
-        const nome = document.createElement('div');
-        nome.className = 'popup-title';
-        nome.textContent = titulo;
-        conteudo.append(nome, detalhe);
-        new maplibregl.Popup().setLngLat(e.lngLat).setDOMContent(conteudo).addTo(map);
+        abrirFichaEstado(e.lngLat, feicao.properties);
       }
     });
   }
 
+  function topMunicipios(features) {
+    return features
+      .map(({ properties: p }) => [`${p.nm_mun} (${p.uf})`, Number(p.total_usuarios)])
+      .filter(([, total]) => total > 0)
+      .sort(([nomeA, totalA], [nomeB, totalB]) => totalB - totalA || nomeA.localeCompare(nomeB, 'pt-BR'))
+      .slice(0, 5);
+  }
+
+  function mostrarPopupTerritorial(coords, conteudo, feicao = null) {
+    popupTerritorial?.remove();
+    esconderTooltipMapa();
+    popupTerritorial = new maplibregl.Popup({
+      closeOnClick: false, className: 'popup-territorial', maxWidth: 'min(300px, calc(100vw - 24px))'
+    }).setLngLat(coords).setDOMContent(conteudo).addTo(map);
+    feicaoPopupAtiva = feicao;
+    const popup = popupTerritorial;
+    popup.on('close', () => {
+      if (popupTerritorial === popup) {
+        popupTerritorial = null;
+        feicaoPopupAtiva = null;
+      }
+    });
+    const fechar = popupTerritorial.getElement().querySelector('.maplibregl-popup-close-button');
+    fechar.title = 'Fechar ficha territorial';
+    fechar.setAttribute('aria-label', fechar.title);
+  }
+
+  function abrirFichaEstado(coords, props) {
+    const conteudo = document.createElement('div');
+    conteudo.className = 'estado-ficha';
+    const nome = document.createElement('div');
+    nome.className = 'popup-title';
+    nome.textContent = tituloEstado(props.sigla_uf);
+    conteudo.append(nome, dadosEstado(props));
+
+    const sigla = props.sigla_uf;
+    const municipios = municipiosPorUF.get(sigla) || [];
+    const totalUF = Number(props.total_uf) || 0;
+    const concentracao = document.createElement('div');
+    concentracao.className = 'estado-concentracao';
+    const tituloConcentracao = document.createElement('strong');
+    tituloConcentracao.textContent = 'Capital × interior';
+    concentracao.append(tituloConcentracao);
+    if (sigla === 'DF' || !totalUF) {
+      const aviso = document.createElement('p');
+      aviso.textContent = sigla === 'DF' ? 'O Distrito Federal não é dividido em municípios.' : 'Sem respostas para comparar.';
+      concentracao.append(aviso);
+    } else {
+      const capital = municipios.find(p => String(p.cd_mun) === CODIGOS_CAPITAIS[sigla]);
+      const respostasCapital = Number(capital?.total_usuarios) || 0;
+      const rotulos = document.createElement('div');
+      rotulos.className = 'estado-concentracao-rotulos';
+      for (const [label, total] of [['Capital', respostasCapital], ['Interior', Math.max(0, totalUF - respostasCapital)]]) {
+        const item = document.createElement('span');
+        item.textContent = `${label}: ${inteiro.format(total)} (${formatoPercentual.format(total / totalUF)})`;
+        rotulos.append(item);
+      }
+      concentracao.append(barraComparacao('estado-concentracao-barra', respostasCapital / totalUF), rotulos);
+    }
+    conteudo.append(concentracao);
+
+    const ranking = document.createElement('div');
+    ranking.className = 'estado-ranking';
+    const titulo = document.createElement('strong');
+    titulo.textContent = 'Cidades com mais respostas';
+    ranking.append(titulo);
+    const cidades = municipios.slice(0, 5);
+    if (cidades.length) {
+      const lista = document.createElement('ol');
+      for (const cidade of cidades) {
+        const item = document.createElement('li');
+        const largura = 100 * cidade.total_usuarios / cidades[0].total_usuarios;
+        item.style.background = `linear-gradient(90deg, #e5f0df ${largura}%, transparent ${largura}%)`;
+        const linha = document.createElement('div');
+        linha.className = 'estado-ranking-linha';
+        const qtd = document.createElement('strong');
+        qtd.textContent = inteiro.format(cidade.total_usuarios);
+        linha.append(cidade.nm_mun, qtd);
+        item.append(linha);
+        lista.append(item);
+      }
+      ranking.append(lista);
+    } else {
+      ranking.append(document.createElement('br'), 'Nenhum município com respostas.');
+    }
+    const filtrar = document.createElement('button');
+    filtrar.type = 'button';
+    filtrar.className = 'metas-botao estado-filtro';
+    filtrar.textContent = `Filtrar painel por ${sigla}`;
+    filtrar.addEventListener('click', () => {
+      popupTerritorial?.remove();
+      if (!(filtroAtivo?.tipo === 'uf' && filtroAtivo.valor === sigla)) aplicarFiltro('uf', sigla, false);
+    });
+    conteudo.append(ranking, filtrar);
+    mostrarPopupTerritorial(coords, conteudo, { tipo: 'uf', id: sigla });
+    if (estadoPopulacao === 'pendente') carregarPopulacao();
+  }
+
   function abrirPopupMunicipio(coords, props) {
-    const html = `
-      <div class="popup-title">${props.nm_mun} (${props.uf})</div>
-      <div class="popup-count">${resumoRespondentes(props.total_usuarios)}</div>
-      <div class="popup-detail">
-        <strong>Principais áreas:</strong> ${props.top_areas}<br/>
-        <strong>Setor:</strong> ${props.top_setor}<br/>
-        <strong>Sistema Op.:</strong> ${props.top_so}
-      </div>
-    `;
-    new maplibregl.Popup().setLngLat(coords).setHTML(html).addTo(map);
+    const conteudo = document.createElement('div');
+    conteudo.className = 'estado-ficha';
+    const cidade = `${props.nm_mun} (${props.uf})`;
+    const nome = document.createElement('div');
+    nome.className = 'popup-title';
+    nome.textContent = cidade;
+    conteudo.append(nome);
+
+    const total = Number(props.total_usuarios) || 0;
+    const totalNacional = Number(dadosGeoJSONAtual?.metadata?.total_respostas) || 0;
+    const stats = statsMunicipios.get(String(props.cd_mun));
+    const metricas = document.createElement('dl');
+    metricas.className = 'estado-dados municipio-dados';
+    const linhas = [
+      ['Respondentes', inteiro.format(total)],
+      ['Participação na UF', stats ? `${formatoPercentual.format(stats.percentualUF)} da UF ${props.uf} · #${stats.rankEstadual}` : '—'],
+      ['Participação nacional', totalNacional && stats ? `${formatoPercentual.format(total / totalNacional)} · #${stats.rankNacional}` : '—']
+    ];
+    for (const [rotulo, valor] of linhas) {
+      const celula = document.createElement('div');
+      const termo = document.createElement('dt');
+      const dado = document.createElement('dd');
+      termo.textContent = rotulo;
+      dado.textContent = valor;
+      if (rotulo === 'Participação na UF' && stats) {
+        dado.title = `${formatoPercentual.format(stats.percentualUF)} da UF ${props.uf} · posição ${stats.rankEstadual} entre ${stats.totalCidadesUF} municípios`;
+      }
+      celula.append(termo, dado);
+      metricas.append(celula);
+    }
+    conteudo.append(metricas);
+
+    for (const [rotulo, valor] of [
+      ['Principais áreas', props.top_areas], ['Setor', props.top_setor], ['Sistemas operacionais', props.top_so]
+    ]) {
+      const secao = document.createElement('section');
+      secao.className = 'popup-detail municipio-categorias';
+      const titulo = document.createElement('strong');
+      titulo.textContent = rotulo;
+      secao.append(titulo);
+      const categorias = parsearCategorias(valor);
+      if (categorias.length) {
+        const lista = document.createElement('ul');
+        for (const { nome, qtd } of categorias) {
+          const item = document.createElement('li');
+          const linha = document.createElement('div');
+          linha.className = 'municipio-categoria-linha';
+          const quantidade = document.createElement('strong');
+          quantidade.textContent = inteiro.format(qtd);
+          linha.append(nome, quantidade);
+          item.append(linha, barraComparacao('municipio-categoria-barra', categorias[0].qtd ? qtd / categorias[0].qtd : 0));
+          lista.append(item);
+        }
+        secao.append(lista);
+      } else {
+        const nota = document.createElement('p');
+        nota.textContent = valor && valor !== '—' && valor !== '-' ? String(valor) : 'Sem dados disponíveis';
+        secao.append(nota);
+      }
+      conteudo.append(secao);
+    }
+
+    const proximoDegrau = FAIXAS_CIRCULOS.find(([limite]) => limite > total)?.[0];
+    if (total === 1 || proximoDegrau - total === 1) {
+      const convite = document.createElement('p');
+      convite.className = 'popup-detail municipio-convite';
+      convite.textContent = total === 1
+        ? '★ Município pioneiro. Convide colegas da cidade a responder!'
+        : `Falta 1 resposta para chegar a ${inteiro.format(proximoDegrau)}. Convide colegas da cidade!`;
+      conteudo.append(convite);
+    }
+
+    const filtrar = document.createElement('button');
+    filtrar.type = 'button';
+    filtrar.className = 'metas-botao estado-filtro';
+    filtrar.textContent = `Filtrar painel por ${props.nm_mun}`;
+    filtrar.addEventListener('click', () => aplicarFiltro('cidade', cidade));
+    conteudo.append(filtrar);
+    mostrarPopupTerritorial(coords, conteudo, { tipo: 'cidade', id: String(props.cd_mun) });
   }
 
   const searchInput = document.getElementById('search-input');
   const searchResults = document.getElementById('search-results');
+  const clearSearch = document.getElementById('clear-search');
+  let popupBusca = null;
+
+  let catalogoMunicipal = [];
+  let estadoCatalogo = 'pendente';
+
+  function normalizarBusca(texto) {
+    return texto.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  async function carregarCatalogoMunicipal() {
+    estadoCatalogo = 'carregando';
+    try {
+      const resposta = await fetch(IBGE_LOCALIDADES, { signal: AbortSignal.timeout(12000) });
+      if (!resposta.ok) throw new Error('Catálogo municipal indisponível');
+      const dados = await resposta.json();
+      catalogoMunicipal = dados.map(({ id, nome }) => {
+        const codigo = String(id);
+        const uf = COD_PARA_UF[codigo.slice(0, 2)];
+        return { codigo, nome, uf, chave: normalizarBusca(`${nome} ${uf}`) };
+      }).filter(item => item.uf);
+      estadoCatalogo = 'pronto';
+    } catch (erro) {
+      estadoCatalogo = 'erro';
+      console.warn(erro);
+    }
+    if (document.activeElement === searchInput) renderizarBusca();
+  }
+
+  function abrirConviteMunicipal(municipio) {
+    const conteudo = document.createElement('div');
+    conteudo.className = 'popup-convite';
+    const titulo = document.createElement('div');
+    titulo.className = 'popup-title';
+    titulo.textContent = `${municipio.nome} (${municipio.uf})`;
+    const convite = document.createElement('strong');
+    convite.textContent = 'Seja o 1º respondente desta cidade!';
+    const detalhe = document.createElement('p');
+    detalhe.className = 'popup-detail';
+    const { ativa } = resumoMetas(METAS_CENSO.municipios, dadosGeoJSONAtual.metadata || {});
+    detalhe.textContent = ativa
+      ? `Sua resposta ajuda a alcançar ${inteiro.format(ativa[0])} municípios: ${ativa[1]}.`
+      : 'Sua resposta amplia a cobertura do censo.';
+    const participar = document.createElement('a');
+    participar.className = 'btn-cta';
+    participar.href = FORMULARIO_CENSO;
+    participar.target = '_blank';
+    participar.rel = 'noopener noreferrer';
+    participar.textContent = 'Participar do Censo';
+    conteudo.append(titulo, convite, detalhe, participar);
+
+    const limites = new maplibregl.LngLatBounds();
+    const geometria = geometriasMunicipais.get(municipio.codigo);
+    if (geometria && ['Polygon', 'MultiPolygon'].includes(geometria.type)) {
+      for (const ponto of geometria.coordinates.flat(geometria.type === 'MultiPolygon' ? 2 : 1)) limites.extend(ponto);
+    }
+    if (!limites.isEmpty()) {
+      map.fitBounds(limites, { padding: 55, maxZoom: 10 });
+      mostrarPopupTerritorial(limites.getCenter(), conteudo);
+    } else {
+      mostrarPopupTerritorial(map.getCenter(), conteudo);
+    }
+  }
+
+  function renderizarBusca() {
+    const termo = normalizarBusca(searchInput.value);
+    searchResults.style.display = termo && dadosGeoJSONAtual ? 'block' : 'none';
+    if (!termo || !dadosGeoJSONAtual) return;
+
+    const porCodigo = new Map(dadosGeoJSONAtual.features.map(f => [String(f.properties.cd_mun), f]));
+    const municipios = [...catalogoMunicipal];
+    const codigosCatalogo = new Set(catalogoMunicipal.map(item => item.codigo));
+    for (const [codigo, { properties: p }] of porCodigo) {
+      if (!codigosCatalogo.has(codigo)) {
+        municipios.push({ codigo, nome: p.nm_mun, uf: p.uf, chave: normalizarBusca(`${p.nm_mun} ${p.uf}`) });
+      }
+    }
+    const resultados = municipios.filter(item => item.chave.includes(termo))
+      .sort((a, b) => Number(b.chave.startsWith(termo)) - Number(a.chave.startsWith(termo)))
+      .slice(0, 8);
+    searchResults.replaceChildren(...resultados.map(municipio => {
+      const feicao = porCodigo.get(municipio.codigo);
+      const total = Number(feicao?.properties.total_usuarios) || 0;
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'search-item';
+      const nome = document.createElement('span');
+      nome.textContent = `${municipio.nome} (${municipio.uf})`;
+      const respostas = document.createElement('strong');
+      respostas.textContent = inteiro.format(total);
+      botao.append(nome, respostas);
+      botao.addEventListener('click', () => {
+        if (document.getElementById('sidebar').classList.contains('expanded')) toggleMobileSidebar();
+        searchInput.value = nome.textContent;
+        clearSearch.hidden = !searchInput.value.trim();
+        searchResults.style.display = 'none';
+        if (total > 0) {
+          const coords = feicao.geometry.coordinates.slice();
+          map.flyTo({ center: coords, zoom: 8.5 });
+          abrirPopupMunicipio(coords, feicao.properties);
+        } else {
+          abrirConviteMunicipal(municipio);
+        }
+        popupBusca = popupTerritorial;
+      });
+      return botao;
+    }));
+    if (!resultados.length) {
+      const aviso = document.createElement('div');
+      aviso.className = 'search-item';
+      aviso.textContent = estadoCatalogo === 'carregando' ? 'Consultando municípios do IBGE…'
+        : estadoCatalogo === 'erro' ? 'Busca limitada aos municípios com respostas. Catálogo do IBGE indisponível.'
+        : 'Nenhum município encontrado';
+      searchResults.append(aviso);
+    }
+  }
+
+  clearSearch.addEventListener('click', () => {
+    searchInput.value = '';
+    clearSearch.hidden = true;
+    searchResults.style.display = 'none';
+    if (popupBusca && popupBusca === popupTerritorial) popupTerritorial.remove();
+    popupBusca = null;
+    searchInput.focus();
+  });
 
   searchInput.addEventListener('input', () => {
-    const termo = searchInput.value.trim().toLowerCase();
-    if (!termo || !dadosGeoJSONAtual || !dadosGeoJSONAtual.features) {
-      searchResults.style.display = 'none';
-      return;
-    }
-
-    const matches = dadosGeoJSONAtual.features
-      .filter(f => `${f.properties.nm_mun} ${f.properties.uf}`.toLowerCase().includes(termo))
-      .slice(0, 8);
-
-    if (!matches.length) {
-      searchResults.innerHTML = '<div class="search-item" style="color:#94a3b8;cursor:default;">Nenhum município encontrado</div>';
-      searchResults.style.display = 'block';
-      return;
-    }
-
-    searchResults.innerHTML = matches.map((f, idx) => `
-      <div class="search-item" data-idx="${idx}">
-        <span>${f.properties.nm_mun} (${f.properties.uf})</span>
-        <strong>${f.properties.total_usuarios}</strong>
-      </div>
-    `).join('');
-    searchResults.style.display = 'block';
-
-    searchResults.querySelectorAll('.search-item[data-idx]').forEach(el => {
-      el.onclick = () => {
-        const feat = matches[Number(el.getAttribute('data-idx'))];
-        const coords = feat.geometry.coordinates.slice();
-        const sidebar = document.getElementById('sidebar');
-        if (sidebar.classList.contains('expanded')) toggleMobileSidebar();
-
-        map.flyTo({ center: coords, zoom: 8.5 });
-        abrirPopupMunicipio(coords, feat.properties);
-        searchResults.style.display = 'none';
-        searchInput.value = `${feat.properties.nm_mun} (${feat.properties.uf})`;
-      };
-    });
+    clearSearch.hidden = !searchInput.value.trim();
+    if (searchInput.value.trim() && estadoCatalogo === 'pendente') carregarCatalogoMunicipal();
+    renderizarBusca();
+  });
+  searchInput.addEventListener('focus', renderizarBusca);
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Escape') searchResults.style.display = 'none';
   });
 
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.top-bar')) searchResults.style.display = 'none';
   });
 
-  function aplicarFiltro(tipo, valor) {
+  function aplicarFiltro(tipo, valor, abrirFicha = true) {
     if (!dadosGeoJSONAtual || !mapaPronto) return;
 
     if (filtroAtivo && filtroAtivo.tipo === tipo && filtroAtivo.valor === valor) {
@@ -1114,22 +2097,68 @@
     }
 
     filtroAtivo = { tipo, valor };
-    atualizarFonteCenso();
+    popupTerritorial?.remove();
+    const filtradas = atualizarFonteCenso();
 
     const sidebar = document.getElementById('sidebar');
     if (window.innerWidth <= 768 && sidebar.classList.contains('expanded')) {
       toggleMobileSidebar();
     }
+    enquadrarRanking(tipo, valor, filtradas || [], abrirFicha);
+  }
+
+  function enquadrarRanking(tipo, valor, municipios, abrirFicha = true) {
+    if (tipo === 'cidade' && municipios.length) {
+      const { geometry, properties } = municipios[0];
+      map.flyTo({ center: geometry.coordinates, zoom: Math.max(map.getZoom(), 8.5) });
+      abrirPopupMunicipio(geometry.coordinates, properties);
+    } else if (tipo === 'uf') {
+      const estado = estadosPorUF.get(valor);
+      const limites = new maplibregl.LngLatBounds();
+      if (estado) {
+        const { type, coordinates } = estado.geometry;
+        for (const ponto of coordinates.flat(type === 'MultiPolygon' ? 2 : 1)) limites.extend(ponto);
+      } else {
+        for (const { geometry } of municipios) limites.extend(geometry.coordinates);
+      }
+      if (limites.isEmpty()) return;
+      map.fitBounds(limites, { padding: 45, maxZoom: 8.5 });
+      if (estado && abrirFicha) abrirFichaEstado(limites.getCenter(), estado.properties);
+    }
+  }
+
+  function possuiCategoria(resumo, categoria) {
+    const normalizar = texto => texto.trim().toLocaleLowerCase('pt-BR');
+    return String(resumo || '').split(/[;\n]/).some(item =>
+      normalizar(item.replace(/\s*\([\d.,]+\)\s*$/, '')) === normalizar(categoria)
+    );
+  }
+
+  function atualizarDensidadeMunicipal(features) {
+    const proximos = new Map();
+    for (const { properties: p } of features) {
+      const codigo = String(p.cd_mun);
+      if (codigosMunicipais.has(codigo) && p.total_usuarios > 0) proximos.set(codigo, p);
+    }
+    for (const codigo of municipiosColoridos.keys()) {
+      if (!proximos.has(codigo)) map.removeFeatureState({ source: 'malha-municipios', id: codigo }, 'respostas');
+    }
+    for (const [codigo, dados] of proximos) {
+      map.setFeatureState({ source: 'malha-municipios', id: codigo }, { respostas: Number(dados.total_usuarios) });
+    }
+    municipiosColoridos = proximos;
   }
 
   function atualizarFonteCenso() {
     const source = map.getSource('censo-qgis');
     if (!source) return;
 
-    if (feicaoDestacada?.source === 'censo-qgis') esconderTooltipMapa();
+    if (feicaoDestacada && feicaoDestacada.source !== 'malha-estados') esconderTooltipMapa();
 
     if (!filtroAtivo) {
       source.setData(dadosGeoJSONAtual);
+      atualizarDensidadeMunicipal(dadosGeoJSONAtual.features);
+      atualizarRankingsPainel(dadosGeoJSONAtual.features);
       return;
     }
 
@@ -1137,21 +2166,30 @@
     const filtradas = dadosGeoJSONAtual.features.filter(f => {
       const p = f.properties;
       if (tipo === 'uf') return p.uf === valor;
-      if (tipo === 'so') return String(p.top_so || '').includes(valor);
-      if (tipo === 'area') return String(p.top_areas || '').includes(valor);
+      if (tipo === 'cidade') return `${p.nm_mun} (${p.uf})` === valor;
+      if (tipo === 'so') return possuiCategoria(p.top_so, valor);
+      if (tipo === 'area') return possuiCategoria(p.top_areas, valor);
       return true;
     });
 
-    source.setData({ type: 'FeatureCollection', features: filtradas });
+    const recorte = { type: 'FeatureCollection', features: filtradas };
+    source.setData(recorte);
+    atualizarDensidadeMunicipal(filtradas);
 
     const banner = document.getElementById('filter-banner');
-    document.getElementById('filter-label').textContent = `Filtro: ${valor} (${filtradas.length} mun.)`;
+    const quantidade = `${filtradas.length} ${filtradas.length === 1 ? 'município' : 'municípios'}`;
+    const categoria = tipo === 'so' ? 'os sistemas mais citados' : 'as áreas mais citadas';
+    document.getElementById('filter-label').textContent = tipo === 'so' || tipo === 'area'
+      ? `${quantidade} com ${valor} entre ${categoria}. As contagens do mapa são totais municipais.`
+      : `Exibindo ${tipo === 'uf' ? tituloEstado(valor) : valor} · ${quantidade}`;
     banner.style.display = 'flex';
-    atualizarDestaqueBarras();
+    atualizarRankingsPainel(filtradas);
+    return filtradas;
   }
 
   function limparFiltro() {
     filtroAtivo = null;
+    popupTerritorial?.remove();
     document.getElementById('filter-banner').style.display = 'none';
     if (dadosGeoJSONAtual && mapaPronto) {
       atualizarFonteCenso();
@@ -1163,15 +2201,14 @@
     document.querySelectorAll('.bar-row').forEach(el => {
       const t = el.getAttribute('data-tipo');
       const v = el.getAttribute('data-valor');
-      if (filtroAtivo && filtroAtivo.tipo === t && filtroAtivo.valor === v) {
-        el.classList.add('active-filter');
-      } else {
-        el.classList.remove('active-filter');
-      }
+      const ativo = filtroAtivo?.tipo === t && filtroAtivo.valor === v;
+      el.classList.toggle('active-filter', ativo);
+      el.setAttribute('aria-pressed', String(ativo));
     });
   }
 
   function trocarBasemap(selecionado) {
+    if (!mapaPronto) return;
     const basemaps = ['claro', 'ruas', 'osm', 'satelite', 'topo', 'escuro'];
     basemaps.forEach(bm => {
       map.setLayoutProperty(`layer-${bm}`, 'visibility', bm === selecionado ? 'visible' : 'none');
@@ -1179,54 +2216,153 @@
 
     const fundoEscuro = (selecionado === 'satelite' || selecionado === 'escuro');
     map.setPaintProperty('estados-outline', 'line-color', fundoEscuro ? '#f8fafc' : '#334155');
-    map.setPaintProperty('municipios-outline', 'line-color', fundoEscuro ? '#cbd5e1' : '#94a3b8');
+    map.setPaintProperty('estados-bordas-tematicas', 'line-color', fundoEscuro ? 'rgba(248, 250, 252, 0.55)' : 'rgba(51, 65, 85, 0.36)');
+    map.setPaintProperty('municipios-outline', 'line-color', fundoEscuro ? '#f1f5f9' : '#1e293b');
+  }
+
+  function atualizarLimiteEstadual() {
+    const visivel = document.getElementById('chk-uf').checked;
+    const tematico = temasAtivos.has('coropletico');
+    map.setLayoutProperty('estados-outline', 'visibility', visivel && !tematico ? 'visible' : 'none');
+    map.setLayoutProperty('estados-bordas-tematicas', 'visibility', visivel && tematico ? 'visible' : 'none');
+  }
+
+  function alternarTema(tema, visivel) {
+    if (visivel) {
+      temasAtivos.add(tema);
+      temaLegenda = tema;
+    } else {
+      temasAtivos.delete(tema);
+      if (temaLegenda === tema) temaLegenda = [...temasAtivos].at(-1);
+    }
+    if (mapaPronto) esconderTooltipMapa();
+    atualizarVisibilidadeTemas();
+  }
+
+  function atualizarVisibilidadeTemas() {
+    if (mapaPronto) {
+      for (const [modo, { camadas }] of Object.entries(TEMAS)) {
+        for (const id of camadas) {
+          if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', temasAtivos.has(modo) ? 'visible' : 'none');
+        }
+      }
+      atualizarLimiteEstadual();
+    }
+    atualizarLegenda();
   }
 
   function alternarCamada(grupo, visivel) {
-    const vis = visivel ? 'visible' : 'none';
-    if ((grupo === 'censo' || grupo === 'coropletico') && !visivel) esconderTooltipMapa();
-    if (grupo === 'censo') {
-      if (!map.getLayer('censo-circles')) return;
-      map.setLayoutProperty('censo-circles', 'visibility', vis);
-      map.setLayoutProperty('censo-labels', 'visibility', vis);
-    } else if (grupo === 'heat') {
-      if (!map.getLayer('censo-heatmap')) return;
-      map.setLayoutProperty('censo-heatmap', 'visibility', vis);
-    } else if (grupo === 'coropletico') {
-      map.setLayoutProperty('estados-fill', 'visibility', vis);
-    } else if (grupo === 'uf') {
-      map.setLayoutProperty('estados-outline', 'visibility', vis);
-    } else if (grupo === 'mun') {
-      map.setLayoutProperty('municipios-outline', 'visibility', vis);
+    if (!mapaPronto) return;
+    if (grupo === 'uf') atualizarLimiteEstadual();
+    if (grupo === 'mun') map.setLayoutProperty('municipios-outline', 'visibility', visivel ? 'visible' : 'none');
+  }
+
+  document.querySelectorAll('.ranking-tabs').forEach(grupo => {
+    const abas = [...grupo.querySelectorAll('[role="tab"]')];
+
+    function selecionarAba(abaAtiva) {
+      for (const aba of abas) {
+        const ativa = aba === abaAtiva;
+        aba.setAttribute('aria-selected', String(ativa));
+        aba.tabIndex = ativa ? 0 : -1;
+        document.getElementById(aba.getAttribute('aria-controls')).hidden = !ativa;
+      }
     }
+
+    abas.forEach((aba, indice) => {
+      aba.addEventListener('click', () => selecionarAba(aba));
+      aba.addEventListener('keydown', e => {
+        const destinos = {
+          ArrowLeft: (indice - 1 + abas.length) % abas.length,
+          ArrowRight: (indice + 1) % abas.length,
+          Home: 0,
+          End: abas.length - 1
+        };
+        if (!Object.hasOwn(destinos, e.key)) return;
+        e.preventDefault();
+        const destino = abas[destinos[e.key]];
+        selecionarAba(destino);
+        destino.focus();
+      });
+    });
+  });
+
+  function resumirRecorte(features) {
+    let total = 0;
+    const ufs = new Map();
+    const so = new Map();
+    const areas = new Map();
+    for (const { properties: p } of features) {
+      const respostas = Number(p.total_usuarios) || 0;
+      total += respostas;
+      if (respostas > 0) ufs.set(p.uf, (ufs.get(p.uf) || 0) + respostas);
+      for (const [texto, grupo] of [[p.top_so, so], [p.top_areas, areas]]) {
+        for (const { nome, qtd } of parsearCategorias(texto)) {
+          grupo.set(nome, (grupo.get(nome) || 0) + qtd);
+        }
+      }
+    }
+    return { total, ufs: Object.fromEntries(ufs), so: Object.fromEntries(so), areas: Object.fromEntries(areas) };
+  }
+
+  function atualizarRankingsPainel(features) {
+    const meta = dadosGeoJSONAtual.metadata || {};
+    const recorte = filtroAtivo ? resumirRecorte(features) : null;
+    const escopo = document.getElementById('escopo-rankings');
+    escopo.hidden = !recorte;
+    if (recorte) escopo.textContent = `Percentuais sobre ${inteiro.format(recorte.total)} respostas dos municípios exibidos.`;
+    for (const id of ['escopo-so', 'escopo-areas']) {
+      const nota = document.getElementById(id);
+      nota.hidden = !recorte;
+      if (recorte) nota.textContent = 'Soma das categorias disponíveis nos resumos dos municípios exibidos.';
+    }
+    const total = recorte ? recorte.total : meta.total_respostas;
+    renderizarBarras('chart-uf', recorte ? recorte.ufs : meta.por_uf, total, 'uf');
+    renderizarBarras('chart-cidades', Object.fromEntries(topMunicipios(features)), total, 'cidade');
+    renderizarBarras('chart-so', recorte ? recorte.so : meta.sistema_operacional, recorte ? null : total, 'so', 4);
+    renderizarBarras('chart-areas', recorte ? recorte.areas : meta.areas_tematicas, recorte ? null : total, 'area', 4);
   }
 
   function renderizarBarras(containerId, dadosObj, totalBase, tipoFiltro, limite = 5) {
     const container = document.getElementById(containerId);
-    const entries = Object.entries(dadosObj || {}).slice(0, limite);
+    const entries = Object.entries(dadosObj || {})
+      .sort(([nomeA, qtdA], [nomeB, qtdB]) => qtdB - qtdA || nomeA.localeCompare(nomeB, 'pt-BR'))
+      .slice(0, limite);
     if (!entries.length) {
       container.innerHTML = '<span style="font-size:0.78rem;color:#94a3b8;">Sem dados ainda</span>';
       return;
     }
 
-    container.innerHTML = entries.map(([label, qtd]) => {
-      const pct = totalBase > 0 ? Math.round((qtd / totalBase) * 100) : 0;
-      const safeLabel = label.replace(/"/g, '&quot;');
-      return `
-        <div class="bar-row" data-tipo="${tipoFiltro}" data-valor="${safeLabel}" onclick="aplicarFiltro('${tipoFiltro}', '${label.replace(/'/g, "\\'")}')">
-          <div class="bar-header">
-            <span title="${safeLabel}">${label}</span>
-            <strong>${qtd} (${pct}%)</strong>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-        </div>
-      `;
-    }).join('');
+    container.replaceChildren(...entries.map(([label, qtd]) => {
+      const referencia = totalBase ?? entries[0][1];
+      const proporcao = referencia > 0 ? qtd / referencia : 0;
+      const linha = document.createElement('div');
+      linha.className = 'bar-row';
+      linha.dataset.tipo = tipoFiltro;
+      linha.dataset.valor = label;
+      linha.tabIndex = 0;
+      linha.setAttribute('role', 'button');
+      linha.innerHTML = '<div class="bar-header"><span></span><strong></strong></div><div class="bar-bg"><div class="bar-fill"></div></div>';
+      const nome = linha.querySelector('span');
+      nome.title = label;
+      nome.textContent = label;
+      linha.querySelector('strong').textContent = totalBase == null ? inteiro.format(qtd)
+        : `${inteiro.format(qtd)} (${formatoPercentual.format(proporcao)})`;
+      linha.querySelector('.bar-fill').style.width = `${Math.min(1, proporcao) * 100}%`;
+      linha.addEventListener('click', () => aplicarFiltro(tipoFiltro, label));
+      linha.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          linha.click();
+        }
+      });
+      return linha;
+    }));
     atualizarDestaqueBarras();
   }
 
   function dispararDownload(conteudo, nomeArquivo, tipoMime) {
-    const blob = new Blob([conteudo], { type: tipoMime });
+    const blob = conteudo instanceof Blob ? conteudo : new Blob([conteudo], { type: tipoMime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -1261,18 +2397,158 @@
     dispararDownload('\uFEFF' + [cabecalho.join(';'), ...linhas].join('\n'), `censo_qgis_brasil_${dataStr}.csv`, 'text/csv;charset=utf-8');
   }
 
-  function baixarPNG() {
-    map.once('render', () => {
-      const dataURL = map.getCanvas().toDataURL('image/png');
-      const a = document.createElement('a');
-      const dataStr = new Date().toISOString().slice(0, 10);
-      a.href = dataURL;
-      a.download = `mapa_censo_qgis_brasil_${dataStr}.png`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+  function montarImagemMapa() {
+    const origem = map.getCanvas();
+    const largura = origem.clientWidth;
+    const altura = origem.clientHeight;
+    const larguraFinal = Math.max(largura, 360);
+    const escalaPixels = origem.width / largura;
+    const banner = 76;
+    const rodape = 130;
+    const imagem = document.createElement('canvas');
+    imagem.width = Math.round(larguraFinal * escalaPixels);
+    imagem.height = Math.round((altura + banner + rodape) * escalaPixels);
+    const ctx = imagem.getContext('2d');
+    const fonte = getComputedStyle(origem).fontFamily;
+    ctx.scale(escalaPixels, escalaPixels);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, larguraFinal, altura + banner + rodape);
+    ctx.drawImage(origem, (larguraFinal - largura) / 2, banner, largura, altura);
+
+    const agora = new Date();
+    const titulo = `Censo QGIS Brasil — ${[...temasAtivos].map(tema => TEMAS[tema].nome).join(' + ') || 'Mapa base'}`;
+    const extracao = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(agora);
+    ctx.fillStyle = '#183b15';
+    ctx.fillRect(0, 0, larguraFinal, banner);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `bold 21px ${fonte}`;
+    ctx.fillText(titulo, 16, 34, larguraFinal - 32);
+    ctx.font = `13px ${fonte}`;
+    ctx.fillText(`Extração em ${extracao}`, 16, 57);
+
+    const colunas = Math.max(1, Math.min(temasAtivos.size, Math.floor((larguraFinal - 24) / 156)));
+    const larguraLegenda = Math.min((larguraFinal - 24) / colunas - 4, 240);
+    const grupos = [...temasAtivos].map(tema => ({ tema, itens: itensLegenda(tema), nota: notaLegenda(tema) }));
+    const alturaLegenda = 40 + Math.max(0, ...grupos.map(g => g.itens.length)) * 22;
+    const topoLegenda = Math.max(banner + 4, banner + altura - Math.ceil(grupos.length / colunas) * (alturaLegenda + 4) - 10);
+    grupos.forEach(({ tema, itens, nota }, indice) => {
+      const x = 12 + (indice % colunas) * (larguraLegenda + 4);
+      const topo = topoLegenda + Math.floor(indice / colunas) * (alturaLegenda + 4);
+      ctx.fillStyle = 'rgba(255,255,255,0.94)';
+      ctx.beginPath();
+      ctx.roundRect(x, topo, larguraLegenda, alturaLegenda, 8);
+      ctx.fill();
+      ctx.fillStyle = '#1e293b';
+      ctx.font = `bold 13px ${fonte}`;
+      ctx.fillText(TEMAS[tema].nome, x + 10, topo + 17, larguraLegenda - 20);
+      itens.forEach(({ cor, raio, rotulo }, indiceItem) => {
+        const y = topo + 31 + indiceItem * 22;
+        ctx.fillStyle = cor;
+        if (raio) {
+          ctx.beginPath();
+          ctx.arc(x + 26, y, raio * 0.65, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else {
+          if (tema === 'heat') {
+            const gradiente = ctx.createLinearGradient(x + 12, 0, x + 42, 0);
+            CORES_CALOR.forEach((tom, i) => gradiente.addColorStop(i / (CORES_CALOR.length - 1), tom));
+            ctx.fillStyle = gradiente;
+          }
+          ctx.fillRect(x + 12, y - 6, 30, 12);
+        }
+        ctx.fillStyle = '#1e293b';
+        ctx.font = `12px ${fonte}`;
+        ctx.fillText(rotulo, x + 49, y + 4, larguraLegenda - 58);
+      });
+      if (nota) {
+        ctx.fillStyle = '#4b5563';
+        ctx.font = `11px ${fonte}`;
+        ctx.fillText(nota, x + 10, topo + alturaLegenda - 7, larguraLegenda - 20);
+      }
     });
-    map.triggerRepaint();
+
+    const yRodape = banner + altura;
+    const meta = dadosGeoJSONAtual?.metadata || {};
+    const respostas = inteiro.format(meta.total_respostas ?? 0);
+    const municipios = inteiro.format(meta.total_municipios ?? 0);
+    ctx.fillStyle = '#275321';
+    ctx.font = `bold 14px ${fonte}`;
+    ctx.fillText(`Total nacional: ${respostas} respostas · ${municipios} municípios com respostas`, 16, yRodape + 24, larguraFinal - 32);
+
+    const yCreditos = yRodape + 28;
+    ctx.fillStyle = '#1e293b';
+    ctx.font = `bold 12px ${fonte}`;
+    ctx.fillText('Comunidade QGIS Brasil / Malha Territorial IBGE', 16, yCreditos + 24, larguraFinal - 32);
+    const credito = map.getContainer().querySelector('.maplibregl-ctrl-attrib-inner')?.textContent.trim();
+    if (credito) {
+      ctx.font = `11px ${fonte}`;
+      ctx.fillText(credito, 16, yCreditos + 43, larguraFinal - 32);
+    }
+    const controleEscala = map.getContainer().querySelector('.maplibregl-ctrl-scale');
+    if (controleEscala) {
+      const rotulo = controleEscala.textContent.trim();
+      const barra = controleEscala.getBoundingClientRect().width;
+      ctx.font = `12px ${fonte}`;
+      ctx.fillText(rotulo, 16, yCreditos + 65);
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(16, yCreditos + 71);
+      ctx.lineTo(16, yCreditos + 79);
+      ctx.lineTo(16 + barra, yCreditos + 79);
+      ctx.lineTo(16 + barra, yCreditos + 71);
+      ctx.stroke();
+    }
+    if (filtroAtivo) {
+      ctx.font = `11px ${fonte}`;
+      ctx.fillText(`Filtro no mapa: ${filtroAtivo.valor}`, 16, yCreditos + 95, larguraFinal - 32);
+    }
+    return imagem;
+  }
+
+  async function baixarPNG() {
+    const botao = document.getElementById('btn-dl-png');
+    const status = document.getElementById('export-status');
+    if (!mapaPronto || botao.disabled) return;
+    botao.disabled = true;
+    status.hidden = false;
+    status.textContent = 'Preparando PNG…';
+    const incluirLimites = temasAtivos.has('densidade-mun');
+    try {
+      if (incluirLimites) {
+        map.setLayerZoomRange('municipios-outline', 0, 24);
+        map.setLayoutProperty('municipios-outline', 'visibility', 'visible');
+      }
+      await new Promise((resolve, reject) => {
+        const concluir = () => { clearTimeout(prazo); resolve(); };
+        const prazo = setTimeout(() => {
+          map.off('idle', concluir);
+          reject(new Error('O mapa ainda está carregando.'));
+        }, 8000);
+        map.once('idle', concluir);
+        map.triggerRepaint();
+      });
+      const temaExportado = [...temasAtivos].join('-') || 'base';
+      if (incluirLimites && !geometriasMunicipais.size) throw new Error('Malha municipal indisponível');
+      const imagem = montarImagemMapa();
+      const arquivo = await new Promise(resolve => imagem.toBlob(resolve, 'image/png'));
+      if (!arquivo) throw new Error('Falha ao codificar o PNG.');
+      const dia = new Date().toISOString().slice(0, 10);
+      dispararDownload(arquivo, `mapa_censo_qgis_brasil_${temaExportado}_${dia}.png`, 'image/png');
+      status.hidden = true;
+    } catch (erro) {
+      console.warn(erro);
+      status.textContent = 'Não foi possível gerar o PNG. Aguarde o carregamento do mapa e tente novamente.';
+    } finally {
+      if (incluirLimites) {
+        map.setLayerZoomRange('municipios-outline', ZOOM_LIMITES_MUNICIPAIS, 24);
+        alternarCamada('mun', document.getElementById('chk-mun').checked);
+      }
+      botao.disabled = false;
+    }
   }
 
   async function carregarDados() {
@@ -1280,20 +2556,22 @@
     carregandoDados = true;
     const indicador = document.getElementById('map-loading');
     indicador.hidden = false;
+    const status = document.getElementById('last-update');
+    const botao = document.querySelector('.btn-refresh');
+    botao.disabled = true;
+    if (!ultimaAtualizacao) status.textContent = 'Carregando dados do censo…';
     try {
-      document.getElementById('last-update').textContent = 'Sincronizando...';
       const resp = await fetch(API_URL, { cache: 'no-store' });
       const geojson = await resp.json();
 
-      if (geojson.erro) {
-        document.getElementById('last-update').textContent = 'Erro: ' + geojson.erro;
-        return;
-      }
-      if (!resp.ok || geojson.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
+      if (geojson?.erro) throw new Error(geojson.erro);
+      if (!resp.ok || geojson?.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
         throw new Error('Resposta inválida da API do censo');
       }
 
       dadosGeoJSONAtual = geojson;
+      indexarRankings(geojson);
+      esconderTooltipMapa();
       document.getElementById('btn-dl-geojson').disabled = false;
       document.getElementById('btn-dl-csv').disabled = false;
 
@@ -1301,25 +2579,26 @@
         atualizarFonteCenso();
       } else {
         criarCamadasCenso(geojson);
+        atualizarDensidadeMunicipal(geojson.features);
+        atualizarRankingsPainel(geojson.features);
       }
       atualizarCoropleticoEstados();
 
       const meta = geojson.metadata || {};
-      document.getElementById('kpi-respostas').textContent = meta.total_respostas ?? 0;
-      document.getElementById('kpi-municipios').textContent = meta.total_municipios ?? 0;
-      document.getElementById('kpi-ufs').textContent = meta.total_ufs ?? 0;
+      atualizarMetas(meta);
+      if (document.activeElement === searchInput) renderizarBusca();
 
-      renderizarBarras('chart-uf', meta.por_uf, meta.total_respostas, 'uf', 5);
-      renderizarBarras('chart-so', meta.sistema_operacional, meta.total_respostas, 'so', 4);
-      renderizarBarras('chart-areas', meta.areas_tematicas, meta.total_respostas, 'area', 4);
-
-      const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById('last-update').textContent = `Atualizado às ${agora}`;
+      document.getElementById('btn-dl-png').disabled = false;
+      ultimaAtualizacao = formatoAtualizacao.format(new Date());
+      status.textContent = `Atualizado às ${ultimaAtualizacao}`;
     } catch (err) {
-      document.getElementById('last-update').textContent = 'Falha na conexão';
+      status.textContent = ultimaAtualizacao
+        ? `Dados de ${ultimaAtualizacao}. A atualização falhou.`
+        : 'Falha ao carregar os dados do censo.';
       console.error(err);
     } finally {
       carregandoDados = false;
+      botao.disabled = false;
       indicador.hidden = true;
     }
   }
