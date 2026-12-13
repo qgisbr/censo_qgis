@@ -33,6 +33,7 @@ O projeto coleta informações sobre o perfil, distribuição territorial e form
 │   Tally.so   │ ──▶ │    Google Sheets    │ ──▶ │  Google Apps Script    │ ──▶ │   WebMap (MapLibre GL)  │
 │ (Formulário) │     │ (Planilha Privada)  │     │ (API GeoJSON + LGPD)   │     │   GitHub Pages / Site   │
 └──────────────┘     └─────────────────────┘     └────────────────────────┘     └─────────────────────────┘
+>>>>>>> Stashed changes
 =======
 Use o **Modelo de Pesquisa Territorial** para criar uma pesquisa por município voltada à sua comunidade, evento ou projeto. O repositório inclui uma demonstração com dados fictícios e tutoriais para definir a cobertura, gerar o formulário no Tally, georreferenciar as respostas com Google Sheets e Apps Script e publicar o mapa no GitHub Pages. [Acessar o repositório modelo](https://github.com/narceliodesa/censo-territorial-modelo)
 
@@ -41,9 +42,3 @@ Use o **Modelo de Pesquisa Territorial** para criar uma pesquisa por município 
 1. O Tally recebe as respostas e as envia a uma planilha privada no Google Sheets.
 2. O Google Apps Script processa os registros e disponibiliza contagens agregadas em uma API GeoJSON.
 3. O mapa, publicado no GitHub Pages e construído com MapLibre GL JS, consulta a API e atualiza os indicadores periodicamente.
-
-## Materiais de apoio locais
-
-- **Relatório diário** — Na instalação local, consulte `relatorios/README.md` para gerar o relatório a partir da planilha do Censo e acessar o histórico de edições.
-- **Apresentação institucional** — O gerador da apresentação de 15 slides fica em `apresentacoes/README.md`. O histórico fica em `apresentacoes/historico/changelog_apresentacoes.md`.
->>>>>>> Stashed changes
