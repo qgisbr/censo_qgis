@@ -27,17 +27,16 @@ O projeto coleta informações sobre o perfil, distribuição territorial e form
 
 ## Como replicar a experiência
 
-<<<<<<< Updated upstream
+Use o **Modelo de Pesquisa Territorial** para criar uma pesquisa por município voltada à sua comunidade, evento ou projeto. O repositório inclui uma demonstração com dados fictícios e tutoriais para definir a cobertura, gerar o formulário no Tally, georreferenciar as respostas com Google Sheets e Apps Script e publicar o mapa no GitHub Pages. [Acessar o repositório modelo](https://github.com/narceliodesa/censo-territorial-modelo)
+
+## Arquitetura e fluxo de dados
+
 ```text
 ┌──────────────┐     ┌─────────────────────┐     ┌────────────────────────┐     ┌─────────────────────────┐
 │   Tally.so   │ ──▶ │    Google Sheets    │ ──▶ │  Google Apps Script    │ ──▶ │   WebMap (MapLibre GL)  │
 │ (Formulário) │     │ (Planilha Privada)  │     │ (API GeoJSON + LGPD)   │     │   GitHub Pages / Site   │
 └──────────────┘     └─────────────────────┘     └────────────────────────┘     └─────────────────────────┘
->>>>>>> Stashed changes
-=======
-Use o **Modelo de Pesquisa Territorial** para criar uma pesquisa por município voltada à sua comunidade, evento ou projeto. O repositório inclui uma demonstração com dados fictícios e tutoriais para definir a cobertura, gerar o formulário no Tally, georreferenciar as respostas com Google Sheets e Apps Script e publicar o mapa no GitHub Pages. [Acessar o repositório modelo](https://github.com/narceliodesa/censo-territorial-modelo)
-
-## Arquitetura e fluxo de dados
+```
 
 1. O Tally recebe as respostas e as envia a uma planilha privada no Google Sheets.
 2. O Google Apps Script processa os registros e disponibiliza contagens agregadas em uma API GeoJSON.
