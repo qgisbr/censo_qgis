@@ -317,7 +317,7 @@ function montarHoverIES(cidade) {
   if (!cidade) return [];
   return [
     elementoIES('strong', cidade.nm_mun + ' (' + cidade.uf + ')', 'hover-tooltip-title'),
-    elementoIES('div', statusCensoIES(cidade), 'hover-tooltip-pill' + (cidade.tem_resposta_censo === false ? ' pioneiro' : '')),
+    elementoIES('div', statusCensoIES(cidade), 'hover-tooltip-pill' + (cidade.tem_resposta_censo === false ? ' sem-resposta' : '')),
     elementoIES('p', inteiro.format(cidade.total_ies) + ' IES · Matrículas ' + matriculasIES(cidade.total_matriculas, cidade.matriculas_completas), 'hover-tooltip-total'),
     elementoIES('div', nomesRedesIES(cidade), 'hover-tooltip-area'),
     elementoIES('p', 'Clique para ver instituições e cursos →', 'hover-tooltip-cta')
@@ -414,10 +414,7 @@ function gradeIES(linhas) {
 function anexarResumoEstadualIES(conteudo, uf) {
   if (estadoIES !== 'pronto') return;
   const cidades = cidadesComCursosIES().filter(cidade => cidade.uf === uf);
-  if (!cidades.length) {
-    conteudo.append(elementoIES('p', 'Nenhuma cidade com IES mapeada nesta UF.', 'popup-detail'));
-    return;
-  }
+  if (!cidades.length) return;
   const linhas = Object.entries(REDES_IES).map(([rede, { nome }]) => {
     const distintas = new Set();
     let semDetalhes = 0;

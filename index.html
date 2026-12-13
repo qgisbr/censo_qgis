@@ -449,7 +449,7 @@
       flex: 0 0 auto; padding: 2px 6px; border-radius: 12px; font-size: .7rem;
       background: rgba(88,150,50,.25); color: #bbf7d0;
     }
-    .hover-tooltip-pill.pioneiro { background: rgba(250,204,21,.18); color: #fde047; }
+    .hover-tooltip-pill.primeiro-registro, .hover-tooltip-pill.sem-resposta { background: rgba(250,204,21,.18); color: #fde047; }
     .hover-tooltip-area { color: #cbd5e1; font-size: .76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hover-tooltip-total { margin: 5px 0 3px; }
     .hover-tooltip-total strong { font-size: 1rem; font-weight: 800; color: #fff; }
@@ -599,7 +599,36 @@
       .kpi-val { font-size: 1.15rem; }
       .kpi-label { font-size: .64rem; }
     }
-    #abrir-relatorio-ies { width: 100%; margin: 8px 0; }
+    .compartilhar-censo { margin-top: 6px; }
+    .compartilhar-censo button, .compartilhar-censo a {
+      display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+      min-height: 36px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px;
+      background: #fff; color: #275321; font-size: .76rem; font-weight: 600; text-decoration: none; cursor: pointer;
+    }
+    .compartilhar-censo button:hover, .compartilhar-censo a:hover { background: #edf5e8; }
+    .compartilhar-censo :focus-visible { outline: 2px solid #275321; outline-offset: 2px; }
+    .compartilhar-acoes:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .compartilhar-acoes textarea { width: 100%; min-height: 72px; }
+    @media (pointer: coarse), (max-width: 768px) {
+      .compartilhar-censo button, .compartilhar-censo a { min-height: 44px; }
+    }
+    @media (max-width: 768px) {
+      .sidebar:not(.expanded) .header { display: none; }
+    }
+    .ferramentas-complementares { margin-top: 14px; padding-top: 8px; border-top: 1px solid #e2e8f0; }
+    .ferramentas-complementares h2 { margin-bottom: 6px; font-size: .68rem; color: #64748b; }
+    #abrir-relatorio-ies, .btn-ies-secundario {
+      width: 100%; min-height: 34px; padding: 6px 8px; border: 1px dashed #cbd5e1;
+      border-radius: 6px; background: transparent; color: #475569;
+      font-size: .76rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-ies-secundario { margin-top: 8px; text-align: left; }
+    .ies-popup-drawer:not([hidden]) { margin-top: 6px; }
+    #abrir-relatorio-ies:hover, .btn-ies-secundario:hover { background: #f1f5f9; }
+    #abrir-relatorio-ies:focus-visible, .btn-ies-secundario:focus-visible { outline: 2px solid #2e6b18; outline-offset: -2px; }
+    @media (pointer: coarse), (max-width: 768px) {
+      #abrir-relatorio-ies, .btn-ies-secundario { min-height: 44px; }
+    }
     #relatorio-ies { width: min(940px, calc(100% - 24px)); }
     .ies-filtros { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 12px 0; }
     .ies-filtros label { display: grid; gap: 4px; }
@@ -783,7 +812,6 @@
         &#128247; PNG
       </button>
     </div>
-    <button class="btn-download" id="abrir-relatorio-ies" type="button" aria-haspopup="dialog">Relatório IES × Censo</button>
     <p id="export-status" class="legend-note" role="status" hidden></p>
     <div class="ranking-tabs" role="tablist" aria-label="Perfil dos respondentes">
       <button type="button" role="tab" id="tab-so" aria-selected="true" aria-controls="painel-so">Sistema Operacional</button>
@@ -800,6 +828,10 @@
       <div id="chart-areas">-</div>
     </div>
 
+    <section class="ferramentas-complementares" aria-labelledby="titulo-ferramentas-complementares">
+      <h2 id="titulo-ferramentas-complementares">Ferramentas Complementares</h2>
+      <button id="abrir-relatorio-ies" type="button" aria-haspopup="dialog" aria-controls="relatorio-ies">Relatório IES × Censo</button>
+    </section>
   </div>
   <nav class="sidebar-links" aria-label="Links do censo">
     <a href="./censo_2014.html">Censo 2014</a>
@@ -865,53 +897,9 @@
     <label class="layer-item"><input type="checkbox" name="tema" value="coropletico" /> <span class="layer-swatch estados" aria-hidden="true"></span> Densidade por UF</label>
     <label class="layer-item"><input type="checkbox" name="tema" value="densidade-mun" /> <span class="layer-swatch cidades" aria-hidden="true"></span> Respostas por Cidade</label>
   </div>
-  <h3 class="section-title">Ensino Superior (IES 2025)</h3>
-  <label class="layer-item"><input type="checkbox" name="tema" value="ies" id="chk-ies" disabled /> Mostrar instituições</label>
-  <label class="legend-camada" for="ies-modo">Cor dos círculos
-    <select id="ies-modo" disabled>
-      <option value="cobertura">Cobertura no Censo</option>
-      <option value="rede">Por Rede de Ensino</option>
-    </select>
-  </label>
-  <fieldset id="ies-atalhos" aria-label="Filtros rápidos de rede" disabled>
-    <button type="button" data-redes-ies="todas" aria-pressed="true">Todas</button>
-    <button type="button" data-redes-ies="federal estadual" aria-pressed="false">Públicas (Fed/Est)</button>
-    <button type="button" data-redes-ies="particular" aria-pressed="false">Particulares</button>
-  </fieldset>
-  <details class="ies-cursos-recolhivel">
-    <summary>Filtros de cursos · <span id="ies-situacao-resumo">Em atividade</span></summary>
-    <fieldset id="ies-filtros-cursos" class="ies-filtros" disabled>
-      <legend>Recorte dos cursos</legend>
-      <label>Situação do curso
-        <select id="ies-situacao" aria-describedby="ies-situacao-contexto">
-          <option value="1" selected>Em atividade</option>
-          <option value="3">Em extinção</option>
-          <option value="">Todas na base</option>
-        </select>
-      </label>
-      <p id="ies-situacao-contexto">Situação registrada pelo INEP em 2025.</p>
-      <label>Modalidade
-        <select id="ies-modalidade">
-          <option value="">Todas</option>
-          <option value="Presencial">Presencial</option>
-          <option value="EaD">EaD</option>
-          <option value="Semipresencial">Semipresencial</option>
-        </select>
-      </label>
-      <label>Evidência curricular
-        <select id="ies-evidencia">
-          <option value="">Todos os critérios</option>
-          <option value="documentada">Disciplina documentada</option>
-          <option value="triagem">Triagem pelo nome</option>
-        </select>
-      </label>
-    </fieldset>
-  </details>
-  <fieldset id="ies-categorias" aria-label="Redes de ensino" disabled></fieldset>
-  <p id="ies-carregamento" class="legend-note" role="status">Carregando instituições…</p>
   <h3 class="section-title">Limites Territoriais (IBGE)</h3>
   <label class="layer-item"><input type="checkbox" id="chk-uf" checked onchange="alternarCamada('uf', this.checked)" /> Limites das UFs</label>
-  <label class="layer-item"><input type="checkbox" id="chk-mun" onchange="alternarCamada('mun', this.checked)" /> Limite dos Municípios (zoom ≥ 6)</label>
+  <label class="layer-item"><input type="checkbox" id="chk-mun" /> Limites dos Municípios (auto no zoom &gt; 6)</label>
   <h3 class="section-title">Mapa Base</h3>
   <label class="layer-item">
     <input type="radio" name="basemap" value="claro" checked onchange="trocarBasemap(this.value)" />
@@ -937,6 +925,52 @@
     <input type="radio" name="basemap" value="escuro" onchange="trocarBasemap(this.value)" />
     Modo Escuro (Esri Dark)
   </label>
+  <h3 class="section-title">Camada Complementar · Ensino Superior (IES 2025)</h3>
+  <label class="layer-item"><input type="checkbox" name="tema" value="ies" id="chk-ies" aria-controls="ies-controles-avancados" disabled /> Mostrar instituições</label>
+  <div id="ies-controles-avancados" hidden>
+    <label class="legend-camada" for="ies-modo">Cor dos círculos
+      <select id="ies-modo" disabled>
+        <option value="cobertura">Cobertura no Censo</option>
+        <option value="rede">Por Rede de Ensino</option>
+      </select>
+    </label>
+    <fieldset id="ies-atalhos" aria-label="Filtros rápidos de rede" disabled>
+      <button type="button" data-redes-ies="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-redes-ies="federal estadual" aria-pressed="false">Públicas (Fed/Est)</button>
+      <button type="button" data-redes-ies="particular" aria-pressed="false">Particulares</button>
+    </fieldset>
+    <details class="ies-cursos-recolhivel">
+      <summary>Filtros de cursos · <span id="ies-situacao-resumo">Em atividade</span></summary>
+      <fieldset id="ies-filtros-cursos" class="ies-filtros" disabled>
+        <legend>Recorte dos cursos</legend>
+        <label>Situação do curso
+          <select id="ies-situacao" aria-describedby="ies-situacao-contexto">
+            <option value="1" selected>Em atividade</option>
+            <option value="3">Em extinção</option>
+            <option value="">Todas na base</option>
+          </select>
+        </label>
+        <p id="ies-situacao-contexto">Situação registrada pelo INEP em 2025.</p>
+        <label>Modalidade
+          <select id="ies-modalidade">
+            <option value="">Todas</option>
+            <option value="Presencial">Presencial</option>
+            <option value="EaD">EaD</option>
+            <option value="Semipresencial">Semipresencial</option>
+          </select>
+        </label>
+        <label>Evidência curricular
+          <select id="ies-evidencia">
+            <option value="">Todos os critérios</option>
+            <option value="documentada">Disciplina documentada</option>
+            <option value="triagem">Triagem pelo nome</option>
+          </select>
+        </label>
+      </fieldset>
+    </details>
+    <fieldset id="ies-categorias" aria-label="Redes de ensino" disabled></fieldset>
+  </div>
+  <p id="ies-carregamento" class="legend-note" role="status">Carregando instituições…</p>
 </div>
 
 <section id="map-legend" class="map-legend" aria-labelledby="legend-title" hidden>
@@ -1326,6 +1360,16 @@
   map.getContainer().append(document.getElementById('mobile-map-actions'));
 
   const painelCamadas = document.getElementById('layer-control');
+  const chkMun = document.getElementById('chk-mun');
+  let limiteMunDesabilitadoManualmente = false;
+  let limiteMunAtivadoAutomaticamente = false;
+
+  chkMun.addEventListener('change', () => {
+    limiteMunDesabilitadoManualmente = !chkMun.checked && map.getZoom() > ZOOM_LIMITES_MUNICIPAIS;
+    limiteMunAtivadoAutomaticamente = false;
+    alternarCamada('mun', chkMun.checked);
+  });
+  map.on('zoomend', sincronizarLimitesMunicipaisPorZoom);
   const botaoCamadas = document.getElementById('abrir-camadas');
   const controleCamadas = document.createElement('div');
   controleCamadas.className = 'layers-control';
@@ -1732,12 +1776,18 @@
     map.moveLayer('estados-bordas-tematicas');
     configurarInteracaoMapa();
     mapaPronto = true;
+    sincronizarLimitesMunicipaisPorZoom();
     atualizarVisibilidadeTemas();
     trocarBasemap(document.querySelector('input[name=basemap]:checked').value);
     iniciarIES();
     carregarDados();
-    carregarMalhaIBGE('malha-estados', IBGE_UF_GEOJSON, true);
-    carregarMalhaIBGE('malha-municipios', IBGE_MUN_GEOJSON, false);
+    Promise.all([
+      carregarMalhaIBGE('malha-estados', IBGE_UF_GEOJSON, true),
+      carregarMalhaIBGE('malha-municipios', IBGE_MUN_GEOJSON, false)
+    ]).then(() => {
+      malhasIniciaisCarregadas = true;
+      abrirLinkInicial();
+    });
   });
 
   function criarCamadasCenso(geojson) {
@@ -1794,7 +1844,7 @@
     const layers = ['ies-clusters', 'ies-circles', 'censo-circles', 'municipios-fill', 'estados-fill'].filter(id => map.getLayer(id));
     const feicoes = map.queryRenderedFeatures(ponto, { layers });
     const municipio = feicoes.find(f => f.layer.id === 'censo-circles');
-    return feicoes.find(f => f.layer.id === 'ies-circles' || f.layer.id === 'ies-clusters') || municipio || feicoes.find(f => f.layer.id === 'municipios-fill' &&
+    return municipio || feicoes.find(f => f.layer.id === 'ies-circles' || f.layer.id === 'ies-clusters') || feicoes.find(f => f.layer.id === 'municipios-fill' &&
       municipiosColoridos.has(String(f.id))) || feicoes.find(f => f.properties.sigla_uf);
   }
 
@@ -1901,8 +1951,8 @@
     const meta = dadosGeoJSONAtual.metadata || {};
     const stats = !estado && !cluster ? statsMunicipios.get(String(props.cd_mun)) : null;
     const rankingUF = estado ? rankingUFs.indexOf(total) + 1 : 0;
-    const pioneiro = !estado && !cluster && total === 1;
-    const badge = pioneiro ? '★ Pioneiro' : rankingUF ? `#${rankingUF} no país`
+    const primeiroRegistro = !estado && !cluster && total === 1;
+    const badge = primeiroRegistro ? '1ª resposta' : rankingUF ? `#${rankingUF} no país`
       : stats ? `#${stats.rankEstadual} ${sigla} · #${stats.rankNacional} BR` : '';
     const topo = document.createElement('div');
     topo.className = 'hover-tooltip-header';
@@ -1913,7 +1963,7 @@
     topo.append(titulo);
     if (badge) {
       const selo = document.createElement('span');
-      selo.className = pioneiro ? 'hover-tooltip-pill pioneiro' : 'hover-tooltip-pill';
+      selo.className = primeiroRegistro ? 'hover-tooltip-pill primeiro-registro' : 'hover-tooltip-pill';
       selo.textContent = badge;
       topo.append(selo);
     }
@@ -2132,6 +2182,185 @@
     manterPopupNaTela(popup, conteudo);
   }
 
+  function gerarTextoCompartilhamento(contexto) {
+    const { tipo, sigla, nome, respostas, municipiosUF, cdMun } = contexto;
+    const meta = dadosGeoJSONAtual?.metadata || {};
+    const totalGeral = inteiro.format(meta.total_respostas ?? 0);
+    const totalMunicipios = inteiro.format(meta.total_municipios ?? 0);
+    const urlMapa = new URL(location.href);
+    urlMapa.search = '';
+    urlMapa.hash = '';
+    if (tipo === 'cidade' && cdMun) urlMapa.searchParams.set('mun', cdMun);
+    if (tipo === 'uf' && sigla) urlMapa.searchParams.set('uf', sigla);
+    const total = Number(respostas) || 0;
+    const local = `${nome} (${sigla})`;
+    if (tipo === 'cidade') {
+      if (total === 0) {
+        return `📍 ${local} ainda não apareceu no mapa do Censo QGIS Brasil! Usa QGIS por aqui? Seja o 1º a responder e coloque nosso município no levantamento nacional (já somos ${totalGeral} respondentes em ${totalMunicipios} cidades):
+🗺️ Mapa: ${urlMapa}
+📝 Responder: ${FORMULARIO_CENSO}`;
+      }
+      if (total === 1) {
+        return `🗺️ Já temos 1 usuário de QGIS registrado em ${local} no Censo QGIS Brasil! Falta só mais 1 resposta para nossa cidade subir de nível no mapa. Você também usa QGIS aqui?
+🗺️ Veja no mapa: ${urlMapa}
+📝 Participe: ${FORMULARIO_CENSO}`;
+      }
+      const rankEstadual = statsMunicipios.get(String(cdMun))?.rankEstadual;
+      const ranking = rankEstadual ? ` (#${rankEstadual} no estado)` : '';
+      return `🟢 ${local} já soma ${inteiro.format(total)} respostas no Censo QGIS Brasil${ranking}! Vamos mostrar a força da comunidade de geotecnologias da nossa cidade.
+🗺️ Veja no mapa: ${urlMapa}
+📝 Responda também: ${FORMULARIO_CENSO}`;
+    }
+    if (tipo === 'uf') {
+      const rankNacional = rankingUFs.indexOf(total) + 1;
+      const ranking = rankNacional ? ` (#${rankNacional} no país)` : '';
+      return `📊 ${NOMES_UF[sigla] || nome} (${sigla}) já conta com ${inteiro.format(total)} respostas em ${inteiro.format(municipiosUF ?? 0)} municípios no Censo QGIS Brasil${ranking}! Ajude a ampliar o mapa da comunidade QGIS no nosso estado:
+🗺️ Mapa do estado: ${urlMapa}
+📝 Participar: ${FORMULARIO_CENSO}`;
+    }
+    return `🌎 Já somos ${totalGeral} usuários de QGIS mapeados em ${totalMunicipios} municípios do Brasil! Ainda não colocou sua cidade no Censo QGIS Brasil?
+🗺️ Mapa ao vivo: ${urlMapa}
+📝 Participar: ${FORMULARIO_CENSO}`;
+  }
+
+  let idCompartilhamento = 0;
+
+  function criarBotaoCompartilhar(rotulo, contexto) {
+    const bloco = document.createElement('div');
+    bloco.className = 'compartilhar-censo';
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.textContent = rotulo;
+    const acoes = document.createElement('div');
+    acoes.className = 'compartilhar-acoes';
+    acoes.id = `compartilhar-acoes-${++idCompartilhamento}`;
+    acoes.hidden = true;
+    botao.setAttribute('aria-controls', acoes.id);
+    botao.setAttribute('aria-expanded', 'false');
+    bloco.append(botao, acoes);
+
+    let prazoFeedback;
+    function mostrarAtalhos(texto) {
+      const atalhos = [
+        ['WhatsApp', 'https://wa.me/?text='],
+        ['LinkedIn', 'https://www.linkedin.com/feed/?shareActive=true&text='],
+        ['X / Twitter', 'https://twitter.com/intent/tweet?text=']
+      ].map(([nome, url]) => {
+        const link = document.createElement('a');
+        link.textContent = nome;
+        link.href = url + encodeURIComponent(texto);
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        return link;
+      });
+      const copiar = document.createElement('button');
+      copiar.type = 'button';
+      copiar.textContent = 'Copiar convite';
+      const feedback = document.createElement('span');
+      feedback.className = 'legend-note';
+      feedback.setAttribute('role', 'status');
+      copiar.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(texto);
+          feedback.textContent = '✓ Copiado!';
+          clearTimeout(prazoFeedback);
+          prazoFeedback = setTimeout(() => { feedback.textContent = ''; }, 2500);
+        } catch {
+          const campo = acoes.querySelector('textarea') || document.createElement('textarea');
+          campo.readOnly = true;
+          campo.value = texto;
+          campo.setAttribute('aria-label', 'Texto do convite');
+          acoes.append(campo);
+          campo.focus();
+          campo.select();
+          feedback.textContent = 'Texto selecionado para copiar.';
+        }
+      });
+      acoes.replaceChildren(...atalhos, copiar, feedback);
+      acoes.hidden = false;
+      botao.setAttribute('aria-expanded', 'true');
+      if (viewportMobile.matches && ctaCenso.contains(bloco) && gavetaMobile !== 'sidebar') {
+        abrirGavetaMobile('sidebar');
+        botao.focus();
+      }
+    }
+
+    botao.addEventListener('click', async () => {
+      if (!acoes.hidden) {
+        acoes.hidden = true;
+        botao.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      if (!dadosGeoJSONAtual) return;
+      const texto = gerarTextoCompartilhamento(typeof contexto === 'function' ? contexto() : contexto);
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title: 'Censo QGIS Brasil', text: texto });
+          return;
+        } catch (erro) {
+          if (erro?.name === 'AbortError') return;
+        }
+      }
+      mostrarAtalhos(texto);
+    });
+    return bloco;
+  }
+
+  function contextoCompartilhamentoUF(sigla) {
+    const municipios = municipiosPorUF.get(sigla) || [];
+    return {
+      tipo: 'uf', sigla, nome: NOMES_UF[sigla], municipiosUF: municipios.length,
+      respostas: dadosGeoJSONAtual?.metadata?.por_uf?.[sigla] ?? municipios.reduce((total, mun) => total + Number(mun.total_usuarios), 0)
+    };
+  }
+
+  function contextoCompartilhamentoCidade(props) {
+    return { tipo: 'cidade', sigla: props.uf, nome: props.nm_mun, respostas: Number(props.total_usuarios) || 0, cdMun: props.cd_mun };
+  }
+
+  function contextoCompartilhamentoPainel() {
+    if (filtroAtivo?.tipo === 'uf') return contextoCompartilhamentoUF(filtroAtivo.valor);
+    if (filtroAtivo?.tipo === 'cidade') {
+      const cidade = dadosGeoJSONAtual.features.find(({ properties: p }) =>
+        `${p.nm_mun} (${p.uf})` === filtroAtivo.valor);
+      if (cidade) return contextoCompartilhamentoCidade(cidade.properties);
+    }
+    return { tipo: 'nacional' };
+  }
+
+  const compartilharPainel = criarBotaoCompartilhar('Compartilhar Censo', contextoCompartilhamentoPainel);
+  const botaoCompartilharPainel = compartilharPainel.querySelector('button');
+  botaoCompartilharPainel.disabled = true;
+  ctaCenso.append(compartilharPainel);
+
+  function recolherCompartilhamentoPainel() {
+    compartilharPainel.querySelector('.compartilhar-acoes').hidden = true;
+    botaoCompartilharPainel.setAttribute('aria-expanded', 'false');
+  }
+
+  function anexarGavetaIES(conteudo, titulo, preencher) {
+    const gaveta = document.createElement('div');
+    gaveta.id = 'ies-popup-drawer';
+    gaveta.className = 'ies-popup-drawer';
+    gaveta.hidden = true;
+    preencher(gaveta);
+    if (!gaveta.childElementCount) return;
+
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'btn-ies-secundario';
+    botao.textContent = titulo;
+    botao.setAttribute('aria-controls', gaveta.id);
+    botao.setAttribute('aria-expanded', 'false');
+    botao.addEventListener('click', () => {
+      const abrir = gaveta.hidden;
+      gaveta.hidden = !abrir;
+      botao.setAttribute('aria-expanded', String(abrir));
+      botao.textContent = abrir ? 'Ocultar instituições de ensino superior' : titulo;
+    });
+    conteudo.append(botao, gaveta);
+  }
+
   function abrirFichaEstado(coords, props) {
     const conteudo = document.createElement('div');
     conteudo.className = 'estado-ficha';
@@ -2139,8 +2368,6 @@
     nome.className = 'popup-title';
     nome.textContent = tituloEstado(props.sigla_uf);
     conteudo.append(nome, dadosEstado(props));
-
-    anexarResumoEstadualIES(conteudo, props.sigla_uf);
 
     const sigla = props.sigla_uf;
     const municipios = municipiosPorUF.get(sigla) || [];
@@ -2200,7 +2427,10 @@
       popupTerritorial?.remove();
       if (!(filtroAtivo?.tipo === 'uf' && filtroAtivo.valor === sigla)) aplicarFiltro('uf', sigla, false);
     });
-    conteudo.append(ranking, filtrar);
+    conteudo.append(ranking, filtrar,
+      criarBotaoCompartilhar('Mobilizar ' + sigla + ' nas redes', () => contextoCompartilhamentoUF(sigla)));
+    anexarGavetaIES(conteudo, '🎓 Ver instituições de ensino superior (IES)',
+      gaveta => anexarResumoEstadualIES(gaveta, sigla));
     mostrarPopupTerritorial(coords, conteudo, { tipo: 'uf', id: sigla });
     if (estadoPopulacao === 'pendente') carregarPopulacao();
   }
@@ -2215,8 +2445,9 @@
     conteudo.append(nome);
 
     const total = Number(props.total_usuarios) || 0;
-    if (dadosIES) conteudo.append(montarFichaIES(dadosIES));
     if (!total && dadosIES) {
+      conteudo.append(montarFichaIES(dadosIES),
+        criarBotaoCompartilhar('Compartilhar convite para ' + props.nm_mun, contextoCompartilhamentoCidade(props)));
       mostrarPopupTerritorial(coords, conteudo, { tipo: 'ies', id: dadosIES.cd_mun });
       return;
     }
@@ -2278,7 +2509,7 @@
       const convite = document.createElement('p');
       convite.className = 'popup-detail municipio-convite';
       convite.textContent = total === 1
-        ? '★ Município pioneiro. Convide colegas da cidade a responder!'
+        ? '1ª resposta registrada na cidade — falta 1 para subir de faixa (2–9). Convide colegas!'
         : `Falta 1 resposta para chegar a ${inteiro.format(proximoDegrau)}. Convide colegas da cidade!`;
       conteudo.append(convite);
     }
@@ -2288,7 +2519,13 @@
     filtrar.className = 'metas-botao estado-filtro';
     filtrar.textContent = `Filtrar painel por ${props.nm_mun}`;
     filtrar.addEventListener('click', () => aplicarFiltro('cidade', cidade));
-    conteudo.append(filtrar);
+    conteudo.append(filtrar, criarBotaoCompartilhar('Convidar colegas de ' + props.nm_mun,
+      () => contextoCompartilhamentoCidade(respostasPorMunicipio.get(String(props.cd_mun)) || props)));
+    if (dadosIES) {
+      const quantidade = dadosIES.total_ies ? ` (${inteiro.format(dadosIES.total_ies)} IES)` : '';
+      anexarGavetaIES(conteudo, '🎓 Ver instituições de ensino' + quantidade,
+        gaveta => gaveta.append(montarFichaIES(dadosIES)));
+    }
     mostrarPopupTerritorial(coords, conteudo, { tipo: dadosIES ? 'ies' : 'cidade', id: String(props.cd_mun) });
   }
 
@@ -2299,12 +2536,45 @@
 
   let catalogoMunicipal = [];
   let estadoCatalogo = 'pendente';
+  let carregamentoCatalogo;
+  let malhasIniciaisCarregadas = false;
+  let linkInicialProcessado = false;
+
+  async function abrirLinkInicial() {
+    if (!malhasIniciaisCarregadas || !dadosGeoJSONAtual || linkInicialProcessado) return;
+    linkInicialProcessado = true;
+    const parametros = new URLSearchParams(location.search);
+    const codigo = parametros.get('mun');
+    const sigla = parametros.get('uf')?.trim().toUpperCase();
+    if (/^\d{7}$/.test(codigo ?? '')) {
+      const feicao = dadosGeoJSONAtual.features.find(({ properties }) => String(properties.cd_mun) === codigo);
+      if (feicao?.properties.total_usuarios > 0) {
+        const { nm_mun, uf } = feicao.properties;
+        aplicarFiltro('cidade', `${nm_mun} (${uf})`, true);
+        return;
+      }
+      if (estadoCatalogo !== 'pronto') await carregarCatalogoMunicipal();
+      const municipio = catalogoMunicipal.find(item => item.codigo === codigo);
+      if (municipio) {
+        abrirConviteMunicipal(municipio);
+        return;
+      }
+    }
+    if (sigla && Object.hasOwn(NOMES_UF, sigla)) aplicarFiltro('uf', sigla, true);
+  }
 
   function normalizarBusca(texto) {
     return texto.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
-  async function carregarCatalogoMunicipal() {
+  function carregarCatalogoMunicipal() {
+    if (!carregamentoCatalogo) {
+      carregamentoCatalogo = buscarCatalogoMunicipal().finally(() => { carregamentoCatalogo = null; });
+    }
+    return carregamentoCatalogo;
+  }
+
+  async function buscarCatalogoMunicipal() {
     estadoCatalogo = 'carregando';
     try {
       const resposta = await fetch(IBGE_LOCALIDADES, { signal: AbortSignal.timeout(12000) });
@@ -2343,7 +2613,10 @@
     participar.target = '_blank';
     participar.rel = 'noopener noreferrer';
     participar.textContent = 'Participar do Censo';
-    conteudo.append(titulo, convite, detalhe, participar);
+    conteudo.append(titulo, convite, detalhe, participar,
+      criarBotaoCompartilhar('Compartilhar convite para ' + municipio.nome, {
+        tipo: 'cidade', nome: municipio.nome, sigla: municipio.uf, respostas: 0, cdMun: municipio.codigo
+      }));
 
     const limites = new maplibregl.LngLatBounds();
     const geometria = geometriasMunicipais.get(municipio.codigo);
@@ -2457,6 +2730,7 @@
     }
 
     filtroAtivo = { tipo, valor };
+    recolherCompartilhamentoPainel();
     popupTerritorial?.remove();
     const filtradas = atualizarFonteCenso();
 
@@ -2559,6 +2833,7 @@
 
   function limparFiltro() {
     filtroAtivo = null;
+    recolherCompartilhamentoPainel();
     popupTerritorial?.remove();
     document.getElementById('filter-banner').style.display = 'none';
     if (dadosGeoJSONAtual && mapaPronto) {
@@ -2616,6 +2891,7 @@
   }
 
   function atualizarVisibilidadeTemas() {
+    document.getElementById('ies-controles-avancados').hidden = !temasAtivos.has('ies');
     if (mapaPronto) {
       for (const [modo, { camadas }] of Object.entries(TEMAS)) {
         for (const id of camadas) {
@@ -2625,6 +2901,24 @@
       atualizarLimiteEstadual();
     }
     atualizarLegenda();
+  }
+
+  function sincronizarLimitesMunicipaisPorZoom() {
+    if (!mapaPronto) return;
+    if (map.getZoom() > ZOOM_LIMITES_MUNICIPAIS) {
+      if (!limiteMunDesabilitadoManualmente && !chkMun.checked) {
+        chkMun.checked = true;
+        limiteMunAtivadoAutomaticamente = true;
+        alternarCamada('mun', true);
+      }
+    } else {
+      limiteMunDesabilitadoManualmente = false;
+      if (limiteMunAtivadoAutomaticamente) {
+        chkMun.checked = false;
+        limiteMunAtivadoAutomaticamente = false;
+        alternarCamada('mun', false);
+      }
+    }
   }
 
   function alternarCamada(grupo, visivel) {
@@ -2968,6 +3262,8 @@
       document.getElementById('btn-dl-png').disabled = false;
       ultimaAtualizacao = formatoAtualizacao.format(new Date());
       status.textContent = `Atualizado às ${ultimaAtualizacao}`;
+      botaoCompartilharPainel.disabled = false;
+      abrirLinkInicial();
     } catch (err) {
       status.textContent = ultimaAtualizacao
         ? `Dados de ${ultimaAtualizacao}. A atualização falhou.`
