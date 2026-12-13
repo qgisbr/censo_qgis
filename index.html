@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mapa Interativo — Censo QGIS Brasil</title>
+  <link rel="canonical" href="https://qgisbr.github.io/censo_qgis/index.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Censo QGIS Brasil" />
+  <meta property="og:description" content="Veja o mapa da comunidade QGIS Brasil e coloque seu município no Censo." />
+  <meta property="og:image" content="https://qgisbr.github.io/censo_qgis/compartilhamento-censo.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="2048" />
+  <meta property="og:image:height" content="2048" />
+  <meta property="og:image:alt" content="Arte do Censo da Comunidade QGIS Brasil com um mapa do Brasil em verde." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <style>
@@ -2187,9 +2198,7 @@
     const meta = dadosGeoJSONAtual?.metadata || {};
     const totalGeral = inteiro.format(meta.total_respostas ?? 0);
     const totalMunicipios = inteiro.format(meta.total_municipios ?? 0);
-    const urlMapa = new URL(location.href);
-    urlMapa.search = '';
-    urlMapa.hash = '';
+    const urlMapa = new URL(document.querySelector('link[rel=canonical]').href);
     if (tipo === 'cidade' && cdMun) urlMapa.searchParams.set('mun', cdMun);
     if (tipo === 'uf' && sigla) urlMapa.searchParams.set('uf', sigla);
     const total = Number(respostas) || 0;
