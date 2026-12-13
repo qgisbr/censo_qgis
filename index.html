@@ -53,10 +53,6 @@
     .map-loading-card span {
       text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
     }
-    @media (max-width: 768px) {
-      .map-loading { inset: 48px 0 215px; }
-      body:has(.sidebar.expanded) .map-loading { inset: min(48px, 11vh) 0 78vh; }
-    }
 
     /* =====================================================================
        BARRA SUPERIOR DE BUSCA + BOTÃO CAMADAS (FLEXBOX SEM SOBREPOSIÇÃO)
@@ -487,10 +483,16 @@
     .municipio-categoria-barra { display: block; height: 4px; margin-top: 2px; border-radius: 4px; background: #e2e8f0; overflow: hidden; }
     .municipio-categoria-barra span { display: block; height: 100%; background: #589632; }
     .municipio-convite { margin-top: 8px; padding: 6px 8px; border-left: 2px solid #ca8a04; background: #fffbeb; color: #713f12; }
-    .estado-ficha { max-height: max(180px, calc(100dvh - 210px)); overflow-y: auto; }
     .estado-filtro { margin-top: 8px; min-height: 32px; padding: 4px 8px; }
     @media (pointer: coarse) { .estado-filtro { min-height: 44px; } }
 
+    .popup-territorial { z-index: 16; }
+    .popup-territorial.popup-territorial-compacto { z-index: 26; }
+    .popup-territorial.popup-territorial-deslocado .maplibregl-popup-tip { visibility: hidden; }
+    .popup-territorial :is(.estado-ficha, .popup-convite) {
+      max-height: var(--altura-ficha, calc(100dvh - 80px)); overflow-y: auto;
+      overscroll-behavior: contain; overflow-wrap: anywhere;
+    }
     .popup-territorial .maplibregl-popup-content {
       border-radius: 10px; padding: 14px; max-width: 280px; color: var(--qgis-dark);
     }
@@ -506,98 +508,159 @@
     .popup-count { font-size: 0.85rem; font-weight: 700; color: var(--qgis-green); margin-bottom: 8px; }
     .popup-detail { font-size: 0.78rem; color: #334155; line-height: 1.45; }
 
-    /* =====================================================================
-       RESPONSIVIDADE MOBILE (<= 768px) — ZERO SOBREPOSIÇÃO
-       ===================================================================== */
+    .mobile-map-actions, .legend-mobile-close { display: none; }
+
     @media (max-width: 768px) {
-      /* 1. Barra superior flexível ocupando de borda a borda com espaçamento garantido */
-      .top-bar {
-        top: 12px;
-        left: 12px;
-        right: 12px;
-        width: auto;
-        gap: 8px;
-      }
+      .top-bar { top: 12px; left: 12px; right: 12px; width: auto; height: 44px; }
+      .search-input-wrap { height: 44px; background: #fff; }
+      .search-input-wrap input { font-size: 1rem; }
+      .search-results { max-height: min(210px, calc(100dvh - 232px)); background: #fff; }
+      .map-loading { inset: 112px 0 168px; }
+      body[data-gaveta-mobile] .map-loading { visibility: hidden; }
 
-      .map-legend { left: 8px; bottom: 139px; max-width: calc(100% - 72px); max-height: calc(100dvh - 284px); overflow-y: auto; }
-      .layers-control { bottom: 155px; }
-      .layer-control { max-height: calc(100dvh - 231px); }
-      .sidebar-reopen, .sidebar:not(.expanded) #recolher-sidebar { display: none; }
-      #recolher-sidebar { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
-      body:has(.sidebar.expanded) .layers-control { visibility: hidden; }
-      #map:fullscreen .layers-control { bottom: 52px; }
-      #map:fullscreen .layer-control { max-height: calc(100dvh - 98px); }
-      body:has(.sidebar.expanded) .map-legend { visibility: hidden; }
-
-      /* 3. Controles do MapLibre posicionados abaixo da top-bar */
-      .maplibregl-ctrl-top-right {
-        top: 60px !important;
-        right: 4px !important;
+      .mobile-map-actions {
+        position: absolute; top: 64px; left: 12px; right: 12px; z-index: 4;
+        display: flex; gap: 6px; padding-right: 88px; pointer-events: none;
       }
-      .maplibregl-ctrl-bottom-left {
-        bottom: auto !important;
-        top: 60px !important;
-        left: 4px !important;
+      .mobile-map-actions button {
+        pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        min-height: 40px; padding: 0 clamp(5px, 2vw, 12px); border: 1px solid #cbd5e1;
+        border-radius: 999px; background: #fff; color: var(--qgis-dark); box-shadow: 0 2px 8px #0f172a22;
+        font-size: .78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
       }
+      .mobile-map-actions button[aria-expanded="true"] { background: #ecf5e8; border-color: #8dad79; }
+      .mobile-map-actions button:disabled { opacity: .6; cursor: default; }
+      .mobile-map-actions button:focus-visible, .legend-mobile-close:focus-visible, #toggle-sheet:focus-visible {
+        outline: 2px solid #2e6b18; outline-offset: -2px;
+      }
+      #map .maplibregl-ctrl-top-right {
+        top: 64px; right: 12px; display: flex; gap: 8px; pointer-events: none;
+      }
+      #map .maplibregl-ctrl-top-right > .maplibregl-ctrl { margin: 0; float: none; pointer-events: auto; }
+      #map .maplibregl-ctrl-top-right > :not(:has(.maplibregl-ctrl-geolocate)):not(.controle-reset) { display: none; }
+      #map .maplibregl-ctrl-top-right button { width: 40px; height: 40px; }
+      #map .maplibregl-ctrl-bottom-left, #map:fullscreen .maplibregl-ctrl-bottom-left {
+        bottom: 176px; left: 12px; top: auto;
+      }
+      #map .maplibregl-ctrl-bottom-left > .maplibregl-ctrl { margin: 0; }
+      #map .maplibregl-ctrl-bottom-right { bottom: 176px; right: 12px; }
+      #map .maplibregl-ctrl-bottom-right > .maplibregl-ctrl { margin: 0; }
+      body[data-gaveta-mobile] #map .maplibregl-ctrl-bottom-left,
+      body[data-gaveta-mobile] #map .maplibregl-ctrl-bottom-right,
+      body:has(.search-results[data-aberta]) .mobile-map-actions,
+      body:has(.search-results[data-aberta]) #map .maplibregl-ctrl-top-right { visibility: hidden; }
 
-      /* 4. Sidebar vira Bottom Sheet recolhível */
+      .layers-control { position: static; }
+      #abrir-camadas, .sidebar-reopen, #recolher-sidebar { display: none; }
+      #layer-control, #map-legend, #map:fullscreen #map-legend {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: 100%; max-width: 100%;
+        max-height: 58dvh; padding: 0 16px max(16px, env(safe-area-inset-bottom)); overflow-y: auto;
+        overscroll-behavior: contain; border-radius: 18px 18px 0 0; background: #fff; z-index: 25;
+        box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.25);
+      }
+      #layer-control[hidden], #map-legend[hidden] { display: none; }
+      .layer-control-header, .map-legend-header {
+        position: sticky; top: 0; z-index: 1; display: flex; align-items: center;
+        justify-content: space-between; gap: 8px; background: #fff; padding: 6px 0;
+      }
+      .map-legend-header h2 { margin: 0; }
+      .layers-control .btn-close-layers, .legend-mobile-close {
+        display: inline-grid; place-items: center; width: 44px; height: 44px; min-width: 44px;
+        border: 1px solid #e2e8f0; border-radius: 8px; background: var(--fundo-controle);
+        color: var(--qgis-dark); font-size: 1.25rem; cursor: pointer;
+      }
+      #legend-tema { width: 100%; min-height: 44px; }
+      #map-legend .legend-note { max-width: none; }
+
       .sidebar {
-        top: auto;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        width: 100%;
-        border-radius: 18px 18px 0 0;
-        border-top: 4px solid var(--qgis-green);
-        padding: 8px 16px 16px;
-        max-height: 215px;
-        overflow: hidden;
-        box-shadow: 0 -6px 24px rgba(0,0,0,0.22);
+        position: fixed; top: auto; bottom: 0; left: 0; right: 0; width: 100%;
+        border-radius: 18px 18px 0 0; border-top: 4px solid var(--qgis-green);
+        background: #fff; padding: 4px 16px max(8px, env(safe-area-inset-bottom)); max-height: 168px;
+        overflow: hidden; box-shadow: 0 -6px 24px #0f172a38; z-index: 25; transition: none;
       }
+      body[data-gaveta-mobile="camadas"] .sidebar, body[data-gaveta-mobile="legenda"] .sidebar { visibility: hidden; }
       .sidebar-heading { padding-top: 0; }
       .sidebar:not(.expanded) #sidebar-conteudo, .sidebar:not(.expanded) .sidebar-links { display: none; }
-      .sidebar.expanded {
-        max-height: 78vh;
-        overflow-y: auto;
-      }
-
+      .sidebar.expanded { max-height: min(78dvh, calc(100dvh - 112px)); overflow-y: auto; overscroll-behavior: contain; }
       .mobile-sheet-header {
-        display: flex; width: 100%; align-items: center; border: 0; background: #fff;
-        flex-direction: column;
-        padding-bottom: 6px;
-        cursor: pointer;
-        user-select: none;
+        display: flex; width: 100%; align-items: center; justify-content: center; flex-direction: column;
+        border: 0; background: #fff; cursor: pointer; user-select: none; touch-action: none; gap: 4px;
       }
-      .drag-pill {
-        width: 38px;
-        height: 4px;
-        background: #cbd5e1;
-        border-radius: 999px;
-        margin-bottom: 4px;
-      }
-      .toggle-sheet-text {
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: #3d7026;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-      }
-
-      .header { margin-bottom: 6px; }
-      .header h1 { font-size: 1.05rem; }
-      .subtitle { display: none; }
-
-      .cta-box {
-        padding: 7px 10px;
-        margin-bottom: 10px;
-      }
-      .cta-text { display: none; }
-      .btn-cta { padding: 8px 10px; font-size: 0.8rem; }
-
+      .drag-pill { width: 38px; height: 4px; background: #cbd5e1; border-radius: 999px; }
+      .toggle-sheet-text { font-size: .78rem; font-weight: 700; color: #3d7026; }
+      .sidebar .header { margin: 0 0 4px; }
+      .sidebar .header h1 { font-size: 1.05rem; }
+      .sidebar .subtitle, .cta-box .cta-text { display: none; }
+      .sidebar .cta-box { margin: 0 0 4px; padding: 0; background: none; border: 0; }
+      .sidebar .btn-cta { display: flex; align-items: center; justify-content: center; font-size: .85rem; }
+      .sidebar .update-info { margin-bottom: 6px; }
       .kpi-grid { gap: 6px; }
       .kpi-card { padding: 6px 4px; }
       .kpi-val { font-size: 1.15rem; }
-      .kpi-label { font-size: 0.64rem; }
+      .kpi-label { font-size: .64rem; }
+    }
+    #abrir-relatorio-ies { width: 100%; margin: 8px 0; }
+    #relatorio-ies { width: min(940px, calc(100% - 24px)); }
+    .ies-filtros { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 12px 0; }
+    .ies-filtros label { display: grid; gap: 4px; }
+    .ies-tabela { max-height: 44dvh; overflow: auto; margin: 8px 0; }
+    .ies-tabela table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+    .ies-tabela th, .ies-tabela td { padding: 6px 8px; border-bottom: 1px solid #dce5d7; text-align: left; }
+    .ies-tabela thead { position: sticky; top: 0; background: #f6f8f4; z-index: 1; }
+    .ies-tabela tbody tr { cursor: pointer; }
+    .ies-tabela tbody tr:hover, .ies-tabela tbody tr:focus-within { background: #edf5e8; }
+    .ies-tabela button { color: #285e19; background: none; border: 0; text-align: left; text-decoration: underline; cursor: pointer; }
+    .ies-badge { display: inline-block; border-radius: 9px; padding: 2px 7px; color: white; font-size: .72rem; }
+    .ies-banner { padding: 8px; border-radius: 6px; background: #ecfdf5; margin: 6px 0; }
+    .ies-banner.sem-resposta { background: #fff1f2; color: #9f1239; }
+    .ies-banner .btn-cta { display: table; margin-top: 6px; }
+    .ies-instituicoes { max-height: 27dvh; overflow: auto; padding: 0 8px 0 0; list-style: none; }
+    .ies-instituicoes > li { padding: 7px 0; border-top: 1px solid #dce5d7; }
+    .ies-instituicoes summary { cursor: pointer; }
+    #ies-escala-controle select { max-width: 100%; }
+    .ies-cursos-recolhivel { margin: 10px 0 8px; }
+    .ies-cursos-recolhivel summary {
+      padding: 8px; border: 1px solid var(--borda-painel); border-radius: 8px;
+      background: #f8fafc; color: var(--titulo-secao); font-size: var(--texto-auxiliar);
+      font-weight: 700; cursor: pointer;
+    }
+    .ies-cursos-recolhivel summary:focus-visible { outline: 2px solid #2e6b18; outline-offset: 2px; }
+    #ies-situacao-resumo { color: var(--texto-secundario); font-weight: 500; }
+    #ies-filtros-cursos {
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px;
+      min-width: 0; margin: 6px 0 0; padding: 8px 10px 10px;
+      border: 1px solid var(--borda-painel); border-radius: 8px; background: #f8fafc;
+    }
+    #ies-filtros-cursos legend {
+      padding: 0 4px; color: var(--titulo-secao); font-size: var(--texto-auxiliar); font-weight: 700;
+    }
+    #ies-filtros-cursos label {
+      min-width: 0; gap: 4px; color: var(--texto-secundario); font-size: var(--texto-auxiliar); font-weight: 600;
+    }
+    #ies-filtros-cursos select {
+      width: 100%; min-width: 0; min-height: 34px; padding: 4px 8px;
+      border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;
+      color: var(--qgis-dark); font-size: var(--texto-controle); font-weight: 500; cursor: pointer;
+    }
+    #ies-filtros-cursos select:focus-visible { outline: 2px solid #2e6b18; outline-offset: 2px; }
+    #ies-filtros-cursos:disabled select { opacity: .65; cursor: default; }
+    #ies-situacao-contexto { color: var(--texto-secundario); font-size: var(--texto-auxiliar); }
+    #ies-categorias, #ies-atalhos { border: 0; padding: 0; margin: 0; min-width: 0; }
+    #ies-atalhos { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+    #ies-atalhos button {
+      padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;
+      color: var(--qgis-dark); cursor: pointer; font-size: .72rem;
+    }
+    #ies-atalhos button[aria-pressed="true"] { background: #edf5e8; border-color: #7e9f6c; }
+    .ies-contatos { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 3px 0; }
+    .ies-contatos a { color: #285e19; }
+    #map-legend.legenda-ies #legend-classes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+    #map-legend.legenda-ies .legend-sample { flex: 0 0 24px; }
+    #map-legend.legenda-ies .legend-note { max-width: 36ch; }
+    @media (max-width: 768px) {
+      #ies-atalhos button, #ies-filtros-cursos select { min-height: 44px; }
+      .ies-cursos-recolhivel summary { min-height: 44px; padding-block: 12px; }
+      #ies-filtros-cursos select { font-size: 1rem; }
     }
   </style>
 </head>
@@ -625,13 +688,24 @@
 
 </div>
 
+<nav class="mobile-map-actions" id="mobile-map-actions" aria-label="Controles do mapa">
+  <button type="button" id="mobile-camadas" aria-controls="layer-control" aria-expanded="false">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
+    Camadas
+  </button>
+  <button type="button" id="mobile-legenda" aria-controls="map-legend" aria-expanded="false">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg>
+    Legenda
+  </button>
+</nav>
+
 <!-- Painel Lateral (Desktop) / Bottom Sheet (Mobile) -->
 <button type="button" class="sidebar-reopen" id="abrir-sidebar" aria-controls="sidebar" aria-expanded="false" title="Mostrar indicadores do censo" aria-label="Expandir painel de indicadores" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7 5 5-5 5m6-10 5 5-5 5M4 5v14"/></svg><span>Dados e Metas</span></button>
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-heading">
-    <button type="button" class="mobile-sheet-header" id="toggle-sheet" aria-expanded="false" aria-controls="sidebar-conteudo" onclick="toggleMobileSidebar()">
-      <div class="drag-pill"></div>
-      <span class="toggle-sheet-text" id="toggle-sheet-label">&#9650; Ver Gráficos, Filtros e Downloads</span>
+    <button type="button" class="mobile-sheet-header" id="toggle-sheet" aria-expanded="false" aria-controls="sidebar-conteudo">
+      <span class="drag-pill" aria-hidden="true"></span>
+      <span class="toggle-sheet-text" id="toggle-sheet-label">▲ Ver metas, gráficos e filtros (0/10)</span>
     </button>
 
     <div class="header">
@@ -643,18 +717,20 @@
       Distribuição geográfica anônima dos respondentes do Censo Nacional de Usuários QGIS Brasil.
     </p>
 
+    <div id="cta-mobile"></div>
+  </div>
+  <div id="sidebar-conteudo">
     <div class="update-info">
       <span id="last-update" role="status" aria-atomic="true">Aguardando dados do censo…</span>
       <button type="button" class="btn-refresh" onclick="carregarDados()" title="Atualizar respostas do censo" aria-label="Atualizar respostas do censo">↻ Atualizar</button>
     </div>
-  </div>
-  <div id="sidebar-conteudo">
     <div id="filter-banner" class="filter-banner">
       <span id="filter-label" role="status" aria-atomic="true"></span>
       <button type="button" onclick="limparFiltro()">Limpar filtro</button>
     </div>
 
-    <div class="cta-box">
+    <div id="cta-desktop"></div>
+    <div class="cta-box" id="cta-censo">
       <div class="cta-text">Ainda não colocou seu município no mapa?</div>
       <a href="https://tally.so/r/ArLEON" target="_blank" rel="noopener noreferrer" class="btn-cta">
         Participar do Censo QGIS Brasil &rarr;
@@ -707,6 +783,7 @@
         &#128247; PNG
       </button>
     </div>
+    <button class="btn-download" id="abrir-relatorio-ies" type="button" aria-haspopup="dialog">Relatório IES × Censo</button>
     <p id="export-status" class="legend-note" role="status" hidden></p>
     <div class="ranking-tabs" role="tablist" aria-label="Perfil dos respondentes">
       <button type="button" role="tab" id="tab-so" aria-selected="true" aria-controls="painel-so">Sistema Operacional</button>
@@ -750,6 +827,31 @@
   </div>
 </dialog>
 
+<dialog class="metas-dialogo" id="relatorio-ies" aria-labelledby="relatorio-ies-titulo">
+  <header class="metas-dialogo-header">
+    <h2 id="relatorio-ies-titulo">Relatório IES × Censo</h2>
+    <form method="dialog"><button class="metas-botao" autofocus>Fechar</button></form>
+  </header>
+  <dl class="estado-dados" id="ies-resumo"></dl>
+  <p class="legend-note">Matrículas descobertas são os vínculos conhecidos em cidades com IES e sem resposta no Censo QGIS.</p>
+  <p class="legend-note" id="ies-criterio"></p>
+  <div class="ies-filtros">
+    <label>UF <select id="ies-rel-uf"><option value="">Todas</option></select></label>
+    <label>Categoria <select id="ies-rel-categoria"><option value="">Todas</option></select></label>
+    <label>Status <select id="ies-rel-status">
+      <option value="">Todas</option><option value="sem">Sem resposta no Censo</option><option value="com">Com resposta no Censo</option>
+    </select></label>
+  </div>
+  <p id="ies-rel-status-texto" role="status"></p>
+  <div class="ies-tabela" tabindex="0" role="region" aria-label="Resultados por município">
+    <table aria-label="Cidades com IES e respostas no Censo">
+      <thead><tr><th scope="col">Município (UF)</th><th scope="col">Redes</th><th scope="col">IES</th><th scope="col">Matrículas</th><th scope="col">Respostas no Censo</th></tr></thead>
+      <tbody id="ies-rel-linhas"></tbody>
+    </table>
+  </div>
+  <button type="button" class="metas-botao" id="ies-exportar" disabled>Exportar Relatório (CSV)</button>
+</dialog>
+
 <!-- Controle de Camadas Temáticas e Mapas Base -->
 <button type="button" id="abrir-camadas" aria-controls="layer-control" aria-expanded="false" title="Abrir camadas do mapa" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Camadas</span></button>
 <div class="layer-control" id="layer-control" hidden>
@@ -760,9 +862,53 @@
   <div role="group" aria-label="Visualização dos dados">
     <label class="layer-item"><input type="checkbox" name="tema" value="censo" checked /> <span class="layer-swatch circulos" aria-hidden="true"></span> Círculos Proporcionais</label>
     <label class="layer-item"><input type="checkbox" name="tema" value="heat" /> <span class="layer-swatch calor" aria-hidden="true"></span> Mapa de Calor</label>
-    <label class="layer-item"><input type="checkbox" name="tema" value="coropletico" checked /> <span class="layer-swatch estados" aria-hidden="true"></span> Densidade por UF</label>
+    <label class="layer-item"><input type="checkbox" name="tema" value="coropletico" /> <span class="layer-swatch estados" aria-hidden="true"></span> Densidade por UF</label>
     <label class="layer-item"><input type="checkbox" name="tema" value="densidade-mun" /> <span class="layer-swatch cidades" aria-hidden="true"></span> Respostas por Cidade</label>
   </div>
+  <h3 class="section-title">Ensino Superior (IES 2025)</h3>
+  <label class="layer-item"><input type="checkbox" name="tema" value="ies" id="chk-ies" disabled /> Mostrar instituições</label>
+  <label class="legend-camada" for="ies-modo">Cor dos círculos
+    <select id="ies-modo" disabled>
+      <option value="cobertura">Cobertura no Censo</option>
+      <option value="rede">Por Rede de Ensino</option>
+    </select>
+  </label>
+  <fieldset id="ies-atalhos" aria-label="Filtros rápidos de rede" disabled>
+    <button type="button" data-redes-ies="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-redes-ies="federal estadual" aria-pressed="false">Públicas (Fed/Est)</button>
+    <button type="button" data-redes-ies="particular" aria-pressed="false">Particulares</button>
+  </fieldset>
+  <details class="ies-cursos-recolhivel">
+    <summary>Filtros de cursos · <span id="ies-situacao-resumo">Em atividade</span></summary>
+    <fieldset id="ies-filtros-cursos" class="ies-filtros" disabled>
+      <legend>Recorte dos cursos</legend>
+      <label>Situação do curso
+        <select id="ies-situacao" aria-describedby="ies-situacao-contexto">
+          <option value="1" selected>Em atividade</option>
+          <option value="3">Em extinção</option>
+          <option value="">Todas na base</option>
+        </select>
+      </label>
+      <p id="ies-situacao-contexto">Situação registrada pelo INEP em 2025.</p>
+      <label>Modalidade
+        <select id="ies-modalidade">
+          <option value="">Todas</option>
+          <option value="Presencial">Presencial</option>
+          <option value="EaD">EaD</option>
+          <option value="Semipresencial">Semipresencial</option>
+        </select>
+      </label>
+      <label>Evidência curricular
+        <select id="ies-evidencia">
+          <option value="">Todos os critérios</option>
+          <option value="documentada">Disciplina documentada</option>
+          <option value="triagem">Triagem pelo nome</option>
+        </select>
+      </label>
+    </fieldset>
+  </details>
+  <fieldset id="ies-categorias" aria-label="Redes de ensino" disabled></fieldset>
+  <p id="ies-carregamento" class="legend-note" role="status">Carregando instituições…</p>
   <h3 class="section-title">Limites Territoriais (IBGE)</h3>
   <label class="layer-item"><input type="checkbox" id="chk-uf" checked onchange="alternarCamada('uf', this.checked)" /> Limites das UFs</label>
   <label class="layer-item"><input type="checkbox" id="chk-mun" onchange="alternarCamada('mun', this.checked)" /> Limite dos Municípios (zoom ≥ 6)</label>
@@ -793,8 +939,11 @@
   </label>
 </div>
 
-<section id="map-legend" class="map-legend" aria-labelledby="legend-title">
-  <h2 id="legend-title"></h2>
+<section id="map-legend" class="map-legend" aria-labelledby="legend-title" hidden>
+  <header class="map-legend-header">
+    <h2 id="legend-title"></h2>
+    <button class="legend-mobile-close" id="fechar-legenda-mobile" type="button" aria-label="Fechar legenda">&times;</button>
+  </header>
   <label class="legend-camada" id="legend-camada" hidden>
     Legenda da camada
     <select id="legend-tema"></select>
@@ -803,10 +952,14 @@
     <button type="button" data-metrica="contagem" title="Mostrar contagem estadual" aria-label="Mostrar contagem estadual" aria-pressed="true">Contagem</button>
     <button type="button" data-metrica="taxa" title="Mostrar respostas por 100 mil habitantes" aria-label="Mostrar respostas por 100 mil habitantes" aria-pressed="false">Por 100 mil hab.</button>
   </div>
+  <label id="ies-escala-controle" class="legend-camada" hidden>
+    Escala dos círculos <select id="ies-escala"><option value="ies">Por nº de IES</option><option value="matriculas">Por matrículas</option></select>
+  </label>
   <ul id="legend-classes"></ul>
   <p id="legend-note" class="legend-note" hidden></p>
 </section>
 
+<script src="./ies.js"></script>
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbykmu65_6sQ5LQ7nmUw1q_vd6W4TGanrwKdKKW_dDvr20O_PSI-W3tAwcCcxrcunbyy/exec';
 
@@ -876,6 +1029,8 @@
       : `${ufs} de 27 ${ufs === 1 ? 'UF representada' : 'UFs representadas'}`;
     faixa.classList.toggle('conquistada', completa);
     faixa.hidden = false;
+    contadorMetasMobile = `${conquistas}/${total}`;
+    atualizarGatilhoMobile();
     abrirMetas.textContent = `👑 Todas as metas (${conquistas}/${total}) ›`;
     document.getElementById('metas-titulo').textContent = `Metas do Censo QGIS Brasil (${conquistas} de ${total} concluídas)`;
     abrirMetas.disabled = false;
@@ -948,6 +1103,7 @@
   });
 
   const TEMAS = {
+    ies: { nome: 'Ensino Superior (IES 2025)', camadas: ['ies-circles', 'ies-clusters', 'ies-cluster-labels'] },
     censo: { nome: 'Círculos Proporcionais', camadas: ['censo-circles', 'censo-labels'] },
     heat: { nome: 'Mapa de Calor', camadas: ['censo-heatmap'] },
     coropletico: { nome: 'Densidade por UF', camadas: ['estados-tematico', 'estados-bordas-tematicas'] },
@@ -971,7 +1127,7 @@
   ];
   const CORES_CALOR = ['#A1DAB4', '#41B6C4', '#2C7FB8', '#253494'];
   const IBGE_POPULACAO = 'https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/2026/variaveis/9324?localidades=N3%5Ball%5D';
-  const temasAtivos = new Set(['censo', 'coropletico']);
+  const temasAtivos = new Set(['censo']);
   let temaLegenda = 'censo';
   let metricaEstadual = 'contagem';
   let populacaoUF = {};
@@ -1007,14 +1163,45 @@
     style: 'percent', maximumFractionDigits: 1
   });
 
-  function toggleMobileSidebar() {
-    const sidebar = document.getElementById('sidebar');
-    const label = document.getElementById('toggle-sheet-label');
-    const expanded = sidebar.classList.toggle('expanded');
-    document.getElementById('toggle-sheet').setAttribute('aria-expanded', String(expanded));
-    label.innerHTML = expanded
-      ? '&#9660; Recolher Painel e Ver Mapa'
-      : '&#9650; Ver Gráficos, Filtros e Downloads';
+  const viewportMobile = window.matchMedia('(max-width: 768px)');
+  let gavetaMobile = null;
+  let contadorMetasMobile = '0/10';
+
+  function atualizarGatilhoMobile() {
+    const expandida = gavetaMobile === 'sidebar';
+    gatilhoSidebar.setAttribute('aria-expanded', String(expandida));
+    rotuloSidebar.textContent = expandida ? '▼ Recolher painel'
+      : `▲ Ver metas, gráficos e filtros (${contadorMetasMobile})`;
+  }
+
+  function abrirGavetaMobile(gaveta) {
+    if (!viewportMobile.matches) return;
+    const anterior = gavetaMobile;
+    gavetaMobile = gaveta;
+    if (gaveta) document.body.dataset.gavetaMobile = gaveta;
+    else delete document.body.dataset.gavetaMobile;
+
+    sidebarMobile.classList.toggle('expanded', gaveta === 'sidebar');
+    atualizarGatilhoMobile();
+    painelCamadas.hidden = gaveta !== 'camadas';
+    atualizarVisibilidadeLegenda();
+    camadasMobile.setAttribute('aria-expanded', String(gaveta === 'camadas'));
+    legendaMobile.setAttribute('aria-expanded', String(gaveta === 'legenda'));
+
+    if (gaveta) {
+      ocultarResultadosBusca();
+      const foco = { sidebar: gatilhoSidebar, camadas: fecharCamadas, legenda: fecharLegenda };
+      foco[gaveta].focus({ preventScroll: true });
+    } else if (anterior && !document.activeElement?.closest('.top-bar')) {
+      const gatilho = { sidebar: gatilhoSidebar, camadas: camadasMobile, legenda: legendaMobile };
+      gatilho[anterior].focus({ preventScroll: true });
+    }
+  }
+
+  function enquadrarBrasilMobile(mapa) {
+    mapa.fitBounds([[-74.0, -33.8], [-34.7, 5.3]], {
+      padding: { top: 112, bottom: 182, left: 16, right: 16 }, duration: 0
+    });
   }
 
   const estiloMapa = {
@@ -1071,13 +1258,11 @@
     ]
   };
 
-  const isMobile = window.innerWidth <= 768;
-
   const map = new maplibregl.Map({
     container: 'map',
     style: estiloMapa,
-    center: isMobile ? [-53.0, -16.5] : [-52.5, -14.5],
-    zoom: isMobile ? 3.2 : 3.8,
+    center: [-52.5, -14.5],
+    zoom: 3.8,
     preserveDrawingBuffer: true,
     locale: {
       'NavigationControl.ZoomIn': 'Aproximar mapa',
@@ -1089,6 +1274,8 @@
       'FullscreenControl.ExitFullscreen': 'Sair da tela cheia'
     }
   });
+
+  if (viewportMobile.matches) enquadrarBrasilMobile(map);
 
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
   map.addControl(new maplibregl.FullscreenControl(), 'top-right');
@@ -1119,22 +1306,24 @@
       this._btn.innerHTML = '&#127463;&#127479;';
       this._btn.style.fontSize = '15px';
       this._btn.onclick = () => {
-        const mob = window.innerWidth <= 768;
-        mapInstance.flyTo({
-          center: mob ? [-53.0, -16.5] : [-52.5, -14.5],
-          zoom: mob ? 3.2 : 3.8,
-          pitch: 0,
-          bearing: 0
-        });
+        if (viewportMobile.matches) {
+          abrirGavetaMobile(null);
+          mapInstance.jumpTo({ pitch: 0, bearing: 0 });
+          enquadrarBrasilMobile(mapInstance);
+        } else {
+          mapInstance.flyTo({ center: [-52.5, -14.5], zoom: 3.8, pitch: 0, bearing: 0 });
+        }
       };
       this._container = document.createElement('div');
-      this._container.className = 'maplibregl-ctrl maplibregl-ctrl-group';
+      this._container.className = 'maplibregl-ctrl maplibregl-ctrl-group controle-reset';
       this._container.appendChild(this._btn);
       return this._container;
     }
     onRemove() { this._container.parentNode.removeChild(this._container); }
   }
   map.addControl(new ResetViewControl(), 'top-right');
+
+  map.getContainer().append(document.getElementById('mobile-map-actions'));
 
   const painelCamadas = document.getElementById('layer-control');
   const botaoCamadas = document.getElementById('abrir-camadas');
@@ -1152,17 +1341,78 @@
     if (devolverFoco) botaoCamadas.focus();
   }
 
-  mostrarCamadas(true);
+  const sidebarMobile = document.getElementById('sidebar');
+  const gatilhoSidebar = document.getElementById('toggle-sheet');
+  const rotuloSidebar = document.getElementById('toggle-sheet-label');
+  const camadasMobile = document.getElementById('mobile-camadas');
+  const legendaMobile = document.getElementById('mobile-legenda');
+  const fecharLegenda = document.getElementById('fechar-legenda-mobile');
+  const fecharCamadas = painelCamadas.querySelector('.btn-close-layers');
+  const ctaCenso = document.getElementById('cta-censo');
+  let camadasDesktopAbertas = true;
+
+  function sincronizarViewport() {
+    const destinoCTA = document.getElementById(viewportMobile.matches ? 'cta-mobile' : 'cta-desktop');
+    if (viewportMobile.matches) {
+      destinoCTA.append(ctaCenso);
+      botaoCamadas.hidden = true;
+      abrirGavetaMobile(null);
+    } else {
+      destinoCTA.after(ctaCenso);
+      gavetaMobile = null;
+      delete document.body.dataset.gavetaMobile;
+      sidebarMobile.classList.remove('expanded');
+      atualizarGatilhoMobile();
+      mostrarCamadas(camadasDesktopAbertas);
+    }
+    atualizarLegenda();
+  }
+
+  viewportMobile.addEventListener('change', sincronizarViewport);
+  camadasMobile.addEventListener('click', () => abrirGavetaMobile(gavetaMobile === 'camadas' ? null : 'camadas'));
+  legendaMobile.addEventListener('click', () => abrirGavetaMobile(gavetaMobile === 'legenda' ? null : 'legenda'));
+  fecharLegenda.addEventListener('click', () => abrirGavetaMobile(null));
   botaoCamadas.addEventListener('click', () => {
+    camadasDesktopAbertas = true;
     mostrarCamadas(true);
-    painelCamadas.querySelector('.btn-close-layers').focus();
+    fecharCamadas.focus();
   });
-  painelCamadas.querySelector('.btn-close-layers').addEventListener('click', () => mostrarCamadas(false, true));
-  controleCamadas.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !painelCamadas.hidden) {
-      e.stopPropagation();
+  fecharCamadas.addEventListener('click', () => {
+    if (viewportMobile.matches) abrirGavetaMobile(null);
+    else {
+      camadasDesktopAbertas = false;
       mostrarCamadas(false, true);
     }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    if (viewportMobile.matches && gavetaMobile) {
+      e.preventDefault();
+      abrirGavetaMobile(null);
+    } else if (!viewportMobile.matches && painelCamadas.contains(e.target) && !painelCamadas.hidden) {
+      camadasDesktopAbertas = false;
+      mostrarCamadas(false, true);
+    }
+  });
+
+  let inicioArraste = null;
+  let ultimoArraste = -Infinity;
+  gatilhoSidebar.addEventListener('touchstart', e => {
+    inicioArraste = e.touches.length === 1 ? e.touches[0].clientY : null;
+  }, { passive: true });
+  gatilhoSidebar.addEventListener('touchend', e => {
+    if (inicioArraste === null) return;
+    const deslocamento = e.changedTouches[0].clientY - inicioArraste;
+    inicioArraste = null;
+    if (Math.abs(deslocamento) < 34) return;
+    if (e.cancelable) e.preventDefault();
+    ultimoArraste = performance.now();
+    abrirGavetaMobile(deslocamento < 0 ? 'sidebar' : null);
+  });
+  gatilhoSidebar.addEventListener('touchcancel', () => { inicioArraste = null; });
+  gatilhoSidebar.addEventListener('click', e => {
+    if (e.detail !== 0 && performance.now() - ultimoArraste < 350) return;
+    abrirGavetaMobile(gavetaMobile === 'sidebar' ? null : 'sidebar');
   });
   painelCamadas.addEventListener('change', e => {
     if (e.target.name === 'tema') alternarTema(e.target.value, e.target.checked);
@@ -1181,8 +1431,7 @@
   abrirSidebar.addEventListener('click', () => mostrarSidebarDesktop(true));
   recolherSidebar.addEventListener('click', () => {
     if (window.innerWidth <= 768) {
-      toggleMobileSidebar();
-      document.getElementById('toggle-sheet').focus();
+      abrirGavetaMobile(null);
     } else {
       mostrarSidebarDesktop(false);
     }
@@ -1196,6 +1445,7 @@
 
   function itensLegenda(tema = temaLegenda) {
     if (!tema) return [];
+    if (tema === 'ies') return itensLegendaIES();
     if (tema === 'censo') {
       return FAIXAS_CIRCULOS.map(([, raio, cor, rotulo]) => ({ raio, cor, rotulo }));
     }
@@ -1209,6 +1459,7 @@
   }
 
   function notaLegenda(tema = temaLegenda) {
+    if (tema === 'ies') return fonteIES;
     if (tema === 'densidade-mun') return 'Respostas por município';
     if (tema === 'coropletico') {
       if (estadoPopulacao === 'erro') return 'População IBGE indisponível. Selecione a taxa para tentar novamente.';
@@ -1218,8 +1469,15 @@
     return '';
   }
 
+  function atualizarVisibilidadeLegenda() {
+    legendaMobile.disabled = temasAtivos.size === 0 && gavetaMobile !== 'legenda';
+    legenda.hidden = viewportMobile.matches ? gavetaMobile !== 'legenda' : temasAtivos.size === 0;
+  }
+
   function atualizarLegenda() {
-    legenda.hidden = temasAtivos.size === 0;
+    document.getElementById('ies-escala-controle').hidden = temaLegenda !== 'ies';
+    atualizarVisibilidadeLegenda();
+    legenda.classList.toggle('legenda-ies', temaLegenda === 'ies');
     document.getElementById('legend-camada').hidden = temasAtivos.size < 2;
     seletorLegenda.replaceChildren(...[...temasAtivos].map(tema => {
       const opcao = document.createElement('option');
@@ -1243,7 +1501,7 @@
       amostra.setAttribute('aria-hidden', 'true');
       const simbolo = document.createElement('i');
       simbolo.style.background = cor;
-      simbolo.style.width = raio ? `${raio * 2}px` : '40px';
+      simbolo.style.width = raio ? `${raio * 2}px` : temaLegenda === 'ies' ? '16px' : '40px';
       simbolo.style.height = raio ? `${raio * 2}px` : '12px';
       simbolo.style.border = raio ? '2px solid #fff' : '1px solid #64748b';
       simbolo.style.borderRadius = raio ? '50%' : '2px';
@@ -1338,7 +1596,16 @@
             totaisMunicipaisPorUF[uf] = (totaisMunicipaisPorUF[uf] || 0) + 1;
           }
         }
-        map.getSource(sourceId).setData(data);
+        map.getSource(sourceId).setData({
+          ...data,
+          features: data.features.map(f => ({
+            ...f,
+            properties: {
+              ...f.properties,
+              sigla_uf: COD_PARA_UF[String(f.properties.codarea).slice(0, 2)] || ''
+            }
+          }))
+        });
         atualizarCoropleticoEstados();
         if (dadosGeoJSONAtual) atualizarFonteCenso();
       }
@@ -1467,6 +1734,7 @@
     mapaPronto = true;
     atualizarVisibilidadeTemas();
     trocarBasemap(document.querySelector('input[name=basemap]:checked').value);
+    iniciarIES();
     carregarDados();
     carregarMalhaIBGE('malha-estados', IBGE_UF_GEOJSON, true);
     carregarMalhaIBGE('malha-municipios', IBGE_MUN_GEOJSON, false);
@@ -1518,14 +1786,15 @@
       },
       paint: { 'text-color': '#ffffff' }
     });
+    for (const camada of TEMAS.ies.camadas) map.moveLayer(camada);
     atualizarVisibilidadeTemas();
   }
 
   function feicaoInterativa(ponto) {
-    const layers = ['censo-circles', 'municipios-fill', 'estados-fill'].filter(id => map.getLayer(id));
+    const layers = ['ies-clusters', 'ies-circles', 'censo-circles', 'municipios-fill', 'estados-fill'].filter(id => map.getLayer(id));
     const feicoes = map.queryRenderedFeatures(ponto, { layers });
     const municipio = feicoes.find(f => f.layer.id === 'censo-circles');
-    return municipio || feicoes.find(f => f.layer.id === 'municipios-fill' &&
+    return feicoes.find(f => f.layer.id === 'ies-circles' || f.layer.id === 'ies-clusters') || municipio || feicoes.find(f => f.layer.id === 'municipios-fill' &&
       municipiosColoridos.has(String(f.id))) || feicoes.find(f => f.properties.sigla_uf);
   }
 
@@ -1712,16 +1981,17 @@
     map.on('mousemove', e => {
       if (e.originalEvent?.pointerType === 'touch') return;
       const feicao = feicaoInterativa(e.point);
-      if (!feicao || !dadosGeoJSONAtual) {
+      if (!feicao || (!dadosGeoJSONAtual && !TEMAS.ies.camadas.includes(feicao.layer.id))) {
         esconderTooltipMapa();
         return;
       }
 
-      const tipo = feicao.layer.id === 'estados-fill' ? 'uf' : feicao.properties.cluster ? 'cluster' : 'cidade';
+      const tipo = feicao.layer.id === 'ies-clusters' ? 'ies-cluster' : feicao.layer.id === 'ies-circles' ? 'ies' : feicao.layer.id === 'estados-fill' ? 'uf' : feicao.properties.cluster ? 'cluster' : 'cidade';
       const props = feicao.layer.id === 'municipios-fill'
         ? municipiosColoridos.get(String(feicao.id)) : feicao.properties;
-      const id = String(tipo === 'uf' ? props?.sigla_uf : tipo === 'cluster' ? props?.cluster_id : props?.cd_mun);
-      if (!props || (feicaoPopupAtiva?.tipo === tipo && feicaoPopupAtiva.id === id)) {
+      const id = String(tipo === 'uf' ? props?.sigla_uf : (tipo === 'cluster' || tipo === 'ies-cluster') ? props?.cluster_id : props?.cd_mun);
+      const mesmoTipo = feicaoPopupAtiva?.tipo === tipo || (tipo === 'cidade' && feicaoPopupAtiva?.tipo === 'ies');
+      if (!props || (mesmoTipo && feicaoPopupAtiva.id === id)) {
         esconderTooltipMapa();
         return;
       }
@@ -1729,7 +1999,11 @@
       destacarFeicao(feicao);
       const chave = `${tipo}:${id}`;
       if (chave !== chaveTooltip) {
-        tooltip.replaceChildren(...montarHoverTerritorial(tipo, props));
+        const conteudo = tipo === 'ies-cluster'
+          ? [elementoIES('strong', inteiro.format(props.point_count) + ' cidades com IES'),
+            elementoIES('p', 'Clique para aproximar →', 'hover-tooltip-cta')]
+          : tipo === 'ies' ? montarHoverIES(iesVisiveis.get(id)) : montarHoverTerritorial(tipo, props);
+        tooltip.replaceChildren(...conteudo);
         chaveTooltip = chave;
       }
       tooltip.style.display = 'block';
@@ -1748,14 +2022,17 @@
         popupTerritorial?.remove();
         return;
       }
-      if (feicao.properties.cluster && feicao.layer.id === 'censo-circles') {
+      if (feicao.properties.cluster && ['censo-circles', 'ies-clusters'].includes(feicao.layer.id)) {
         popupTerritorial?.remove();
         try {
-          const zoom = await map.getSource('censo-qgis').getClusterExpansionZoom(feicao.properties.cluster_id);
+          const zoom = await map.getSource(feicao.source).getClusterExpansionZoom(feicao.properties.cluster_id);
           map.easeTo({ center: feicao.geometry.coordinates, zoom });
         } catch (erro) {
           console.warn('O agrupamento mudou. Selecione-o novamente.', erro);
         }
+      } else if (feicao.layer.id === 'ies-circles') {
+        const cidade = iesVisiveis.get(String(feicao.properties.cd_mun));
+        if (cidade) abrirPopupMunicipio(cidade.geometry.coordinates, respostasPorMunicipio.get(cidade.cd_mun) || cidade, cidade);
       } else if (feicao.layer.id === 'censo-circles') {
         abrirPopupMunicipio(feicao.geometry.coordinates.slice(), feicao.properties);
       } else if (feicao.layer.id === 'municipios-fill') {
@@ -1774,23 +2051,85 @@
       .slice(0, 5);
   }
 
+  function limitesPopupTerritorial(mapa, painel, mobile, painelVisivel) {
+    const margem = 8;
+    const limites = {
+      left: mapa.left + margem, right: mapa.right - margem,
+      top: mapa.top + (mobile ? 112 : 62), bottom: mapa.bottom - margem,
+      compacto: false
+    };
+    if (painelVisivel) {
+      if (mobile && painel.top < mapa.bottom) limites.bottom = painel.top - margem;
+      if (!mobile && mapa.right - painel.right >= 300) limites.left = Math.max(limites.left, painel.right + margem);
+    }
+    if (limites.bottom - limites.top < 160) {
+      limites.top = mapa.top + margem;
+      limites.bottom = mapa.bottom - margem;
+      limites.compacto = true;
+    }
+    return limites;
+  }
+
+  function deslocamentoPopupTerritorial(ficha, limites) {
+    return {
+      x: Math.max(limites.left - ficha.left, Math.min(0, limites.right - ficha.right)),
+      y: Math.max(limites.top - ficha.top, Math.min(0, limites.bottom - ficha.bottom))
+    };
+  }
+
+  function manterPopupNaTela(popup, conteudo) {
+    const elemento = popup.getElement();
+    const recipiente = elemento.querySelector('.maplibregl-popup-content');
+    const mapa = map.getContainer();
+    let quadro = 0;
+    function ajustarPosicao() {
+      quadro = 0;
+      const mobile = viewportMobile.matches;
+      const painelVisivel = !document.fullscreenElement &&
+        (mobile ? gavetaMobile === null || gavetaMobile === 'sidebar' : !document.body.classList.contains('sidebar-recolhida'));
+      const limites = limitesPopupTerritorial(mapa.getBoundingClientRect(), sidebarMobile.getBoundingClientRect(), mobile, painelVisivel);
+      elemento.style.setProperty('--altura-ficha', `${Math.max(0, Math.floor(limites.bottom - limites.top - 40))}px`);
+      elemento.style.translate = 'none';
+      const { x, y } = deslocamentoPopupTerritorial(recipiente.getBoundingClientRect(), limites);
+      elemento.style.translate = `${x}px ${y}px`;
+      elemento.classList.toggle('popup-territorial-deslocado', Math.abs(x) > 1 || Math.abs(y) > 1);
+      elemento.classList.toggle('popup-territorial-compacto', limites.compacto);
+    }
+    function agendarAjuste() {
+      if (!quadro) quadro = requestAnimationFrame(ajustarPosicao);
+    }
+    const observador = new ResizeObserver(agendarAjuste);
+    for (const item of [mapa, sidebarMobile, conteudo]) observador.observe(item);
+    map.on('move', agendarAjuste);
+    map.on('resize', agendarAjuste);
+    popup.on('close', () => {
+      observador.disconnect();
+      map.off('move', agendarAjuste);
+      map.off('resize', agendarAjuste);
+      if (quadro) cancelAnimationFrame(quadro);
+    });
+    ajustarPosicao();
+  }
+
   function mostrarPopupTerritorial(coords, conteudo, feicao = null) {
     popupTerritorial?.remove();
     esconderTooltipMapa();
-    popupTerritorial = new maplibregl.Popup({
+    if (gavetaMobile) abrirGavetaMobile(null);
+    const popup = new maplibregl.Popup({
       closeOnClick: false, className: 'popup-territorial', maxWidth: 'min(300px, calc(100vw - 24px))'
     }).setLngLat(coords).setDOMContent(conteudo).addTo(map);
+    popupTerritorial = popup;
     feicaoPopupAtiva = feicao;
-    const popup = popupTerritorial;
     popup.on('close', () => {
       if (popupTerritorial === popup) {
         popupTerritorial = null;
         feicaoPopupAtiva = null;
       }
     });
-    const fechar = popupTerritorial.getElement().querySelector('.maplibregl-popup-close-button');
+    const fechar = popup.getElement().querySelector('.maplibregl-popup-close-button');
     fechar.title = 'Fechar ficha territorial';
     fechar.setAttribute('aria-label', fechar.title);
+    manterPopupNaTela(popup, conteudo);
   }
 
   function abrirFichaEstado(coords, props) {
@@ -1800,6 +2139,8 @@
     nome.className = 'popup-title';
     nome.textContent = tituloEstado(props.sigla_uf);
     conteudo.append(nome, dadosEstado(props));
+
+    anexarResumoEstadualIES(conteudo, props.sigla_uf);
 
     const sigla = props.sigla_uf;
     const municipios = municipiosPorUF.get(sigla) || [];
@@ -1864,7 +2205,7 @@
     if (estadoPopulacao === 'pendente') carregarPopulacao();
   }
 
-  function abrirPopupMunicipio(coords, props) {
+  function abrirPopupMunicipio(coords, props, dadosIES = iesVisiveis.get(String(props.cd_mun))) {
     const conteudo = document.createElement('div');
     conteudo.className = 'estado-ficha';
     const cidade = `${props.nm_mun} (${props.uf})`;
@@ -1874,6 +2215,11 @@
     conteudo.append(nome);
 
     const total = Number(props.total_usuarios) || 0;
+    if (dadosIES) conteudo.append(montarFichaIES(dadosIES));
+    if (!total && dadosIES) {
+      mostrarPopupTerritorial(coords, conteudo, { tipo: 'ies', id: dadosIES.cd_mun });
+      return;
+    }
     const totalNacional = Number(dadosGeoJSONAtual?.metadata?.total_respostas) || 0;
     const stats = statsMunicipios.get(String(props.cd_mun));
     const metricas = document.createElement('dl');
@@ -1943,7 +2289,7 @@
     filtrar.textContent = `Filtrar painel por ${props.nm_mun}`;
     filtrar.addEventListener('click', () => aplicarFiltro('cidade', cidade));
     conteudo.append(filtrar);
-    mostrarPopupTerritorial(coords, conteudo, { tipo: 'cidade', id: String(props.cd_mun) });
+    mostrarPopupTerritorial(coords, conteudo, { tipo: dadosIES ? 'ies' : 'cidade', id: String(props.cd_mun) });
   }
 
   const searchInput = document.getElementById('search-input');
@@ -2014,8 +2360,12 @@
 
   function renderizarBusca() {
     const termo = normalizarBusca(searchInput.value);
-    searchResults.style.display = termo && dadosGeoJSONAtual ? 'block' : 'none';
-    if (!termo || !dadosGeoJSONAtual) return;
+    if (!termo || !dadosGeoJSONAtual) {
+      ocultarResultadosBusca();
+      return;
+    }
+    searchResults.style.display = 'block';
+    searchResults.dataset.aberta = '';
 
     const porCodigo = new Map(dadosGeoJSONAtual.features.map(f => [String(f.properties.cd_mun), f]));
     const municipios = [...catalogoMunicipal];
@@ -2040,10 +2390,10 @@
       respostas.textContent = inteiro.format(total);
       botao.append(nome, respostas);
       botao.addEventListener('click', () => {
-        if (document.getElementById('sidebar').classList.contains('expanded')) toggleMobileSidebar();
+        abrirGavetaMobile(null);
         searchInput.value = nome.textContent;
         clearSearch.hidden = !searchInput.value.trim();
-        searchResults.style.display = 'none';
+        ocultarResultadosBusca();
         if (total > 0) {
           const coords = feicao.geometry.coordinates.slice();
           map.flyTo({ center: coords, zoom: 8.5 });
@@ -2065,10 +2415,17 @@
     }
   }
 
+  function ocultarResultadosBusca() {
+    searchResults.style.display = 'none';
+    delete searchResults.dataset.aberta;
+  }
+
+  sincronizarViewport();
+
   clearSearch.addEventListener('click', () => {
     searchInput.value = '';
     clearSearch.hidden = true;
-    searchResults.style.display = 'none';
+    ocultarResultadosBusca();
     if (popupBusca && popupBusca === popupTerritorial) popupTerritorial.remove();
     popupBusca = null;
     searchInput.focus();
@@ -2079,13 +2436,16 @@
     if (searchInput.value.trim() && estadoCatalogo === 'pendente') carregarCatalogoMunicipal();
     renderizarBusca();
   });
-  searchInput.addEventListener('focus', renderizarBusca);
+  searchInput.addEventListener('focus', () => {
+    if (gavetaMobile) abrirGavetaMobile(null);
+    renderizarBusca();
+  });
   searchInput.addEventListener('keydown', e => {
-    if (e.key === 'Escape') searchResults.style.display = 'none';
+    if (e.key === 'Escape') ocultarResultadosBusca();
   });
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.top-bar')) searchResults.style.display = 'none';
+    if (!e.target.closest('.top-bar')) ocultarResultadosBusca();
   });
 
   function aplicarFiltro(tipo, valor, abrirFicha = true) {
@@ -2100,10 +2460,7 @@
     popupTerritorial?.remove();
     const filtradas = atualizarFonteCenso();
 
-    const sidebar = document.getElementById('sidebar');
-    if (window.innerWidth <= 768 && sidebar.classList.contains('expanded')) {
-      toggleMobileSidebar();
-    }
+    if (gavetaMobile === 'sidebar') abrirGavetaMobile(null);
     enquadrarRanking(tipo, valor, filtradas || [], abrirFicha);
   }
 
@@ -2149,13 +2506,30 @@
     municipiosColoridos = proximos;
   }
 
+  function recortarLimitesMunicipais(uf) {
+    if (!map.getLayer('municipios-outline')) return;
+    map.setFilter('municipios-outline', uf ? ['==', ['get', 'sigla_uf'], uf] : null);
+  }
+
+  function municipioAtendeFiltroPainel(municipio, perfil = municipio) {
+    if (!filtroAtivo) return true;
+    const { tipo, valor } = filtroAtivo;
+    if (tipo === 'uf') return municipio.uf === valor;
+    if (tipo === 'cidade') return `${municipio.nm_mun} (${municipio.uf})` === valor;
+    if (tipo === 'so') return possuiCategoria(perfil?.top_so, valor);
+    if (tipo === 'area') return possuiCategoria(perfil?.top_areas, valor);
+    return true;
+  }
+
   function atualizarFonteCenso() {
     const source = map.getSource('censo-qgis');
     if (!source) return;
+    if (estadoIES === 'pronto') atualizarPontosIES();
 
     if (feicaoDestacada && feicaoDestacada.source !== 'malha-estados') esconderTooltipMapa();
 
     if (!filtroAtivo) {
+      recortarLimitesMunicipais();
       source.setData(dadosGeoJSONAtual);
       atualizarDensidadeMunicipal(dadosGeoJSONAtual.features);
       atualizarRankingsPainel(dadosGeoJSONAtual.features);
@@ -2163,15 +2537,11 @@
     }
 
     const { tipo, valor } = filtroAtivo;
-    const filtradas = dadosGeoJSONAtual.features.filter(f => {
-      const p = f.properties;
-      if (tipo === 'uf') return p.uf === valor;
-      if (tipo === 'cidade') return `${p.nm_mun} (${p.uf})` === valor;
-      if (tipo === 'so') return possuiCategoria(p.top_so, valor);
-      if (tipo === 'area') return possuiCategoria(p.top_areas, valor);
-      return true;
-    });
+    const filtradas = dadosGeoJSONAtual.features.filter(({ properties }) => municipioAtendeFiltroPainel(properties));
 
+    const ufLimites = tipo === 'uf' ? valor
+      : tipo === 'cidade' ? (filtradas[0]?.properties.uf || valor.match(/\(([A-Z]{2})\)$/)?.[1]) : null;
+    recortarLimitesMunicipais(ufLimites);
     const recorte = { type: 'FeatureCollection', features: filtradas };
     source.setData(recorte);
     atualizarDensidadeMunicipal(filtradas);
@@ -2228,13 +2598,20 @@
 
   function alternarTema(tema, visivel) {
     if (visivel) {
+      if (tema === 'ies' && !temasAtivos.has('ies')) document.getElementById('ies-modo').value = 'cobertura';
       temasAtivos.add(tema);
       temaLegenda = tema;
     } else {
       temasAtivos.delete(tema);
       if (temaLegenda === tema) temaLegenda = [...temasAtivos].at(-1);
     }
-    if (mapaPronto) esconderTooltipMapa();
+    for (const checkbox of painelCamadas.querySelectorAll('input[name="tema"]')) {
+      checkbox.checked = temasAtivos.has(checkbox.value);
+    }
+    if (mapaPronto) {
+      esconderTooltipMapa();
+      if (visivel && tema === 'ies') atualizarEstiloIES();
+    }
     atualizarVisibilidadeTemas();
   }
 
@@ -2569,6 +2946,7 @@
       }
 
       dadosGeoJSONAtual = geojson;
+      cruzarDadosIES();
       indexarRankings(geojson);
       esconderTooltipMapa();
       document.getElementById('btn-dl-geojson').disabled = false;
