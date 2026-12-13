@@ -8,18 +8,42 @@ Repositório oficial do painel geográfico e pipeline de dados abertos do **Cens
 
 O projeto coleta informações sobre o perfil, distribuição territorial e formas de uso do QGIS no país, processa e anonimiza as respostas em tempo real e exibe os resultados em um mapa interativo aberto à comunidade.
 
-🔗 **Links Rápidos:**
-- 📝 **Participe do Censo (Formulário):** [tally.so/r/ArLEON](https://tally.so/r/ArLEON)
-- 🌐 **Portal Oficial da Comunidade:** [br.qgis.org](https://br.qgis.org)
+- [Abrir o mapa interativo do Censo](https://qgisbr.github.io/censo_qgis/index.html)
+- [Responder ao Censo](https://tally.so/r/ArLEON)
+- [Conhecer a comunidade QGIS Brasil](https://br.qgis.org)
 
----
+## Funcionalidades
 
-## 🏗️ Arquitetura e Fluxo de Dados
+| Recurso | O que o painel oferece |
+|---|---|
+| Mapa de respostas | Círculos proporcionais, mapa de calor, densidade por UF e respostas por cidade. As camadas podem ser combinadas. |
+| Navegação cartográfica | Busca por município, escolha do mapa base, geolocalização e limites do IBGE. Os limites municipais são ativados automaticamente acima do zoom 6, com controle manual. |
+| Indicadores e filtros | Rankings de UFs e municípios, participação territorial, sistemas operacionais e áreas temáticas. O painel acompanha o recorte selecionado. |
+| Metas do Censo | Acompanhamento das metas de respostas e de municípios alcançados, com referência à edição de 2014. |
+| Ensino Superior (IES 2025) | Camada complementar com instituições, cursos, matrículas e sites disponíveis. Há filtros por rede, situação do curso, modalidade e evidência curricular. O relatório **IES × Censo** cruza a oferta de cursos com a cobertura do Censo e exporta o recorte em CSV. |
+| Compartilhamento | Convites personalizados por município, UF ou Brasil, com atalhos para WhatsApp, LinkedIn e X. Os links territoriais abrem o recorte correspondente no mapa. |
+| Exportação | Dados nacionais agregados em CSV e GeoJSON, além do mapa e da legenda em PNG. |
+| Histórico e privacidade | [Mapa da edição de 2014](https://qgisbr.github.io/censo_qgis/censo_2014.html) e [política de privacidade do Censo](https://qgisbr.github.io/censo_qgis/privacidade.html). |
 
-A solução foi projetada para operar com **custo zero de servidor**, alta disponibilidade e total conformidade com a **Lei Geral de Proteção de Dados (LGPD)**:
+## Como replicar a experiência
 
+<<<<<<< Updated upstream
 ```text
 ┌──────────────┐     ┌─────────────────────┐     ┌────────────────────────┐     ┌─────────────────────────┐
 │   Tally.so   │ ──▶ │    Google Sheets    │ ──▶ │  Google Apps Script    │ ──▶ │   WebMap (MapLibre GL)  │
 │ (Formulário) │     │ (Planilha Privada)  │     │ (API GeoJSON + LGPD)   │     │   GitHub Pages / Site   │
 └──────────────┘     └─────────────────────┘     └────────────────────────┘     └─────────────────────────┘
+=======
+Use o **Modelo de Pesquisa Territorial** para criar uma pesquisa por município voltada à sua comunidade, evento ou projeto. O repositório inclui uma demonstração com dados fictícios e tutoriais para definir a cobertura, gerar o formulário no Tally, georreferenciar as respostas com Google Sheets e Apps Script e publicar o mapa no GitHub Pages. [Acessar o repositório modelo](https://github.com/narceliodesa/censo-territorial-modelo)
+
+## Arquitetura e fluxo de dados
+
+1. O Tally recebe as respostas e as envia a uma planilha privada no Google Sheets.
+2. O Google Apps Script processa os registros e disponibiliza contagens agregadas em uma API GeoJSON.
+3. O mapa, publicado no GitHub Pages e construído com MapLibre GL JS, consulta a API e atualiza os indicadores periodicamente.
+
+## Materiais de apoio locais
+
+- **Relatório diário** — Na instalação local, consulte `relatorios/README.md` para gerar o relatório a partir da planilha do Censo e acessar o histórico de edições.
+- **Apresentação institucional** — O gerador da apresentação de 15 slides fica em `apresentacoes/README.md`. O histórico fica em `apresentacoes/historico/changelog_apresentacoes.md`.
+>>>>>>> Stashed changes
