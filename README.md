@@ -23,3 +23,11 @@ A solução foi projetada para operar com **custo zero de servidor**, alta dispo
 │   Tally.so   │ ──▶ │    Google Sheets    │ ──▶ │  Google Apps Script    │ ──▶ │   WebMap (MapLibre GL)  │
 │ (Formulário) │     │ (Planilha Privada)  │     │ (API GeoJSON + LGPD)   │     │   GitHub Pages / Site   │
 └──────────────┘     └─────────────────────┘     └────────────────────────┘     └─────────────────────────┘
+
+## Relatório diário
+
+Consulte o [gerador e o histórico de edições](relatorios/README.md) para emitir o relatório a partir da planilha local do Censo.
+
+## Apresentação institucional
+
+Use o [gerador de PDF](apresentacoes/README.md) para montar a apresentação institucional de 15 slides a partir da planilha local. Consulte o [histórico das apresentações](apresentacoes/historico/changelog_apresentacoes.md) para acompanhar as edições.
