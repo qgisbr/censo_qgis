@@ -1,10 +1,15 @@
+# Dados privados e saídas locais (LGPD / microdados)
 /arquivo_respostas/
+
+# Repositório independente aninhado
+/censo-territorial-modelo/
+
+# Documentação interna de migração
+/CONTEXTO_MIGRACAO.md
+
+# Backups de editor, pastas temporárias e caches Python
 *~
-/relatorios/__pycache__/
-/relatorios/.venv/
-/library-read-9fcca9js/
-*~
-/apresentacoes/
-*~
-/relatorios/
-*~
+/library-read-*/
+**/__pycache__/
+*.py[cod]
+**/.venv/

@@ -1,0 +1,12 @@
+{
+  "sentimentos": {
+    "Positivo": "Os comentários celebram o trabalho da comunidade e a utilidade do QGIS no dia a dia.",
+    "Construtivo": "Aparecem propostas de encontros regionais, oficinas práticas e cursos gratuitos ou de baixo custo.",
+    "Crítico": "Há pedidos para simplificar a interface e melhorar a atualização de complementos."
+  },
+  "citacoes": [
+    "Apenas elogios! Toda a equipe e comunidade estão de parabéns!",
+    "Tenho muito interesse por micro encontros regionais, com oficinas",
+    "Facilitar a compreensão da interface"
+  ]
+}

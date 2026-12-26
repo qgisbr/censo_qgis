@@ -41,3 +41,9 @@ Use o **Modelo de Pesquisa Territorial** para criar uma pesquisa por município 
 1. O Tally recebe as respostas e as envia a uma planilha privada no Google Sheets.
 2. O Google Apps Script processa os registros e disponibiliza contagens agregadas em uma API GeoJSON.
 3. O mapa, publicado no GitHub Pages e construído com MapLibre GL JS, consulta a API e atualiza os indicadores periodicamente.
+
+## Estrutura do repositório
+
+- **Raiz**: arquivos públicos do painel web publicados pelo GitHub Pages (`index.html`, `ies.js`, `censo_2014.html`, `privacidade.html`, `obrigado.html` e bases GeoJSON agregadas).
+- **[`scripts/`](scripts/README.md)**: códigos reproduzíveis de suporte — backend Google Apps Script (`scripts/apps-script/`), geração de relatórios (`scripts/relatorios/`), apresentações institucionais (`scripts/apresentacoes/`) e processamento INEP (`scripts/inep/`).
+- **`arquivo_respostas/`** *(privado, ignorado pelo Git)*: planilhas individuais, cruzamentos nominais, microdados brutos e PDFs gerados localmente, mantidos fora do repositório público em conformidade com a política de privacidade.
