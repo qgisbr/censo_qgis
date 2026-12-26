@@ -9,22 +9,43 @@ python3 -m venv scripts/inep/.venv
 scripts/inep/.venv/bin/python -m pip install -r scripts/inep/requirements.txt
 ```
 
+## Dados curados versionados (`dados/`)
+
+- [`dados/disciplinas_documentadas.json`](dados/disciplinas_documentadas.json): cursos com comprovação documental de disciplina relacionada a geotecnologias/QGIS.
+- [`dados/sites_institucionais.json`](dados/sites_institucionais.json): portais institucionais públicos das IES mapeadas.
+
 ## Scripts disponíveis
 
-### 1. Download e consolidação federal (`baixar_dados_inep.py`)
+### 1. Gerador reproduzível de todas as redes (`gerar_ies_todas_redes.py`)
 
-Baixa o pacote `microdados_censo_educacao_superior_2025.zip` (reutilizando o ZIP local em `arquivo_respostas/dados_universidade/censo_2025/censo_2025.zip` se já existir) e exporta a lista consolidada de instituições públicas federais em `arquivo_respostas/dados_universidade/saida/`:
+Reproduz integralmente o contrato e os totais auditáveis da camada pública `ies_qgis_por_cidade_todas_redes_2025.geojson`, combinando as tabelas `curso`, `local_oferta` e `aluno` (nível de agregação 3) para todas as categorias administrativas, cursos em atividade (`1`) e em extinção (`3`), modalidades e evidências curriculares.
+
+Com a malha municipal do IBGE (calculando pontos internos do maior componente em `EPSG:5880` e reaproveitando pontos históricos do Censo 2014 quando internos):
+
+```bash
+python3 scripts/inep/gerar_ies_todas_redes.py \
+  --malha /caminho/para/BR_Municipios_2025.zip \
+  --saida /tmp/ies_todas_redes_teste.geojson
+```
+
+Para auditar/regenerar atributos a partir dos microdados reutilizando as coordenadas já validadas (sem exigir `geopandas` nem nova malha):
+
+```bash
+python3 scripts/inep/gerar_ies_todas_redes.py \
+  --coords-base ies_qgis_por_cidade_todas_redes_2025.geojson \
+  --saida /tmp/ies_todas_redes_teste.geojson
+```
+
+Por segurança, `--saida` grava por padrão em `arquivo_respostas/dados_universidade/saida/ies_qgis_por_cidade_todas_redes_2025_gerado.geojson` e **nunca sobrescreve o arquivo público da raiz automaticamente**.
+
+### 2. Download dos microdados (`baixar_dados_inep.py`)
+
+Baixa `microdados_censo_educacao_superior_2025.zip` (reutilizando o ZIP local em `arquivo_respostas/dados_universidade/censo_2025/censo_2025.zip` se já existir) e exporta o recorte federal básico:
 
 ```bash
 python3 scripts/inep/baixar_dados_inep.py
 ```
 
-### 2. Espacialização da camada federal por sede (`gerar_ies_qgis_brasil.py`)
+### 3. Script legado federal por sede (`gerar_ies_qgis_brasil.py`)
 
-Filtra cursos relacionados a geotecnologias nas IES públicas federais e gera pontos municipais pela sede/reitoria:
-
-```bash
-python3 scripts/inep/gerar_ies_qgis_brasil.py --malha /caminho/para/BR_Municipios_2025.zip
-```
-
-> **Atenção**: `gerar_ies_qgis_brasil.py` corresponde à etapa anterior (apenas IES federais agrupadas por sede) e **não** reproduz a base pública completa de todas as redes e locais de oferta (`ies_qgis_por_cidade_todas_redes_2025.geojson`). Nunca sobrescreva o GeoJSON público da raiz com a saída deste script.
+Mantido apenas como referência histórica da etapa inicial (IES públicas federais agrupadas pela sede/reitoria). **Não** usar sua saída para substituir `ies_qgis_por_cidade_todas_redes_2025.geojson`.

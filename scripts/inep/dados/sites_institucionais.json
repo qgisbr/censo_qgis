@@ -1,0 +1,638 @@
+{
+  "1": {
+    "codigo_ies": 1,
+    "sigla": "UFMT",
+    "nome_ies": "Universidade Federal De Mato Grosso",
+    "site": "https://www.ufmt.br/"
+  },
+  "2": {
+    "codigo_ies": 2,
+    "sigla": "UNB",
+    "nome_ies": "Universidade De Brasília",
+    "site": "https://unb.br/"
+  },
+  "3": {
+    "codigo_ies": 3,
+    "sigla": "UFS",
+    "nome_ies": "Universidade Federal De Sergipe",
+    "site": "https://www.ufs.br/"
+  },
+  "4": {
+    "codigo_ies": 4,
+    "sigla": "UFAM",
+    "nome_ies": "Universidade Federal Do Amazonas",
+    "site": "https://www.ufam.edu.br/"
+  },
+  "5": {
+    "codigo_ies": 5,
+    "sigla": "UFPI",
+    "nome_ies": "Universidade Federal Do Piauí",
+    "site": "https://ufpi.br/"
+  },
+  "6": {
+    "codigo_ies": 6,
+    "sigla": "UFOP",
+    "nome_ies": "Universidade Federal De Ouro Preto",
+    "site": "https://ufop.br/"
+  },
+  "7": {
+    "codigo_ies": 7,
+    "sigla": "UFSCAR",
+    "nome_ies": "Universidade Federal De São Carlos",
+    "site": "https://www.ufscar.br/"
+  },
+  "8": {
+    "codigo_ies": 8,
+    "sigla": "UFV",
+    "nome_ies": "Universidade Federal De Viçosa",
+    "site": "https://www.ufv.br/"
+  },
+  "12": {
+    "codigo_ies": 12,
+    "sigla": "FURG",
+    "nome_ies": "Universidade Federal Do Rio Grande",
+    "site": "https://www.furg.br/"
+  },
+  "17": {
+    "codigo_ies": 17,
+    "sigla": "UFU",
+    "nome_ies": "Universidade Federal De Uberlândia",
+    "site": "https://ufu.br/"
+  },
+  "107": {
+    "codigo_ies": 107,
+    "sigla": "UFSJ",
+    "nome_ies": "Universidade Federal De São João Del Rei",
+    "site": "https://ufsj.edu.br/"
+  },
+  "548": {
+    "codigo_ies": 548,
+    "sigla": "UFMA",
+    "nome_ies": "Universidade Federal Do Maranhão",
+    "site": "https://portalpadrao.ufma.br/"
+  },
+  "549": {
+    "codigo_ies": 549,
+    "sigla": "UFAC",
+    "nome_ies": "Universidade Federal Do Acre",
+    "site": "https://www3.ufac.br/"
+  },
+  "569": {
+    "codigo_ies": 569,
+    "sigla": "UFPA",
+    "nome_ies": "Universidade Federal Do Pará",
+    "site": "https://ufpa.br/"
+  },
+  "570": {
+    "codigo_ies": 570,
+    "sigla": "UFRN",
+    "nome_ies": "Universidade Federal Do Rio Grande Do Norte",
+    "site": "https://ufrn.br/"
+  },
+  "571": {
+    "codigo_ies": 571,
+    "sigla": "UFPR",
+    "nome_ies": "Universidade Federal Do Paraná",
+    "site": "https://ufpr.br/"
+  },
+  "572": {
+    "codigo_ies": 572,
+    "sigla": "UFF",
+    "nome_ies": "Universidade Federal Fluminense",
+    "site": "https://www.uff.br/"
+  },
+  "573": {
+    "codigo_ies": 573,
+    "sigla": "UFES",
+    "nome_ies": "Universidade Federal Do Espírito Santo",
+    "site": "https://ufes.br/"
+  },
+  "574": {
+    "codigo_ies": 574,
+    "sigla": "UFRRJ",
+    "nome_ies": "Universidade Federal Rural Do Rio De Janeiro",
+    "site": "https://portal.ufrrj.br/"
+  },
+  "575": {
+    "codigo_ies": 575,
+    "sigla": "UFMG",
+    "nome_ies": "Universidade Federal De Minas Gerais",
+    "site": "https://www.ufmg.br/"
+  },
+  "576": {
+    "codigo_ies": 576,
+    "sigla": "UFJF",
+    "nome_ies": "Universidade Federal De Juiz De Fora",
+    "site": "https://www2.ufjf.br/"
+  },
+  "577": {
+    "codigo_ies": 577,
+    "sigla": "UFAL",
+    "nome_ies": "Universidade Federal De Alagoas",
+    "site": "https://ufal.br/"
+  },
+  "578": {
+    "codigo_ies": 578,
+    "sigla": "UFBA",
+    "nome_ies": "Universidade Federal Da Bahia",
+    "site": "https://www.ufba.br/"
+  },
+  "579": {
+    "codigo_ies": 579,
+    "sigla": "UFPB",
+    "nome_ies": "Universidade Federal Da Paraíba",
+    "site": "https://www.ufpb.br/"
+  },
+  "580": {
+    "codigo_ies": 580,
+    "sigla": "UFPE",
+    "nome_ies": "Universidade Federal De Pernambuco",
+    "site": "https://www.ufpe.br/"
+  },
+  "581": {
+    "codigo_ies": 581,
+    "sigla": "UFRGS",
+    "nome_ies": "Universidade Federal Do Rio Grande Do Sul",
+    "site": "https://www.ufrgs.br/"
+  },
+  "582": {
+    "codigo_ies": 582,
+    "sigla": "UFSM",
+    "nome_ies": "Universidade Federal De Santa Maria",
+    "site": "https://www.ufsm.br/"
+  },
+  "583": {
+    "codigo_ies": 583,
+    "sigla": "UFC",
+    "nome_ies": "Universidade Federal Do Ceará",
+    "site": "https://www.ufc.br/"
+  },
+  "584": {
+    "codigo_ies": 584,
+    "sigla": "UFG",
+    "nome_ies": "Universidade Federal De Goiás",
+    "site": "https://ufg.br/"
+  },
+  "585": {
+    "codigo_ies": 585,
+    "sigla": "UFSC",
+    "nome_ies": "Universidade Federal De Santa Catarina",
+    "site": "https://ufsc.br/"
+  },
+  "586": {
+    "codigo_ies": 586,
+    "sigla": "UFRJ",
+    "nome_ies": "Universidade Federal Do Rio De Janeiro",
+    "site": "https://ufrj.br/"
+  },
+  "587": {
+    "codigo_ies": 587,
+    "sigla": "UFRPE",
+    "nome_ies": "Universidade Federal Rural De Pernambuco",
+    "site": "https://ufrpe.br/"
+  },
+  "588": {
+    "codigo_ies": 588,
+    "sigla": "UTFPR",
+    "nome_ies": "Universidade Tecnológica Federal Do Paraná",
+    "site": "https://www.utfpr.edu.br/"
+  },
+  "589": {
+    "codigo_ies": 589,
+    "sigla": "UFERSA",
+    "nome_ies": "Universidade Federal Rural Do Semi-Árido",
+    "site": "https://ufersa.edu.br/"
+  },
+  "590": {
+    "codigo_ies": 590,
+    "sigla": "UFRA",
+    "nome_ies": "Universidade Federal Rural Da Amazônia",
+    "site": "https://www.ufra.edu.br/"
+  },
+  "591": {
+    "codigo_ies": 591,
+    "sigla": "UNIFESP",
+    "nome_ies": "Universidade Federal De São Paulo",
+    "site": "https://www.unifesp.br/"
+  },
+  "592": {
+    "codigo_ies": 592,
+    "sigla": "UFLA",
+    "nome_ies": "Universidade Federal De Lavras",
+    "site": "https://ufla.br/"
+  },
+  "593": {
+    "codigo_ies": 593,
+    "sigla": "CEFET/RJ",
+    "nome_ies": "Centro Federal De Educação Tecnológica Celso Suckow Da Fonseca",
+    "site": "https://www.cefet-rj.br/"
+  },
+  "594": {
+    "codigo_ies": 594,
+    "sigla": "CEFET/MG",
+    "nome_ies": "Centro Federal De Educação Tecnológica De Minas Gerais",
+    "site": "https://www.cefetmg.br/"
+  },
+  "595": {
+    "codigo_ies": 595,
+    "sigla": "UNIFAL-MG",
+    "nome_ies": "Universidade Federal De Alfenas",
+    "site": "https://www.unifal-mg.edu.br/"
+  },
+  "596": {
+    "codigo_ies": 596,
+    "sigla": "UFVJM",
+    "nome_ies": "Universidade Federal Dos Vales Do Jequitinhonha E Mucuri",
+    "site": "https://portal.ufvjm.edu.br/"
+  },
+  "597": {
+    "codigo_ies": 597,
+    "sigla": "UFTM",
+    "nome_ies": "Universidade Federal Do Triângulo Mineiro",
+    "site": "https://uftm.edu.br/"
+  },
+  "598": {
+    "codigo_ies": 598,
+    "sigla": "UNIFEI",
+    "nome_ies": "Universidade Federal De Itajubá - Unifei",
+    "site": "https://unifei.edu.br/"
+  },
+  "599": {
+    "codigo_ies": 599,
+    "sigla": "IFBA",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Da Bahia",
+    "site": "https://portal.ifba.edu.br/"
+  },
+  "600": {
+    "codigo_ies": 600,
+    "sigla": "IFMA",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Maranhão",
+    "site": "https://portal.ifma.edu.br/"
+  },
+  "601": {
+    "codigo_ies": 601,
+    "sigla": "IFRS",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Rio Grande Do Sul",
+    "site": "https://ifrs.edu.br/"
+  },
+  "633": {
+    "codigo_ies": 633,
+    "sigla": "IME",
+    "nome_ies": "Instituto Militar De Engenharia",
+    "site": "https://inscricoes.ime.eb.br/"
+  },
+  "634": {
+    "codigo_ies": 634,
+    "sigla": "UFPEL",
+    "nome_ies": "Universidade Federal De Pelotas",
+    "site": "https://portal.ufpel.edu.br/"
+  },
+  "693": {
+    "codigo_ies": 693,
+    "sigla": "UNIRIO",
+    "nome_ies": "Universidade Federal Do Estado Do Rio De Janeiro",
+    "site": "https://www.unirio.br/"
+  },
+  "694": {
+    "codigo_ies": 694,
+    "sigla": "UFMS",
+    "nome_ies": "Universidade Federal De Mato Grosso Do Sul",
+    "site": "https://www.ufms.br/"
+  },
+  "699": {
+    "codigo_ies": 699,
+    "sigla": "UNIR",
+    "nome_ies": "Fundação Universidade Federal De Rondônia",
+    "site": "https://www.unir.br/"
+  },
+  "746": {
+    "codigo_ies": 746,
+    "sigla": "URCA",
+    "nome_ies": "Universidade Regional Do Cariri",
+    "site": "https://www.urca.br/"
+  },
+  "789": {
+    "codigo_ies": 789,
+    "sigla": "UFRR",
+    "nome_ies": "Universidade Federal De Roraima",
+    "site": "https://ufrr.br/"
+  },
+  "830": {
+    "codigo_ies": 830,
+    "sigla": "UNIFAP",
+    "nome_ies": "Universidade Federal Do Amapá",
+    "site": "https://www.unifap.br/"
+  },
+  "1082": {
+    "codigo_ies": 1082,
+    "sigla": "IFRN",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Rio Grande Do Norte",
+    "site": "https://portal.ifrn.edu.br/"
+  },
+  "1120": {
+    "codigo_ies": 1120,
+    "sigla": "IF FLUMINENSE",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Fluminense",
+    "site": "https://portal1.iff.edu.br/"
+  },
+  "1166": {
+    "codigo_ies": 1166,
+    "sigla": "IFPB",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia  Da Paraíba",
+    "site": "https://www.ifpb.edu.br/"
+  },
+  "1303": {
+    "codigo_ies": 1303,
+    "sigla": "IF GOIANO",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Goiano",
+    "site": "https://ifgoiano.edu.br/"
+  },
+  "1578": {
+    "codigo_ies": 1578,
+    "sigla": "IFSUL",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Sul-Rio-Grandense",
+    "site": "https://ifsul.edu.br/"
+  },
+  "1807": {
+    "codigo_ies": 1807,
+    "sigla": "IFCE",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Ceará",
+    "site": "https://ifce.edu.br/"
+  },
+  "1808": {
+    "codigo_ies": 1808,
+    "sigla": "IFES",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Espírito Santo",
+    "site": "https://ifes.edu.br/"
+  },
+  "1809": {
+    "codigo_ies": 1809,
+    "sigla": "IFPE",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia De Pernambuco",
+    "site": "https://portal.ifpe.edu.br/"
+  },
+  "1810": {
+    "codigo_ies": 1810,
+    "sigla": "IFSP",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia De São Paulo",
+    "site": "https://ifsp.edu.br/"
+  },
+  "1811": {
+    "codigo_ies": 1811,
+    "sigla": "IFG",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia De Goiás",
+    "site": "https://ifg.edu.br/"
+  },
+  "1813": {
+    "codigo_ies": 1813,
+    "sigla": "IFPA",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Pará",
+    "site": "https://ifpa.edu.br/"
+  },
+  "1820": {
+    "codigo_ies": 1820,
+    "sigla": "IFPI",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Piauí",
+    "site": "https://www.ifpi.edu.br/"
+  },
+  "2564": {
+    "codigo_ies": 2564,
+    "sigla": "UFCG",
+    "nome_ies": "Universidade Federal De Campina Grande",
+    "site": "https://portal.ufcg.edu.br/"
+  },
+  "3151": {
+    "codigo_ies": 3151,
+    "sigla": "UNOCHAPECÓ",
+    "nome_ies": "Universidade Comunitária Da Região De Chapecó",
+    "site": "https://www.unochapeco.edu.br/"
+  },
+  "3160": {
+    "codigo_ies": 3160,
+    "sigla": "IFAL",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia De Alagoas",
+    "site": "https://www2.ifal.edu.br/"
+  },
+  "3162": {
+    "codigo_ies": 3162,
+    "sigla": "IFSC",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia  De Santa Catarina",
+    "site": "https://www.ifsc.edu.br/"
+  },
+  "3163": {
+    "codigo_ies": 3163,
+    "sigla": "IFRJ",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Rio De Janeiro",
+    "site": "https://ifrj.edu.br/"
+  },
+  "3164": {
+    "codigo_ies": 3164,
+    "sigla": "IFMT",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia De Mato Grosso",
+    "site": "https://ifmt.edu.br/"
+  },
+  "3183": {
+    "codigo_ies": 3183,
+    "sigla": "IFS",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia De Sergipe",
+    "site": "https://www.ifs.edu.br/"
+  },
+  "3184": {
+    "codigo_ies": 3184,
+    "sigla": "IFRR",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia De Roraima",
+    "site": "https://www.ifrr.edu.br/"
+  },
+  "3188": {
+    "codigo_ies": 3188,
+    "sigla": "IFNMG",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Norte De Minas Gerais",
+    "site": "https://ifnmg.edu.br/"
+  },
+  "3189": {
+    "codigo_ies": 3189,
+    "sigla": "IFMG",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia De Minas Gerais",
+    "site": "https://www.ifmg.edu.br/"
+  },
+  "3279": {
+    "codigo_ies": 3279,
+    "sigla": "IFSEMG",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Sudeste De Minas Gerais",
+    "site": "https://www.ifsudestemg.edu.br/"
+  },
+  "3849": {
+    "codigo_ies": 3849,
+    "sigla": "UFT",
+    "nome_ies": "Fundação Universidade Federal Do Tocantins",
+    "site": "https://www.uft.edu.br/"
+  },
+  "3984": {
+    "codigo_ies": 3984,
+    "sigla": "UNIVASF",
+    "nome_ies": "Fundação Universidade Federal Do Vale Do São Francisco",
+    "site": "https://www.univasf.edu.br/"
+  },
+  "4098": {
+    "codigo_ies": 4098,
+    "sigla": "IFFARROUPILHA",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Farroupilha",
+    "site": "https://www.iffarroupilha.edu.br/"
+  },
+  "4358": {
+    "codigo_ies": 4358,
+    "sigla": "IF SUL DE MINAS",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Sul De Minas Gerais",
+    "site": "https://portal.ifsuldeminas.edu.br/"
+  },
+  "4503": {
+    "codigo_ies": 4503,
+    "sigla": "UFRB",
+    "nome_ies": "Universidade Federal Do Recôncavo Da Bahia",
+    "site": "https://ufrb.edu.br/"
+  },
+  "4504": {
+    "codigo_ies": 4504,
+    "sigla": "UFGD",
+    "nome_ies": "Fundação Universidade Federal Da Grande Dourados",
+    "site": "https://www.ufgd.edu.br/"
+  },
+  "4785": {
+    "codigo_ies": 4785,
+    "sigla": "IFRO",
+    "nome_ies": "Instituto Federal De Educação Ciência E Tecnologia De Rondônia",
+    "site": "https://portal.ifro.edu.br/"
+  },
+  "4786": {
+    "codigo_ies": 4786,
+    "sigla": "IFTO",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Tocantins",
+    "site": "https://www.ifto.edu.br/"
+  },
+  "4925": {
+    "codigo_ies": 4925,
+    "sigla": "UFABC",
+    "nome_ies": "Fundação Universidade Federal Do Abc",
+    "site": "https://www.ufabc.edu.br/"
+  },
+  "5036": {
+    "codigo_ies": 5036,
+    "sigla": "IF CATARINENSE",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Catarinense",
+    "site": "https://ifc.edu.br/"
+  },
+  "5322": {
+    "codigo_ies": 5322,
+    "sigla": "UNIPAMPA",
+    "nome_ies": "Fundação Universidade Federal Do Pampa - Unipampa",
+    "site": "https://www.unipampa.edu.br/"
+  },
+  "14408": {
+    "codigo_ies": 14408,
+    "sigla": "IFB",
+    "nome_ies": "Instituto Federal De Educação, Ciencia E Tecnologia De Brasilia",
+    "site": "https://www.ifb.edu.br/"
+  },
+  "14509": {
+    "codigo_ies": 14509,
+    "sigla": "IFBAIANO",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Baiano",
+    "site": "https://ifbaiano.edu.br/"
+  },
+  "14724": {
+    "codigo_ies": 14724,
+    "sigla": "IFPR",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Paraná",
+    "site": "https://reitoria.ifpr.edu.br/"
+  },
+  "15001": {
+    "codigo_ies": 15001,
+    "sigla": "UNILA",
+    "nome_ies": "Universidade Federal Da Integração Latino-Americana",
+    "site": "https://portal.unila.edu.br/"
+  },
+  "15059": {
+    "codigo_ies": 15059,
+    "sigla": "UFOPA",
+    "nome_ies": "Universidade Federal Do Oeste Do Pará",
+    "site": "https://ufopa.edu.br/"
+  },
+  "15121": {
+    "codigo_ies": 15121,
+    "sigla": "UFFS",
+    "nome_ies": "Universidade Federal Da Fronteira Sul",
+    "site": "https://www.uffs.edu.br/"
+  },
+  "15507": {
+    "codigo_ies": 15507,
+    "sigla": "IFAC",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Acre",
+    "site": "https://ifac.edu.br/"
+  },
+  "15522": {
+    "codigo_ies": 15522,
+    "sigla": "IFAP",
+    "nome_ies": "Instituto Federal De Educação, Ciência E Tecnologia Do Amapá",
+    "site": "https://www.ifap.edu.br/"
+  },
+  "18440": {
+    "codigo_ies": 18440,
+    "sigla": "UNIFESSPA",
+    "nome_ies": "Universidade Federal Do Sul E Sudeste Do Pará",
+    "site": "https://www.unifesspa.edu.br/"
+  },
+  "18506": {
+    "codigo_ies": 18506,
+    "sigla": "UFOB",
+    "nome_ies": "Universidade Federal Do Oeste Da Bahia",
+    "site": "https://ufob.edu.br/"
+  },
+  "18759": {
+    "codigo_ies": 18759,
+    "sigla": "UFCA",
+    "nome_ies": "Universidade Federal Do Cariri",
+    "site": "https://www.ufca.edu.br/"
+  },
+  "18812": {
+    "codigo_ies": 18812,
+    "sigla": "UFSB",
+    "nome_ies": "Universidade Federal Do Sul Da Bahia",
+    "site": "https://ufsb.edu.br/"
+  },
+  "21503": {
+    "codigo_ies": 21503,
+    "sigla": "CP II",
+    "nome_ies": "Colégio Pedro Ii",
+    "site": "https://portalespiral.cp2.g12.br/"
+  },
+  "23026": {
+    "codigo_ies": 23026,
+    "sigla": "ESSLOG",
+    "nome_ies": "Escola De Sargentos De Logística",
+    "site": "https://www.gov.br/defesa/pt-br/assuntos/ensino-e-pesquisa/copy_of_instituicoes-de-ensino-militar/instituicoes-de-ensino-e-pesquisa-vinculadas-a-exercito-brasileiro/escola-de-sargentos-de-logistica"
+  },
+  "25274": {
+    "codigo_ies": 25274,
+    "sigla": "UFCAT",
+    "nome_ies": "Universidade Federal De Catalão",
+    "site": "https://ufcat.edu.br/"
+  },
+  "25282": {
+    "codigo_ies": 25282,
+    "sigla": "UFJ",
+    "nome_ies": "Universidade Federal De Jataí",
+    "site": "https://ufj.edu.br/"
+  },
+  "25352": {
+    "codigo_ies": 25352,
+    "sigla": "UFR",
+    "nome_ies": "Universidade Federal De Rondonópolis",
+    "site": "https://ufr.edu.br/"
+  },
+  "29118": {
+    "codigo_ies": 29118,
+    "sigla": "UFNT",
+    "nome_ies": "Universidade Federal Do Norte Do Tocantins",
+    "site": "https://ufnt.edu.br/"
+  }
+}

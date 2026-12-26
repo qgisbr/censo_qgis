@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "inep"))
 
 import analise  # noqa: E402
 import gerar_ies_qgis_brasil as inep  # noqa: E402
+import gerar_ies_todas_redes as inep_todas  # noqa: E402
 
 
 def _planilha_sintetica(linhas):
@@ -148,6 +149,54 @@ class InepScriptsTest(unittest.TestCase):
             self.assertRegex(inep.normalizar(nome), inep.CURSOS_QGIS, f"deveria casar: {nome}")
         for nome in negativos:
             self.assertNotRegex(inep.normalizar(nome), inep.CURSOS_QGIS, f"não deveria casar: {nome}")
+
+    def test_gerador_todas_redes_monta_geojson_preservando_nulos_e_evidencia(self):
+        import json
+        import pandas as pd
+
+        cursos_df = pd.DataFrame([
+            {
+                "CO_IES": 10, "NO_IES": "Universidade Federal Teste", "SG_IES": "UFT",
+                "TP_CATEGORIA_ADMINISTRATIVA": 1, "CO_CURSO": 100, "NO_CURSO": "Geografia",
+                "TP_MODALIDADE_ENSINO": 1, "TP_SITUACAO": 1, "QT_CURSO": 1,
+            },
+            {
+                "CO_IES": 20, "NO_IES": "Faculdade Privada Teste", "SG_IES": "FPT",
+                "TP_CATEGORIA_ADMINISTRATIVA": 4, "CO_CURSO": 200, "NO_CURSO": "Agronomia",
+                "TP_MODALIDADE_ENSINO": 2, "TP_SITUACAO": 3, "QT_CURSO": 1,
+            },
+            {
+                "CO_IES": 20, "NO_IES": "Faculdade Privada Teste", "SG_IES": "FPT",
+                "TP_CATEGORIA_ADMINISTRATIVA": 4, "CO_CURSO": 300, "NO_CURSO": "Design Gráfico",
+                "TP_MODALIDADE_ENSINO": 1, "TP_SITUACAO": 1, "QT_CURSO": 1,
+            },
+        ])
+        disciplinas = {200: {"disciplina": "Topografia", "tipo": "ementa", "url": "https://fpt.edu.br/ementa"}}
+        sel = inep_todas.selecionar_cursos(cursos_df, disciplinas)
+        self.assertEqual(sorted(sel["CO_CURSO"].tolist()), [100, 200])
+
+        ofertas = pd.DataFrame([
+            {"cd_mun": "2304400", "CO_IES": 10, "CO_CURSO": 100, "total_locais_oferta": 1, "matriculas": 50, "locais_sem_dado_matriculas": 0, "matriculas_completas": True},
+            {"cd_mun": "2304400", "CO_IES": 20, "CO_CURSO": 200, "total_locais_oferta": 1, "matriculas": None, "locais_sem_dado_matriculas": 1, "matriculas_completas": False},
+        ])
+        muns = pd.DataFrame([{"cd_mun": "2304400", "nome_municipio": "Fortaleza", "uf": "CE"}])
+        coords = {"2304400": ([-38.54, -3.73], "censo_qgis_historico")}
+        geo = inep_todas.montar_geojson(sel, ofertas, muns, disciplinas, {10: "https://uft.edu.br/"}, coords, {"municipios_georreferenciados": 1})
+
+        self.assertEqual(geo["type"], "FeatureCollection")
+        self.assertEqual(geo["metadata"]["total_municipios"], 1)
+        self.assertEqual(geo["metadata"]["total_ies_distintas"], 2)
+        self.assertEqual(geo["metadata"]["total_cursos_distintos_com_disciplina_documentada"], 1)
+        self.assertEqual(geo["metadata"]["total_matriculas_conhecidas"], 50)
+
+        props = geo["features"][0]["properties"]
+        self.assertEqual(props["cd_mun"], "2304400")
+        self.assertEqual(props["matriculas_completas"], False)
+        detalhes = json.loads(props["ies_detalhes"])
+        fpt = next(x for x in detalhes if x["codigo_ies"] == 20)
+        self.assertIsNone(fpt["matriculas"])
+        self.assertEqual(fpt["cursos"][0]["criterio_inclusao"], "disciplina_documentada")
+        self.assertEqual(fpt["cursos"][0]["codigo_situacao_inep"], 3)
 
 
 if __name__ == "__main__":

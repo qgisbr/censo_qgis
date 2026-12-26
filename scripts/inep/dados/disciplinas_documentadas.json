@@ -1,0 +1,63 @@
+{
+  "685": {
+    "codigo_ies": 8,
+    "sigla": "UFV",
+    "nome_ies": "Universidade Federal De Viçosa",
+    "codigo_curso": 685,
+    "nome_curso": "Agronomia",
+    "disciplina_verificada": {
+      "disciplina": "Topografia",
+      "tipo": "ementa",
+      "url": "https://www.catalogo.ufv.br/ementario.php?ano=2024&campus=vicosa&curso=AGN&disciplina=EAM+300&periodo=2"
+    }
+  },
+  "3851": {
+    "codigo_ies": 3151,
+    "sigla": "UNOCHAPECÓ",
+    "nome_ies": "Universidade Comunitária Da Região De Chapecó",
+    "codigo_curso": 3851,
+    "nome_curso": "Agronomia",
+    "disciplina_verificada": {
+      "disciplina": "Projetos Topográficos",
+      "tipo": "projeto_pedagogico",
+      "url": "https://www.unochapeco.edu.br/static/data/portal/sites/ppc/18.pdf#page=11"
+    }
+  },
+  "16594": {
+    "codigo_ies": 746,
+    "sigla": "URCA",
+    "nome_ies": "Universidade Regional Do Cariri",
+    "codigo_curso": 16594,
+    "nome_curso": "Geografia",
+    "disciplina_verificada": {
+      "disciplina": "Educação Cartográfica",
+      "tipo": "publicacao_institucional",
+      "url": "https://www.urca.br/portal2/wp-content/uploads/2023/07/semeia-2022-anais-corrigido.pdf#page=60",
+      "observacao": "Disciplina optativa documentada em 2021.2."
+    }
+  },
+  "101452": {
+    "codigo_ies": 587,
+    "sigla": "UFRPE",
+    "nome_ies": "Universidade Federal Rural De Pernambuco",
+    "codigo_curso": 101452,
+    "nome_curso": "Agronomia",
+    "disciplina_verificada": {
+      "disciplina": "Cartografia e Geoprocessamento",
+      "tipo": "horario_oficial",
+      "url": "https://uast.ufrpe.br/sites/ww5.uast.ufrpe.br/files/paginas/Bacharelado%20em%20Agronomia%202024-1.pdf#page=4"
+    }
+  },
+  "107892": {
+    "codigo_ies": 18759,
+    "sigla": "UFCA",
+    "nome_ies": "Universidade Federal Do Cariri",
+    "codigo_curso": 107892,
+    "nome_curso": "Agronomia",
+    "disciplina_verificada": {
+      "disciplina": "Topografia e Geoprocessamento",
+      "tipo": "ementa",
+      "url": "https://documentos.ufca.edu.br/wp-folder/wp-content/uploads/2025/06/AGR0103-TOPOGRAFIA-E-GEOPROCESSAMENTO.pdf"
+    }
+  }
+}
