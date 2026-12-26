@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "fonte": "Censo da Educação Superior / INEP 2025 (fixture sintética)",
+    "criterio": "Fixture sintética de testes de regressão"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-38.54, -3.73]
+      },
+      "properties": {
+        "codigo_ibge": "2304400",
+        "cd_mun": "2304400",
+        "nome_municipio": "Fortaleza",
+        "uf": "CE",
+        "total_ies": 2,
+        "total_cursos_relacionados": 3,
+        "total_matriculas_relacionadas": 150,
+        "matriculas_completas": false,
+        "ies_detalhes": "[{\"codigo_ies\":101,\"nome_ies\":\"Universidade Federal Exemplo\",\"sigla\":\"UFEX\",\"rede_ensino\":\"Pública Federal\",\"site\":\"ufex.edu.br\",\"cursos\":[{\"codigo_curso\":1001,\"nome_curso\":\"Geografia\",\"modalidade\":\"Presencial\",\"codigo_situacao_inep\":1,\"criterio_inclusao\":\"disciplina_documentada\",\"disciplina_verificada\":{\"disciplina\":\"Geoprocessamento com QGIS\",\"url\":\"https://ufex.edu.br/ementa\"},\"matriculas\":120,\"matriculas_completas\":true},{\"codigo_curso\":1002,\"nome_curso\":\"Engenharia Cartográfica\",\"modalidade\":\"EaD\",\"codigo_situacao_inep\":3,\"criterio_inclusao\":\"triagem_nome\",\"disciplina_verificada\":null,\"matriculas\":30,\"matriculas_completas\":true}]},{\"codigo_ies\":102,\"nome_ies\":\"Universidade Estadual Exemplo\",\"sigla\":\"UEEX\",\"rede_ensino\":\"Pública Estadual\",\"site\":\"https://ueex.edu.br\",\"cursos\":[{\"codigo_curso\":1003,\"nome_curso\":\"Geoprocessamento\",\"modalidade\":\"Semipresencial\",\"codigo_situacao_inep\":1,\"criterio_inclusao\":\"triagem_nome\",\"disciplina_verificada\":null,\"matriculas\":null,\"matriculas_completas\":false}]}]"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-43.9378, -19.9208]
+      },
+      "properties": {
+        "codigo_ibge": "3106200",
+        "cd_mun": "3106200",
+        "nome_municipio": "Belo Horizonte",
+        "uf": "MG",
+        "total_ies": 1,
+        "total_cursos_relacionados": 2,
+        "total_matriculas_relacionadas": 0,
+        "matriculas_completas": true,
+        "ies_detalhes": [
+          {
+            "codigo_ies": 201,
+            "nome_ies": "=SUM(A1:A2) Faculdade Privada Teste",
+            "sigla": "+FPT",
+            "rede_ensino": "Privada com fins lucrativos",
+            "site": "https://fpt.edu.br",
+            "email": "contato@fpt.edu.br",
+            "cursos": [
+              {
+                "codigo_curso": 2001,
+                "nome_curso": "Sistemas de Informação Geográfica",
+                "modalidade": "Presencial",
+                "codigo_situacao_inep": 1,
+                "criterio_inclusao": "triagem_nome",
+                "disciplina_verificada": null,
+                "matriculas": 0,
+                "matriculas_completas": true
+              },
+              {
+                "codigo_curso": 2002,
+                "nome_curso": "Agrimensura",
+                "modalidade": "EaD",
+                "codigo_situacao_inep": 1,
+                "criterio_inclusao": "triagem_nome",
+                "disciplina_verificada": null,
+                "matriculas": null,
+                "matriculas_completas": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-39.48, -7.28]
+      },
+      "properties": {
+        "codigo_ibge": "230420",
+        "nome_municipio": "Código Inválido 6 Dígitos",
+        "uf": "CE",
+        "total_ies": 1,
+        "ies_detalhes": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "total_respostas": 700,
+    "total_municipios": 230,
+    "total_ufs": 27,
+    "por_uf": {
+      "CE": 120,
+      "SP": 210,
+      "MG": 95
+    },
+    "sistema_operacional": {
+      "Windows": 620,
+      "Linux": 110,
+      "macOS": 25
+    },
+    "areas_tematicas": {
+      "Acadêmico": 280,
+      "Meio Ambiente": 210,
+      "Cartografia": 140
+    },
+    "atualizado_em": "2026-12-25T18:00:00.000Z"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-38.5267, -3.7319]
+      },
+      "properties": {
+        "cd_mun": "2304400",
+        "nm_mun": "Fortaleza",
+        "uf": "CE",
+        "total_usuarios": 70,
+        "top_areas": "Acadêmico (30); Meio Ambiente (20); Cartografia (10)",
+        "top_setor": "Universidade (Estudante ou Docente) (28); Órgão Público (Governo) (15)",
+        "top_so": "Windows (62); Linux (14); macOS (3)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-46.6333, -23.5505]
+      },
+      "properties": {
+        "cd_mun": "3550308",
+        "nm_mun": "São Paulo",
+        "uf": "SP",
+        "total_usuarios": 85,
+        "top_areas": "Meio Ambiente (40); Cartografia (25)",
+        "top_setor": "Empresa (Privada/Consultoria) (50)",
+        "top_so": "Windows (75); Linux (18)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-39.4094, -7.2341]
+      },
+      "properties": {
+        "cd_mun": "2304202",
+        "nm_mun": "Crato",
+        "uf": "CE",
+        "total_usuarios": 1,
+        "top_areas": "Acadêmico (1)",
+        "top_setor": "Universidade (Estudante ou Docente) (1)",
+        "top_so": "Linux (1)"
+      }
+    }
+  ]
+}
