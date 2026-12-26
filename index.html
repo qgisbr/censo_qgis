@@ -937,7 +937,7 @@
     Modo Escuro (Esri Dark)
   </label>
   <h3 class="section-title">Camada Complementar · Ensino Superior (IES 2025)</h3>
-  <label class="layer-item"><input type="checkbox" name="tema" value="ies" id="chk-ies" aria-controls="ies-controles-avancados" disabled /> Mostrar instituições</label>
+  <label class="layer-item"><input type="checkbox" name="tema" value="ies" id="chk-ies" aria-controls="ies-controles-avancados" /> Mostrar instituições</label>
   <div id="ies-controles-avancados" hidden>
     <label class="legend-camada" for="ies-modo">Cor dos círculos
       <select id="ies-modo" disabled>
@@ -981,7 +981,7 @@
     </details>
     <fieldset id="ies-categorias" aria-label="Redes de ensino" disabled></fieldset>
   </div>
-  <p id="ies-carregamento" class="legend-note" role="status">Carregando instituições…</p>
+  <p id="ies-carregamento" class="legend-note" role="status">Carregada sob demanda ao ativar.</p>
 </div>
 
 <section id="map-legend" class="map-legend" aria-labelledby="legend-title" hidden>
@@ -2894,7 +2894,10 @@
     }
     if (mapaPronto) {
       esconderTooltipMapa();
-      if (visivel && tema === 'ies') atualizarEstiloIES();
+      if (visivel && tema === 'ies') {
+        atualizarEstiloIES();
+        carregarBaseIES();
+      }
     }
     atualizarVisibilidadeTemas();
   }

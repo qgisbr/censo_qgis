@@ -472,6 +472,8 @@ export function createPanelContext({
     linhasRelatorioIES,
     exportarRelatorioIES,
     iniciarIES,
+    carregarBaseIES,
+    alternarTema,
     getMunicipiosIES: () => municipiosIES,
     setMunicipiosIES: v => { municipiosIES = v; },
     getEstadoIES: () => estadoIES,

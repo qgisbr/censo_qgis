@@ -12,7 +12,8 @@ const ESCALAS_IES = {
 };
 const FONTE_IES_PADRAO = 'Censo da Educação Superior / INEP 2025';
 let fonteIES = FONTE_IES_PADRAO;
-let estadoIES = 'carregando';
+let estadoIES = 'ocioso';
+let promessaIES = null;
 let municipiosIES = new Map();
 let iesVisiveis = new Map();
 let respostasPorMunicipio = new Map();
@@ -530,10 +531,84 @@ function exportarRelatorioIES() {
   dispararDownload('\uFEFF' + csv, 'relatorio_ies_censo.csv', 'text/csv;charset=utf-8');
 }
 
-async function iniciarIES() {
+async function carregarBaseIES() {
+  if (estadoIES === 'pronto') return true;
+  if (promessaIES) return promessaIES;
+
+  const dialogo = controleIES('relatorio-ies');
+  const categorias = controleIES('ies-categorias');
+  const status = controleIES('ies-carregamento');
+  estadoIES = 'carregando';
+  status.hidden = false;
+  status.textContent = 'Carregando instituições…';
+  if (dialogo.open) renderizarRelatorioIES();
+
+  promessaIES = (async () => {
+    try {
+      const resposta = await fetch('./ies_qgis_por_cidade_todas_redes_2025.geojson');
+      if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+      const base = await resposta.json();
+      if (base?.type !== 'FeatureCollection' || !Array.isArray(base.features)) throw new Error('GeoJSON de IES inválido');
+      fonteIES = base.metadata?.fonte || base.metadata?.fontes?.[0] || FONTE_IES_PADRAO;
+      const cidades = base.features.map(normalizarFeatureIES).filter(cidade => cidade && cidade.total_ies > 0)
+        .sort((a, b) => a.nm_mun.localeCompare(b.nm_mun, 'pt-BR') || a.uf.localeCompare(b.uf));
+      if (!cidades.length) throw new Error('Nenhum município válido na base de IES');
+      municipiosIES = new Map(cidades.map(cidade => [cidade.cd_mun, cidade]));
+
+      const selectUf = controleIES('ies-rel-uf');
+      if (selectUf.options.length <= 1) {
+        for (const uf of [...new Set(cidades.map(cidade => cidade.uf))].sort()) {
+          selectUf.add(new Option(uf, uf));
+        }
+      }
+      if (!categorias.childElementCount) {
+        const presentes = new Set(cidades.flatMap(redesPresentesIES));
+        const selectCategoria = controleIES('ies-rel-categoria');
+        for (const [rede, { nome }] of Object.entries(REDES_IES)) {
+          if (rede === 'outras' && !presentes.has(rede)) continue;
+          const label = elementoIES('label', null, 'layer-item');
+          const input = elementoIES('input');
+          input.type = 'checkbox';
+          input.id = 'ies-categoria-' + rede;
+          input.value = rede;
+          input.checked = true;
+          label.append(input, nome);
+          categorias.append(label);
+          if (selectCategoria.options.length <= Object.keys(REDES_IES).length) {
+            selectCategoria.add(new Option(nome, rede));
+          }
+        }
+      }
+      estadoIES = 'pronto';
+      cruzarDadosIES();
+      categorias.disabled = false;
+      controleIES('ies-filtros-cursos').disabled = false;
+      controleIES('chk-ies').disabled = false;
+      controleIES('ies-modo').disabled = false;
+      controleIES('ies-atalhos').disabled = false;
+      controleIES('ies-criterio').textContent = base.metadata?.criterio || '';
+      status.hidden = true;
+      atualizarEstiloIES();
+      return true;
+    } catch (erro) {
+      estadoIES = 'erro';
+      promessaIES = null;
+      status.hidden = false;
+      status.textContent = 'Falha ao carregar a base de IES. Tente novamente.';
+      if (dialogo.open) renderizarRelatorioIES();
+      console.error('Camada de Ensino Superior:', erro);
+      return false;
+    }
+  })();
+
+  return promessaIES;
+}
+
+function iniciarIES() {
   const dialogo = controleIES('relatorio-ies');
   const categorias = controleIES('ies-categorias');
   controleIES('abrir-relatorio-ies').addEventListener('click', () => {
+    carregarBaseIES();
     renderizarRelatorioIES();
     dialogo.showModal();
   });
@@ -585,46 +660,8 @@ async function iniciarIES() {
   });
   atualizarEstiloIES();
 
+  controleIES('chk-ies').disabled = false;
   const status = controleIES('ies-carregamento');
-  try {
-    const resposta = await fetch('./ies_qgis_por_cidade_todas_redes_2025.geojson');
-    if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
-    const base = await resposta.json();
-    if (base?.type !== 'FeatureCollection' || !Array.isArray(base.features)) throw new Error('GeoJSON de IES inválido');
-    fonteIES = base.metadata?.fonte || base.metadata?.fontes?.[0] || FONTE_IES_PADRAO;
-    const cidades = base.features.map(normalizarFeatureIES).filter(cidade => cidade && cidade.total_ies > 0)
-      .sort((a, b) => a.nm_mun.localeCompare(b.nm_mun, 'pt-BR') || a.uf.localeCompare(b.uf));
-    if (!cidades.length) throw new Error('Nenhum município válido na base de IES');
-    municipiosIES = new Map(cidades.map(cidade => [cidade.cd_mun, cidade]));
-    for (const uf of [...new Set(cidades.map(cidade => cidade.uf))].sort()) {
-      controleIES('ies-rel-uf').add(new Option(uf, uf));
-    }
-    const presentes = new Set(cidades.flatMap(redesPresentesIES));
-    for (const [rede, { nome }] of Object.entries(REDES_IES)) {
-      if (rede === 'outras' && !presentes.has(rede)) continue;
-      const label = elementoIES('label', null, 'layer-item');
-      const input = elementoIES('input');
-      input.type = 'checkbox';
-      input.id = 'ies-categoria-' + rede;
-      input.value = rede;
-      input.checked = true;
-      label.append(input, nome);
-      categorias.append(label);
-      controleIES('ies-rel-categoria').add(new Option(nome, rede));
-    }
-    estadoIES = 'pronto';
-    cruzarDadosIES();
-    categorias.disabled = false;
-    controleIES('ies-filtros-cursos').disabled = false;
-    controleIES('chk-ies').disabled = false;
-    controleIES('ies-modo').disabled = false;
-    controleIES('ies-atalhos').disabled = false;
-    controleIES('ies-criterio').textContent = base.metadata?.criterio || '';
-    status.hidden = true;
-  } catch (erro) {
-    estadoIES = 'erro';
-    status.textContent = 'Falha ao carregar a base de IES.';
-    if (dialogo.open) renderizarRelatorioIES();
-    console.error('Camada de Ensino Superior:', erro);
-  }
+  status.hidden = false;
+  status.textContent = 'Carregada sob demanda ao ativar.';
 }

@@ -151,3 +151,49 @@ test('Cruzamento IES × Censo e exportação CSV com proteção contra fórmulas
   assert.ok(linhaBH.includes('"\'+FPT · https://fpt.edu.br/ · contato@fpt.edu.br"'),
     `esperava proteção anti-fórmula na linha: ${linhaBH}`);
 });
+
+test('Carregamento sob demanda da camada IES (7.10): 0 fetch no início, 1 fetch ao ativar e retry após erro', async () => {
+  let fetchCount = 0;
+  let falhar = true;
+  const ctx = createPanelContext({
+    fetchImpl: async url => {
+      if (String(url).includes('ies_qgis_por_cidade_todas_redes_2025.geojson')) {
+        fetchCount++;
+        if (falhar) return { ok: false, status: 500, json: async () => ({}) };
+        return { ok: true, status: 200, json: async () => clone(IES_FIXTURE) };
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    }
+  });
+
+  const { api } = ctx;
+  api.setMapaPronto(true);
+  api.iniciarIES();
+
+  // Inicialização não deve baixar os 46 MB
+  assert.equal(fetchCount, 0, 'iniciarIES() não deve disparar fetch da base IES');
+  assert.equal(api.getEstadoIES(), 'ocioso');
+  assert.equal(ctx.document.getElementById('chk-ies').disabled, false);
+
+  // Primeira tentativa falha → estado erro, permite nova tentativa
+  const ok1 = await api.carregarBaseIES();
+  assert.equal(ok1, false);
+  assert.equal(fetchCount, 1);
+  assert.equal(api.getEstadoIES(), 'erro');
+
+  // Segunda tentativa (com chamadas concorrentes) → apenas 1 fetch adicional e sucesso
+  falhar = false;
+  const [ok2, ok3] = await Promise.all([api.carregarBaseIES(), api.carregarBaseIES()]);
+  assert.equal(ok2, true);
+  assert.equal(ok3, true);
+  assert.equal(fetchCount, 2, 'chamadas concorrentes devem compartilhar a mesma promessa');
+  assert.equal(api.getEstadoIES(), 'pronto');
+  assert.equal(api.getMunicipiosIES().size, 2);
+  assert.equal(ctx.document.getElementById('ies-carregamento').hidden, true);
+
+  // Ativar novamente não deve refazer fetch
+  api.alternarTema('ies', true);
+  await api.carregarBaseIES();
+  assert.equal(fetchCount, 2, 'base já carregada não deve disparar novo fetch');
+});
+
