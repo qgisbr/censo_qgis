@@ -15,6 +15,8 @@ sys.path.insert(0, str(ROOT / "scripts" / "inep"))
 import analise  # noqa: E402
 import gerar_ies_qgis_brasil as inep  # noqa: E402
 import gerar_ies_todas_redes as inep_todas  # noqa: E402
+import priorizar_divulgacao  # noqa: E402
+import validar_evidencias  # noqa: E402
 
 
 def _planilha_sintetica(linhas):
@@ -197,6 +199,59 @@ class InepScriptsTest(unittest.TestCase):
         self.assertIsNone(fpt["matriculas"])
         self.assertEqual(fpt["cursos"][0]["criterio_inclusao"], "disciplina_documentada")
         self.assertEqual(fpt["cursos"][0]["codigo_situacao_inep"], 3)
+
+    def test_validacao_evidencias_qgis_e_bloqueio_dados_pessoais(self):
+        import json
+
+        caminho = ROOT / "scripts" / "inep" / "dados" / "evidencias_qgis.json"
+        dados = json.loads(caminho.read_text(encoding="utf-8"))
+        self.assertEqual(validar_evidencias.validar_base(dados), [])
+
+        # Verifica separação entre comprovado e relato comunitário
+        status_set = {r["status_evidencia"] for r in dados["registros"]}
+        self.assertEqual(status_set, {"comprovado_documentalmente", "relato_comunitario_em_verificacao"})
+
+        # Deve bloquear e-mail pessoal e comprovação sem URL
+        invalido = {
+            "registros": [{
+                **dados["registros"][0],
+                "id": "teste-invalido",
+                "fonte_institucional": {"tipo": "ementa", "url": None, "observacao": "contato@pessoal.com"},
+            }]
+        }
+        erros = validar_evidencias.validar_base(invalido)
+        self.assertTrue(any("url" in e.lower() for e in erros))
+        self.assertTrue(any("e-mail" in e.lower() for e in erros))
+
+    def test_priorizar_divulgacao_ranking_links_e_csv_seguro(self):
+        import json
+        import tempfile
+
+        ies_geo = json.loads((ROOT / "tests" / "fixtures" / "ies_sample.geojson").read_text(encoding="utf-8"))
+        # Fortaleza tem 70 respostas; BH tem 0 respostas e oferta presencial + sigla '+FPT'
+        respostas = {"2304400": 70}
+        linhas = priorizar_divulgacao.calcular_priorizacao(
+            ies_geo, respostas, max_respostas=None, situacao=1
+        )
+        self.assertEqual(len(linhas), 2)
+        # BH (sem resposta + presencial) deve ficar em #1, Fortaleza (#2)
+        self.assertEqual(linhas[0]["cd_mun"], "3106200")
+        self.assertEqual(linhas[0]["prioridade_rank"], 1)
+        self.assertEqual(
+            linhas[0]["link_convite_mapa"],
+            "https://qgisbr.github.io/censo_qgis/index.html?mun=3106200",
+        )
+        # Apenas URLs institucionais públicas (zero e-mail no campo sites_institucionais)
+        self.assertNotIn("@", linhas[0]["sites_institucionais"])
+        self.assertIn("https://fpt.edu.br", linhas[0]["sites_institucionais"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            destino = Path(tmp) / "priorizacao.csv"
+            priorizar_divulgacao.exportar_csv(linhas, destino)
+            raw = destino.read_text(encoding="utf-8")
+            self.assertTrue(raw.startswith("\ufeff"), "CSV deve ter UTF-8 BOM")
+            # Sigla '+FPT' no início de sites_institucionais deve ser protegida contra fórmula
+            self.assertIn("\"'"+ "+FPT (https://fpt.edu.br)\"", raw)
 
 
 if __name__ == "__main__":

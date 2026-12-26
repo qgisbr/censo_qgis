@@ -11,10 +11,25 @@ scripts/inep/.venv/bin/python -m pip install -r scripts/inep/requirements.txt
 
 ## Dados curados versionados (`dados/`)
 
-- [`dados/disciplinas_documentadas.json`](dados/disciplinas_documentadas.json): cursos com comprovação documental de disciplina relacionada a geotecnologias/QGIS.
+- [`dados/disciplinas_documentadas.json`](dados/disciplinas_documentadas.json): cursos com comprovação documental de disciplina relacionada a geotecnologias/QGIS utilizados pelo gerador INEP.
 - [`dados/sites_institucionais.json`](dados/sites_institucionais.json): portais institucionais públicos das IES mapeadas.
+- [`dados/evidencias_qgis.json`](dados/evidencias_qgis.json): registro expandido de evidências de uso do QGIS (separando `comprovado_documentalmente` e `relato_comunitario_em_verificacao`), conforme a metodologia em [`EVIDENCIAS_QGIS.md`](EVIDENCIAS_QGIS.md).
 
 ## Scripts disponíveis
+
+### 0. Validação de evidências e priorização de divulgação territorial
+
+Validar a base de evidências (esquema, códigos IBGE e proteção LGPD):
+
+```bash
+python3 scripts/inep/validar_evidencias.py
+```
+
+Gerar recorte priorizado e exportável (CSV com links diretos de convite `?mun=` e sites institucionais públicos) cruzando IES 2025 com a API ao vivo do Censo:
+
+```bash
+python3 scripts/inep/priorizar_divulgacao.py --api-censo --modalidade Presencial --max-respostas 2
+```
 
 ### 1. Gerador reproduzível de todas as redes (`gerar_ies_todas_redes.py`)
 
