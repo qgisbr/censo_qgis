@@ -1,4 +1,4 @@
-"""Diagramação em seis páginas do relatório diário do Censo QGIS Brasil."""
+"""Diagramação em seis páginas do relatório diário do Censo QGIS Brasil (pt-BR e en)."""
 
 import re
 from html import escape
@@ -17,12 +17,34 @@ from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph, Table, TableStyle
 
 from analise import TEMPOS, UFS, VINCULOS, ranking
+from i18n import (
+    AREAS_EN,
+    REGIOES_EN,
+    SENTIMENTOS_EN,
+    SISTEMAS_EN,
+    TEMPOS_EN,
+    VINCULOS_EN,
+    fmt_data_curta,
+    fmt_data_extenso,
+    fmt_data_hora,
+    fmt_decimal,
+    fmt_dia_mes,
+    fmt_int,
+    fmt_pct,
+    fmt_variacao,
+    normalizar_idioma,
+    traduzir_categoria,
+)
 
 green, dark, gray = '#A7BF38', '#1D302A', '#F3F6EF'
 muted, tint, forest = '#465B51', '#EDF3D9', '#284E35'
 border, orange = '#D3DDD0', '#E8A650'
 swatches = ['#628641', '#ABBF3C', '#244C39', '#C3863B', '#567A81', '#736489', '#A5AA9D']
 institution = 'Comunidade QGIS Brasil em cooperação com OSGeo'
+INSTITUTION_BY_LANG = {
+    'pt-BR': institution,
+    'en': 'QGIS Brazil Community in cooperation with OSGeo',
+}
 ct = colors.HexColor
 w, h = A4
 left = 43
@@ -45,19 +67,19 @@ def carregar_fontes(pasta):
 
 
 def decimal(value, places=1):
-    return f'{value:,.{places}f}'.translate(str.maketrans({',': '.', '.': ','}))
+    return fmt_decimal(value, places, 'pt-BR')
 
 
 def br(value):
-    return decimal(value, 0)
+    return fmt_int(value, 'pt-BR')
 
 
 def pct(n, total):
-    return f'{decimal(100 * n / total)}%' if total else '—'
+    return fmt_pct(n, total, 'pt-BR')
 
 
 def variacao(value):
-    return f'{decimal(value)}%' if value is not None else 'sem base comparável'
+    return fmt_variacao(value, 'pt-BR')
 
 
 def markup(texto):
@@ -73,6 +95,45 @@ def par(texto, size=10, lead=14, kind='Lato', color=dark, align=0):
 
 
 class Relatorio:
+    total_pages = 6
+
+    def __init__(self, arquivo, dados, edicao, emissao, assets, editorial, idioma='pt-BR'):
+        self.idioma = normalizar_idioma(idioma)
+        self.en = self.idioma == 'en'
+        self.cv = canvas.Canvas(str(arquivo), pagesize=A4, pageCompression=1, lang=self.idioma)
+        self.dados = dados
+        self.edicao = edicao
+        self.emissao = emissao
+        self.data = fmt_data_curta(emissao, self.idioma)
+        self.assets = assets
+        self.logo = assets / LOGO
+        self.editorial = editorial
+        self.page = 0
+        self.y = h - 68
+        self.cv.setTitle(
+            'QGIS Brazil Census — Daily Tracking Report' if self.en
+            else 'Censo QGIS Brasil — Relatório Diário de Acompanhamento'
+        )
+        self.cv.setAuthor(INSTITUTION_BY_LANG[self.idioma])
+        self.cv.setSubject(
+            f'Edition #{edicao} — {self.data}' if self.en else f'Edição nº {edicao} — {self.data}'
+        )
+
+    def n(self, valor):
+        return fmt_int(valor, self.idioma)
+
+    def dec(self, valor, casas=1):
+        return fmt_decimal(valor, casas, self.idioma)
+
+    def pc(self, num, total):
+        return fmt_pct(num, total, self.idioma)
+
+    def var(self, valor):
+        return fmt_variacao(valor, self.idioma)
+
+    def t(self, pt, en):
+        return en if self.en else pt
+
     def ink(self, hexcode):
         self.cv.setFillColor(ct(hexcode))
 
@@ -155,17 +216,19 @@ class Relatorio:
         table.drawOn(self.cv, left, self.y - table_height)
         self.y -= table_height + 9
 
-    def blockbars(self, caption, members, *, unidade='Respostas', cor_barra='#628641'):
+    def blockbars(self, caption, members, *, unidade=None, cor_barra='#628641'):
+        if unidade is None:
+            unidade = self.t('Respostas', 'Responses')
         if not members:
-            self.para('Nenhuma UF informada no recorte.', 'note')
+            self.para(self.t('Nenhuma UF informada no recorte.', 'No federative unit reported in this slice.'), 'note')
             return
         peak = max(1, max((v for _, v in members)))
-        label_width = width * 0.53 if caption != 'UF' else 66
+        label_width = width * 0.53 if caption not in ('UF', 'State (UF)') else 66
         bar_width = width - label_width - 80
         self.ink(forest)
         self.cv.roundRect(left, self.y - 20, width, 20, 3, fill=1, stroke=0)
         self.txt(left + 9, self.y - 13, caption, 9, '#FFFFFF', 'Lato-Bold')
-        self.txt(left + label_width, self.y - 13, 'Barras', 9, '#FFFFFF', 'Lato-Bold')
+        self.txt(left + label_width, self.y - 13, self.t('Barras', 'Distribution'), 9, '#FFFFFF', 'Lato-Bold')
         self.right(left + width - 9, self.y - 13, unidade, 9, '#FFFFFF', 'Lato-Bold')
         self.y -= 20
         for idx, (label, value) in enumerate(members):
@@ -177,7 +240,7 @@ class Relatorio:
             if value:
                 self.ink(cor_barra)
                 self.cv.roundRect(left + label_width, self.y - 11, bar_width * value / peak, 5, 2.5, fill=1, stroke=0)
-            self.right(left + width - 9, self.y - 11.5, br(value), 9, forest, 'Lato-Bold')
+            self.right(left + width - 9, self.y - 11.5, self.n(value), 9, forest, 'Lato-Bold')
             self.y -= 17
         self.y -= 10
 
@@ -192,9 +255,9 @@ class Relatorio:
             if value:
                 self.ink('#628641')
                 self.cv.roundRect(left + label_w, cy - 3, max(1.5, available * value / ceiling), 7, 2, fill=1, stroke=0)
-            s = variacao(value) if value is not None else '—'
+            s = self.var(value) if value is not None else '—'
             if counts is not None:
-                s += f' · {br(counts[label])}'
+                s += f' · {self.n(counts[label])}'
             self.right(left + width, cy - 2, s, 9, dark, 'Lato-Bold')
             self.y -= 15
         self.y -= 6
@@ -236,8 +299,11 @@ class Relatorio:
             self.stroke(border)
             self.cv.setLineWidth(0.45)
             self.cv.line(ox, py, rightx, py)
-            self.right(ox - 8, py - 3, br(val), 8, muted)
-        for seq, color, name, xoff in [(series, forest, 'Respostas do dia', 0), (accum, '#426478', 'Acumulado', 118)]:
+            self.right(ox - 8, py - 3, self.n(val), 8, muted)
+        for seq, color, name, xoff in [
+            (series, forest, self.t('Respostas do dia', 'Daily responses'), 0),
+            (accum, '#426478', self.t('Acumulado', 'Cumulative'), 118),
+        ]:
             draw = [(first + i * step, bottom + chart_height * v / top) for i, v in enumerate(seq)]
             self.stroke(color)
             self.cv.setLineWidth(2.0)
@@ -252,13 +318,19 @@ class Relatorio:
         for i, d in enumerate(dates):
             self.cv.setFont('Lato', 8.1)
             self.ink(muted)
-            self.cv.drawCentredString(first + i * step, bottom - 13, d.strftime('%d/%m'))
+            self.cv.drawCentredString(first + i * step, bottom - 13, fmt_dia_mes(d, self.idioma))
         self.y = bottom - 32
 
     def wordcloud(self):
         words = self.dados.palavras
         if not words:
-            self.para('Sem termos com três ou mais ocorrências no recorte.', 'note')
+            self.para(
+                self.t(
+                    'Sem termos com três ou mais ocorrências no recorte.',
+                    'No terms with three or more occurrences in this slice.',
+                ),
+                'note',
+            )
             return
         maior = words[0][1]
         terms = []
@@ -266,7 +338,7 @@ class Relatorio:
             size = round(9 + 9 * count / maior, 1)
             color = forest if count >= 7 else dark
             term = f'<b>{escape(word)}</b>' if count >= 7 else escape(word)
-            terms.append(f'<font size="{size}" color="{color}">{term} <font size="8">({br(count)})</font></font>')
+            terms.append(f'<font size="{size}" color="{color}">{term} <font size="8">({self.n(count)})</font></font>')
         p = Paragraph(' &nbsp;·&nbsp; '.join(terms), style(9, 20))
         _, th = p.wrap(width - 20, 500)
         self.ink(gray)
@@ -295,8 +367,12 @@ class Relatorio:
         self.stroke(border)
         self.cv.setLineWidth(0.6)
         self.cv.line(left, 43, w - left, 43)
-        self.txt(left, 27, institution, 8.5, muted)
-        self.right(w - left, 27, f'Página {self.page} de {self.total_pages}', 8.5, muted)
+        self.txt(left, 27, INSTITUTION_BY_LANG[self.idioma], 8.5, muted)
+        self.right(
+            w - left, 27,
+            self.t(f'Página {self.page} de {self.total_pages}', f'Page {self.page} of {self.total_pages}'),
+            8.5, muted,
+        )
 
     def start_page(self, label):
         self.page += 1
@@ -317,15 +393,23 @@ class Relatorio:
 
     def header(self):
         self.cv.drawImage(str(self.logo), left, h - 43, 21, 21, mask='auto')
-        self.txt(left + 29, h - 36, 'QGIS Brasil', 12, dark, 'Display')
-        self.right(w - left, h - 35, f'Edição nº {self.edicao}  /  {self.data}', 9, muted, 'Lato-Bold')
+        self.txt(left + 29, h - 36, self.t('QGIS Brasil', 'QGIS Brazil'), 12, dark, 'Display')
+        self.right(
+            w - left, h - 35,
+            self.t(f'Edição nº {self.edicao}  /  {self.data}', f'Edition #{self.edicao}  /  {self.data}'),
+            9, muted, 'Lato-Bold',
+        )
 
     def finish_page(self):
         if self.y < 52:
             raise ValueError(f'O conteúdo ultrapassou a área útil da página {self.page}.')
 
     def indicators(self, bottom, cover=False):
-        values = [(br(self.dados.total), 'Total de respostas'), (br(self.dados.municipios), 'Municípios alcançados'), (f'{len(self.dados.ufs)}/{len(UFS)}', 'Estados (UFs)')]
+        values = [
+            (self.n(self.dados.total), self.t('Total de respostas', 'Total responses')),
+            (self.n(self.dados.municipios), self.t('Municípios alcançados', 'Municipalities reached')),
+            (f'{len(self.dados.ufs)}/{len(UFS)}', self.t('UFs representadas', 'Federative Units (UFs)')),
+        ]
         gap = 10
         card_width = (width - 2 * gap) / 3
         card_h = 90 if cover else 70
@@ -338,23 +422,6 @@ class Relatorio:
             self.txt(x + 13, bottom + (33 if cover else 25), number, 32 if cover else 26, '#FFFFFF' if cover and idx == 0 else forest, 'Display')
             self.txt(x + 14, bottom + (16 if cover else 11), label, 10, '#FFFFFF' if cover and idx == 0 else dark, 'Lato-Bold')
 
-    total_pages = 6
-
-    def __init__(self, arquivo, dados, edicao, emissao, assets, editorial):
-        self.cv = canvas.Canvas(str(arquivo), pagesize=A4, pageCompression=1, lang='pt-BR')
-        self.dados = dados
-        self.edicao = edicao
-        self.emissao = emissao
-        self.data = emissao.strftime('%d/%m/%Y')
-        self.assets = assets
-        self.logo = assets / LOGO
-        self.editorial = editorial
-        self.page = 0
-        self.y = h - 68
-        self.cv.setTitle('Censo QGIS Brasil — Relatório Diário de Acompanhamento')
-        self.cv.setAuthor(institution)
-        self.cv.setSubject(f'Edição nº {edicao} — {self.data}')
-
     def gerar(self):
         self.capa()
         for secao in (
@@ -365,7 +432,7 @@ class Relatorio:
         self.cv.save()
 
     def capa(self):
-        self.start_page('Capa')
+        self.start_page(self.t('Capa', 'Cover'))
         self.ink('#F1F5E9')
         self.cv.rect(0, 0, w, h, fill=1, stroke=0)
         self.ink(forest)
@@ -373,228 +440,423 @@ class Relatorio:
         self.ink('#FFFFFF')
         self.cv.roundRect(left, 710, 69, 69, 9, fill=1, stroke=0)
         self.cv.drawImage(str(self.logo), left + 9, 719, 51, 49.6, mask='auto')
-        self.txt(left + 81, 747, 'QGIS Brasil', 17, dark, 'Display')
-        self.txt(left + 81, 729, 'Em cooperação com OSGeo', 10.5, muted)
-        self.right(w - left, 748, f'EDIÇÃO Nº {self.edicao}', 10.5, forest, 'Lato-Bold')
-        meses = ('janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro').split()
-        self.right(w - left, 730, f'{self.emissao.day} de {meses[self.emissao.month - 1]} de {self.emissao.year}', 10.5, muted)
+        self.txt(left + 81, 747, self.t('QGIS Brasil', 'QGIS Brazil'), 17, dark, 'Display')
+        self.txt(left + 81, 729, self.t('Em cooperação com OSGeo', 'In cooperation with OSGeo'), 10.5, muted)
+        self.right(w - left, 748, self.t(f'EDIÇÃO Nº {self.edicao}', f'EDITION #{self.edicao}'), 10.5, forest, 'Lato-Bold')
+        self.right(w - left, 730, fmt_data_extenso(self.emissao, self.idioma), 10.5, muted)
         self.stroke(border)
         self.cv.setLineWidth(.7)
         self.cv.line(left, 687, w - left, 687)
-        self.txt(left, 650, 'Relatório diário de acompanhamento', 18, forest, 'Lato-Bold')
-        self.txt(left, 586, 'Censo da comunidade', 43, dark, 'Display')
-        self.txt(left, 526, 'QGIS Brasil', 55, forest, 'Display')
+        self.txt(left, 650, self.t('Relatório diário de acompanhamento', 'Daily tracking report'), 18, forest, 'Lato-Bold')
+        self.txt(left, 586, self.t('Censo da comunidade', 'Community Census'), 43, dark, 'Display')
+        self.txt(left, 526, self.t('QGIS Brasil', 'QGIS Brazil'), 55, forest, 'Display')
         self.ink(orange)
         self.cv.roundRect(left, 497, 52, 4, 2, fill=1, stroke=0)
         self.draw_art(ARTES[0], 0, 209, w, 252.5)
         self.indicators(91, cover=True)
-        self.txt(left, 59, f'Dados até {self.dados.fim:%d/%m/%Y às %Hh%M}, horário de Fortaleza', 9, muted)
+        self.txt(
+            left, 59,
+            self.t(
+                f'Dados até {fmt_data_hora(self.dados.fim, "pt-BR")}, horário de Fortaleza',
+                f'Data through {fmt_data_hora(self.dados.fim, "en")} (America/Fortaleza)',
+            ),
+            9, muted,
+        )
         self.footer()
 
     def metricas(self):
         d = self.dados
-        self.start_page('Métricas gerais e evolução temporal')
-        self.heading('1. Métricas gerais')
+        self.start_page(self.t('Métricas gerais e evolução temporal', 'General metrics and timeline'))
+        self.heading(self.t('1. Métricas gerais', '1. General metrics'))
         self.indicators(self.y - 70)
         self.y -= 82
-        self.box(f'**Novas respostas nas últimas 24h: {br(d.ritmo.atual)}** · Variação: {variacao(d.ritmo.percentual)}.')
+        self.box(
+            self.t(
+                f'**Novas respostas nas últimas 24h: {self.n(d.ritmo.atual)}** · Variação: {self.var(d.ritmo.percentual)}.',
+                f'**New responses in the last 24h: {self.n(d.ritmo.atual)}** · Change: {self.var(d.ritmo.percentual)}.',
+            )
+        )
         self.para(
-            f'Comparação com as 24h anteriores ({br(d.ritmo.anterior)} respostas), até o último envio '
-            f'em {d.fim:%d/%m/%Y às %Hh%M}. A coluna Submitted at foi convertida de UTC para America/Fortaleza.',
+            self.t(
+                f'Comparação com as 24h anteriores ({self.n(d.ritmo.anterior)} respostas), até o último envio '
+                f'em {fmt_data_hora(d.fim, "pt-BR")}. A coluna Submitted at foi convertida de UTC para America/Fortaleza.',
+                f'Comparison against the previous 24h window ({self.n(d.ritmo.anterior)} responses), up to the latest submission '
+                f'on {fmt_data_hora(d.fim, "en")}. Submitted at timestamps were converted from UTC to America/Fortaleza.',
+            ),
             'note',
         )
-        self.heading('2. Evolução temporal')
+        self.heading(self.t('2. Evolução temporal', '2. Timeline'))
         self.timeline()
+        parcial = self.t(' (parcial)', ' (partial)')
         self.table(
-            ['Data', 'Respostas do dia', 'Acumulado'],
-            [[f'{dia:%d/%m/%Y}' + (' (parcial)' if dia in (d.inicio, d.fim.date()) else ''),
-              br(total), br(acumulado)] for dia, total, acumulado in d.dias],
+            [self.t('Data', 'Date'), self.t('Respostas do dia', 'Daily responses'), self.t('Acumulado', 'Cumulative')],
+            [[fmt_data_curta(dia, self.idioma) + (parcial if dia in (d.inicio, d.fim.date()) else ''),
+              self.n(total), self.n(acumulado)] for dia, total, acumulado in d.dias],
             [1.5, 1, 1],
         )
         if d.media_diaria is None:
-            self.para('Ainda não há dias completos para estimar o ritmo diário.', 'note')
+            self.para(
+                self.t(
+                    'Ainda não há dias completos para estimar o ritmo diário.',
+                    'There are not enough full collection days yet to estimate the daily pace.',
+                ),
+                'note',
+            )
         else:
             self.para(
-                f'Média de {decimal(d.media_diaria)} respostas por dia nos {d.dias_completos} '
-                f'dias completos disponíveis (até sete). Projeção indicativa para sete dias: '
-                f'**{br(round(d.media_diaria * 7))} novas respostas**, se o ritmo se mantiver.',
+                self.t(
+                    f'Média de {self.dec(d.media_diaria)} respostas por dia nos {d.dias_completos} '
+                    f'dias completos disponíveis (até sete). Projeção indicativa para sete dias: '
+                    f'**{self.n(round(d.media_diaria * 7))} novas respostas**, se o ritmo se mantiver.',
+                    f'Average of {self.dec(d.media_diaria)} responses/day across {d.dias_completos} '
+                    f'complete days available (up to seven). Indicative 7-day projection: '
+                    f'**{self.n(round(d.media_diaria * 7))} new responses** if pace holds.',
+                ),
             )
-        self.heading('3. Regionalização')
-        self.heading('3.1 Top 5 estados', True)
-        self.blockbars('UF', ranking(d.ufs)[:5])
+        self.heading(self.t('3. Regionalização', '3. Regional distribution'))
+        self.heading(self.t('3.1 Top 5 UFs', '3.1 Top 5 Federative Units (UFs)'), True)
+        self.blockbars(self.t('UF', 'UF'), ranking(d.ufs)[:5])
 
     def perfil(self):
         d = self.dados
-        self.start_page('Regionalização e perfil do usuário')
-        self.heading('3.2 Distribuição por região', True)
+        self.start_page(self.t('Regionalização e perfil do usuário', 'Regional distribution and user profile'))
+        self.heading(self.t('3.2 Distribuição por região', '3.2 Distribution by region'), True)
         top = self.y
         self.table(
-            ['Região', 'Usuários', '%', 'Setor'],
-            [[nome, br(n), pct(n, d.total), decimal(n / d.total * 360) + '°'] for nome, n in d.regioes.items()],
+            [self.t('Região', 'Region'), self.t('Usuários', 'Users'), '%', self.t('Setor', 'Arc')],
+            [[traduzir_categoria(nome, REGIOES_EN, self.idioma), self.n(n), self.pc(n, d.total), self.dec(n / d.total * 360) + '°']
+             for nome, n in d.regioes.items()],
             [1.45, .75, .7, .7], wrapwidth=width - 150, legend=True,
         )
         self.sectors(d.regioes.values(), d.total, (top + self.y + 7) / 2)
         altas = [v for v in (d.destaque_uf, d.destaque_municipio) if v]
         if altas:
             destaques = ' · '.join(
-                f'{v.local} +{decimal(v.percentual)}% ({br(v.anterior)} → {br(v.atual)})' for v in altas
+                f'{v.local} +{self.dec(v.percentual)}% ({self.n(v.anterior)} → {self.n(v.atual)})' for v in altas
             )
-            self.box('**Destaque do dia** · ' + destaques)
+            self.box(self.t('**Destaque do dia** · ', '**Daily highlight** · ') + destaques)
         else:
-            self.box('**Destaque do dia** · Nenhuma alta identificada nas localidades com envios na janela anterior.')
-        self.para('O ranking compara as janelas de 24h e considera localidades com ao menos um envio na janela anterior.', 'note')
-        self.heading('4. Perfil do usuário')
-        self.heading('4.1 Top 5 áreas de atuação', True)
-        self.blockbars('Área temática declarada', d.areas)
-        self.heading('4.2 Vínculos institucionais', True)
+            self.box(
+                self.t(
+                    '**Destaque do dia** · Nenhuma alta identificada nas localidades com envios na janela anterior.',
+                    '**Daily highlight** · No surge identified among localities active in the prior window.',
+                )
+            )
+        self.para(
+            self.t(
+                'O ranking compara as janelas de 24h e considera localidades com ao menos um envio na janela anterior.',
+                'The ranking compares 24h windows for localities with at least one submission in the prior window.',
+            ),
+            'note',
+        )
+        self.heading(self.t('4. Perfil do usuário', '4. User profile'))
+        self.heading(self.t('4.1 Top 5 áreas de atuação', '4.1 Top 5 thematic areas'), True)
+        self.blockbars(
+            self.t('Área temática declarada', 'Declared thematic area'),
+            [(traduzir_categoria(nome, AREAS_EN, self.idioma), n) for nome, n in d.areas],
+        )
+        self.heading(self.t('4.2 Vínculos institucionais', '4.2 Institutional affiliations'), True)
         top = self.y
         self.table(
-            ['Vínculo', 'Usuários', '%'],
-            [[nome, br(d.vinculos[nome]), pct(d.vinculos[nome], d.total)] for nome in VINCULOS],
+            [self.t('Vínculo', 'Affiliation'), self.t('Usuários', 'Users'), '%'],
+            [[traduzir_categoria(nome, VINCULOS_EN, self.idioma), self.n(d.vinculos[nome]), self.pc(d.vinculos[nome], d.total)]
+             for nome in VINCULOS],
             [2, .65, .7], wrapwidth=width - 150, legend=True,
         )
-        self.sectors([d.vinculos[v] for v in VINCULOS], d.total, (top + self.y + 7) / 2, donut=True, center=br(d.total))
-        self.para('Universidade inclui estudantes e docentes que escolheram esse vínculo. Outro reúne categorias sem vínculo equivalente.', 'note')
-        self.heading('4.3 Área de atuação × vínculo institucional', True)
+        self.sectors([d.vinculos[v] for v in VINCULOS], d.total, (top + self.y + 7) / 2, donut=True, center=self.n(d.total))
+        self.para(
+            self.t(
+                'Universidade inclui estudantes e docentes que escolheram esse vínculo. Outro reúne categorias sem vínculo equivalente.',
+                'University includes students and faculty who selected this affiliation. Other groups remaining categories.',
+            ),
+            'note',
+        )
+        self.heading(self.t('4.3 Área de atuação × vínculo institucional', '4.3 Thematic area × institutional affiliation'), True)
         self.table(
-            ['Área temática', 'Órgão Público', 'Universidade', 'Empresa Privada', 'Autônomo / Consultor', 'Outro'],
-            [[nome, *map(br, linha)] for (nome, _), linha in zip(d.areas, d.cruzamento)],
+            [
+                self.t('Área temática', 'Thematic area'),
+                self.t('Órgão Público', 'Public Sector'),
+                self.t('Universidade', 'University'),
+                self.t('Empresa Privada', 'Private Co.'),
+                self.t('Autônomo / Consultor', 'Freelancer'),
+                self.t('Outro', 'Other'),
+            ],
+            [[traduzir_categoria(nome, AREAS_EN, self.idioma), *(self.n(v) for v in linha)]
+             for (nome, _), linha in zip(d.areas, d.cruzamento)],
             [2.36, .83, .9, .85, .94, .54],
         )
-        self.para('Áreas temáticas aceitam múltiplas marcações. Cada célula conta os envios que assinalaram a área e declararam o vínculo.', 'note')
+        self.para(
+            self.t(
+                'Áreas temáticas aceitam múltiplas marcações. Cada célula conta os envios que assinalaram a área e declararam o vínculo.',
+                'Thematic areas allow multiple selections. Each cell counts submissions matching both area and affiliation.',
+            ),
+            'note',
+        )
 
     def tecnica_e_engajamento(self):
         d = self.dados
-        self.start_page('Perfil técnico e engajamento')
-        self.heading('5. Perfil técnico')
-        self.heading('5.1 Sistemas operacionais', True)
-        self.horizontal([(nome, 100 * n / d.total) for nome, n in d.sistemas.items()], counts=d.sistemas)
-        self.para('Seleção múltipla. As proporções usam o total de envios e podem ultrapassar 100% em conjunto.', 'note')
-        self.heading('5.2 Tempo de uso do QGIS', True)
+        self.start_page(self.t('Perfil técnico e engajamento', 'Technical profile and engagement'))
+        self.heading(self.t('5. Perfil técnico', '5. Technical profile'))
+        self.heading(self.t('5.1 Sistemas operacionais', '5.1 Operating systems'), True)
+        sistemas_trad = {traduzir_categoria(k, SISTEMAS_EN, self.idioma): v for k, v in d.sistemas.items()}
+        self.horizontal([(nome, 100 * n / d.total) for nome, n in sistemas_trad.items()], counts=sistemas_trad)
+        self.para(
+            self.t(
+                'Seleção múltipla. As proporções usam o total de envios e podem ultrapassar 100% em conjunto.',
+                'Multiple selection. Shares use total submissions and may sum above 100%.',
+            ),
+            'note',
+        )
+        self.heading(self.t('5.2 Tempo de uso do QGIS', '5.2 QGIS experience'), True)
         top = self.y
         faixas = list(TEMPOS) + (['Não informado'] if d.tempos['Não informado'] else [])
         self.table(
-            ['Faixa de tempo', 'Usuários', '%'],
-            [[nome, br(d.tempos[nome]), pct(d.tempos[nome], d.total)] for nome in faixas],
+            [self.t('Faixa de tempo', 'Experience bracket'), self.t('Usuários', 'Users'), '%'],
+            [[traduzir_categoria(nome, TEMPOS_EN, self.idioma), self.n(d.tempos[nome]), self.pc(d.tempos[nome], d.total)]
+             for nome in faixas],
             [2, .65, .7], wrapwidth=width - 150, legend=True,
         )
         self.sectors([d.tempos[nome] for nome in faixas], d.total, (top + self.y + 7) / 2)
-        self.para('A categoria “Ainda não usa” representa quem declarou interesse em começar.', 'note')
-        self.heading('5.3 Análise de correlação', True)
+        self.para(
+            self.t(
+                'A categoria “Ainda não usa” representa quem declarou interesse em começar.',
+                '“Not using yet” represents respondents interested in getting started with QGIS.',
+            ),
+            'note',
+        )
+        self.heading(self.t('5.3 Análise de correlação', '5.3 Correlation analysis'), True)
         if d.associacao:
             area, v, p, n = d.associacao
+            area_label = traduzir_categoria(area, AREAS_EN, self.idioma)
             self.para(
-                f'Entre as áreas líderes, {area} apresentou a maior associação com o tempo de uso '
-                f'(V de Cramér = {decimal(v, 2)}, p ajustado = {decimal(p, 4)}, {br(n)} usuários com tempo declarado).',
+                self.t(
+                    f'Entre as áreas líderes, {area_label} apresentou a maior associação com o tempo de uso '
+                    f'(V de Cramér = {self.dec(v, 2)}, p ajustado = {self.dec(p, 4)}, {self.n(n)} usuários com tempo declarado).',
+                    f'Among leading areas, {area_label} showed the strongest association with experience '
+                    f'(Cramér’s V = {self.dec(v, 2)}, adjusted p = {self.dec(p, 4)}, {self.n(n)} respondents with declared tenure).',
+                ),
             )
         else:
-            self.para('A distribuição das respostas ainda não permite estimar a associação.', 'note')
+            self.para(
+                self.t(
+                    'A distribuição das respostas ainda não permite estimar a associação.',
+                    'Current response distribution does not yet allow estimating correlation.',
+                ),
+                'note',
+            )
         if d.tempos_universidade:
             faixa, n = ranking(d.tempos_universidade)[0]
+            faixa_label = traduzir_categoria(faixa, TEMPOS_EN, self.idioma)
             self.para(
-                f'Na Universidade, a faixa mais comum foi {faixa} ({br(n)} de {br(d.vinculos["Universidade"])}), '
-                f'com {br(d.tempos_universidade["Iniciante (<1 ano)"])} iniciantes e '
-                f'{br(d.tempos_universidade["Veterano (10+ anos)"])} veteranos.', 'note',
+                self.t(
+                    f'Na Universidade, a faixa mais comum foi {faixa_label} ({self.n(n)} de {self.n(d.vinculos["Universidade"])}), '
+                    f'com {self.n(d.tempos_universidade["Iniciante (<1 ano)"])} iniciantes e '
+                    f'{self.n(d.tempos_universidade["Veterano (10+ anos)"])} veteranos.',
+                    f'In Academia, the most common bracket was {faixa_label} ({self.n(n)} of {self.n(d.vinculos["Universidade"])}), '
+                    f'with {self.n(d.tempos_universidade["Iniciante (<1 ano)"])} beginners and '
+                    f'{self.n(d.tempos_universidade["Veterano (10+ anos)"])} veterans.',
+                ),
+                'note',
             )
-        self.heading('6. Engajamento')
+        self.heading(self.t('6. Engajamento', '6. Community engagement'))
         self.horizontal(
             [(nome, 100 * n / total if total else None) for nome, (n, total) in zip(
-                ['Ajudar em eventos', 'Associar-se', 'Doar ou comprar produtos'], d.interesses,
+                [
+                    self.t('Ajudar em eventos', 'Help with events'),
+                    self.t('Associar-se', 'Become a member'),
+                    self.t('Doar ou comprar produtos', 'Donate or buy merch'),
+                ],
+                d.interesses,
             )],
         )
         itens = [
-            'Interesse em ajudar na organização de eventos', 'Interesse em se associar ao QGIS Brasil',
-            'Interesse em doar / comprar produtos (camisetas, canecas)',
+            self.t('Interesse em ajudar na organização de eventos', 'Interest in helping organize events'),
+            self.t('Interesse em se associar ao QGIS Brasil', 'Interest in joining QGIS Brazil'),
+            self.t('Interesse em doar / comprar produtos (camisetas, canecas)', 'Interest in donating / buying community merch'),
         ]
         self.table(
-            ['Indicador', 'Sim', '%', 'Potencial estimado (nº pessoas)'],
-            [[nome, f'{br(n)} de {br(total)}', pct(n, total), br(n)] for nome, (n, total) in zip(itens, d.interesses)],
+            [
+                self.t('Indicador', 'Indicator'),
+                self.t('Sim', 'Yes'),
+                '%',
+                self.t('Potencial estimado (nº pessoas)', 'Estimated reach (people)'),
+            ],
+            [[nome, f'{self.n(n)} {self.t("de", "of")} {self.n(total)}', self.pc(n, total), self.n(n)]
+             for nome, (n, total) in zip(itens, d.interesses)],
             [3.45, 1, .75, 1.25],
         )
         self.para(
-            f'Percentuais sobre respostas válidas. São {br(d.doacoes)} interessados em doação, '
-            f'{br(d.compras)} em compra e {br(d.ambos)} em ambas. Cada pessoa conta uma vez no total combinado.',
+            self.t(
+                f'Percentuais sobre respostas válidas. São {self.n(d.doacoes)} interessados em doação, '
+                f'{self.n(d.compras)} em compra e {self.n(d.ambos)} em ambas. Cada pessoa conta uma vez no total combinado.',
+                f'Percentages over valid answers: {self.n(d.doacoes)} interested in donating, '
+                f'{self.n(d.compras)} in merchandise, and {self.n(d.ambos)} in both (unique count in combined total).',
+            ),
             'note',
         )
         self.box(
-            f'**Potencial imediato de captação de voluntários: {br(d.voluntarios)} pessoas.** '
-            f'Desse total, {br(d.divulgacao)} autorizaram e-mail e se ofereceram para divulgar o Censo.',
+            self.t(
+                f'**Potencial imediato de captação de voluntários: {self.n(d.voluntarios)} pessoas.** '
+                f'Desse total, {self.n(d.divulgacao)} autorizaram e-mail e se ofereceram para divulgar o Censo.',
+                f'**Immediate volunteer outreach potential: {self.n(d.voluntarios)} people.** '
+                f'Of these, {self.n(d.divulgacao)} authorized email contact and offered to help promote the Census.',
+            )
         )
         self.para(
-            f'O e-mail foi autorizado em {br(d.autorizacoes[0])} de {br(d.autorizacoes[1])} respostas sobre contato.',
+            self.t(
+                f'O e-mail foi autorizado em {self.n(d.autorizacoes[0])} de {self.n(d.autorizacoes[1])} respostas sobre contato.',
+                f'Email contact was authorized in {self.n(d.autorizacoes[0])} of {self.n(d.autorizacoes[1])} responses.',
+            ),
             'note',
         )
 
     def qualitativa(self):
         d = self.dados
-        self.start_page('Análise qualitativa')
-        self.heading('7. Análise qualitativa')
+        self.start_page(self.t('Análise qualitativa', 'Qualitative analysis'))
+        self.heading(self.t('7. Análise qualitativa', '7. Qualitative analysis'))
         sentimentos = self.editorial.get('sentimentos', {})
         citacoes = self.editorial.get('citacoes', [])
         altura_arte = 105 if sentimentos and citacoes else 145
         self.draw_art(ARTES[1], left, self.y - altura_arte, width, altura_arte)
         self.y -= altura_arte + 16
-        self.heading('7.1 Nuvem de palavras', True)
+        self.heading(self.t('7.1 Nuvem de palavras', '7.1 Word frequency cloud'), True)
         self.wordcloud()
-        self.para(f'Frequência nos {br(d.comentarios)} comentários. A contagem exclui palavras funcionais, endereços de e-mail e URLs.', 'note')
-        self.heading('7.2 Sentimentos predominantes', True)
-        if sentimentos:
-            for rotulo, texto in sentimentos.items():
-                self.para(f'**{rotulo}.** {texto}', 'editorial')
-        else:
-            self.para('Síntese editorial pendente de revisão nesta edição.', 'note')
-        self.heading('7.3 Top 3 cidades sugeridas para eventos presenciais', True)
-        for i, (cidade, total) in enumerate(d.cidades_evento, 1):
-            self.para(f'{i}. **{cidade}** · {br(total)} menções', 'note')
         self.para(
-            'Grafias e sufixos de UF foram padronizados. Uma resposta pode citar mais de uma cidade.'
-            if d.cidades_evento else 'Nenhuma cidade reconhecida nas sugestões desta edição.',
+            self.t(
+                f'Frequência nos {self.n(d.comentarios)} comentários. A contagem exclui palavras funcionais, endereços de e-mail e URLs.',
+                f'Term frequency across {self.n(d.comentarios)} comments (original Portuguese terms; excludes stopwords, emails, and URLs).',
+            ),
             'note',
         )
-        self.heading('7.4 Citações anônimas representativas', True)
+        self.heading(self.t('7.2 Sentimentos predominantes', '7.2 Predominant sentiments'), True)
+        if sentimentos:
+            for rotulo, texto in sentimentos.items():
+                rotulo_exib = traduzir_categoria(rotulo, SENTIMENTOS_EN, self.idioma)
+                self.para(f'**{rotulo_exib}.** {texto}', 'editorial')
+        else:
+            self.para(
+                self.t(
+                    'Síntese editorial pendente de revisão nesta edição.',
+                    'Editorial synthesis pending human review for this edition.',
+                ),
+                'note',
+            )
+        self.heading(self.t('7.3 Top 3 cidades sugeridas para eventos presenciais', '7.3 Top 3 suggested host cities for in-person events'), True)
+        for i, (cidade, total) in enumerate(d.cidades_evento, 1):
+            self.para(f'{i}. **{cidade}** · {self.n(total)} {self.t("menções", "mentions")}', 'note')
+        self.para(
+            self.t(
+                'Grafias e sufixos de UF foram padronizados. Uma resposta pode citar mais de uma cidade.',
+                'City spellings and UF codes were standardized. One respondent could suggest multiple cities.',
+            )
+            if d.cidades_evento else self.t(
+                'Nenhuma cidade reconhecida nas sugestões desta edição.',
+                'No city recognized among suggestions in this edition.',
+            ),
+            'note',
+        )
+        self.heading(self.t('7.4 Citações anônimas representativas', '7.4 Representative anonymous quotes'), True)
         if citacoes:
             for citacao in citacoes:
                 self.box(f'“{citacao}”', compact=True)
         else:
-            self.para('Sem citações revisadas para publicação nesta edição.', 'note')
+            self.para(
+                self.t(
+                    'Sem citações revisadas para publicação nesta edição.',
+                    'No reviewed quotes included for publication in this edition.',
+                ),
+                'note',
+            )
 
     def resumo(self):
         d = self.dados
-        self.start_page('Resumo executivo')
-        self.heading('8. Resumo executivo')
+        self.start_page(self.t('Resumo executivo', 'Executive summary'))
+        self.heading(self.t('8. Resumo executivo', '8. Executive summary'))
         self.draw_art(ARTES[2], left, self.y - 192, width, 192)
         self.y -= 196
-        self.para('Ilustração da campanha do Censo QGIS Brasil.', 'note')
+        self.para(self.t('Ilustração da campanha do Censo QGIS Brasil.', 'QGIS Brazil Census campaign artwork.'), 'note')
         self.y -= 7
         if d.destaque_uf:
             v = d.destaque_uf
-            descoberta = f'{v.local} passou de {br(v.anterior)} para {br(v.atual)} respostas nas janelas comparáveis.'
+            descoberta = self.t(
+                f'{v.local} passou de {self.n(v.anterior)} para {self.n(v.atual)} respostas nas janelas comparáveis.',
+                f'{v.local} grew from {self.n(v.anterior)} to {self.n(v.atual)} responses across comparable 24h windows.',
+            )
         else:
-            descoberta = f'O Censo soma {br(d.total)} respostas em {br(d.municipios)} municípios.'
+            descoberta = self.t(
+                f'O Censo soma {self.n(d.total)} respostas em {self.n(d.municipios)} municípios.',
+                f'The Census totals {self.n(d.total)} responses across {self.n(d.municipios)} municipalities.',
+            )
         if d.ritmo.percentual is None:
-            ritmo = f'As últimas 24h tiveram {br(d.ritmo.atual)} respostas. A janela anterior ainda não oferece base comparável.'
+            ritmo = self.t(
+                f'As últimas 24h tiveram {self.n(d.ritmo.atual)} respostas. A janela anterior ainda não oferece base comparável.',
+                f'The last 24h recorded {self.n(d.ritmo.atual)} responses. Prior window has no comparable baseline yet.',
+            )
         else:
-            ritmo = f'As últimas 24h tiveram {br(d.ritmo.atual)} respostas. A variação frente à janela anterior foi de {variacao(d.ritmo.percentual)}.'
+            ritmo = self.t(
+                f'As últimas 24h tiveram {self.n(d.ritmo.atual)} respostas. A variação frente à janela anterior foi de {self.var(d.ritmo.percentual)}.',
+                f'The last 24h recorded {self.n(d.ritmo.atual)} responses ({self.var(d.ritmo.percentual)} vs. prior window).',
+            )
         ausentes = [uf for uf in UFS if not d.ufs[uf]]
         if not ausentes:
-            passo = 'Reforçar a divulgação nos estados com menor participação.'
+            passo = self.t(
+                'Reforçar a divulgação nas UFs com menor participação.',
+                'Strengthen outreach in Federative Units (UFs) with lower participation.',
+            )
         elif len(ausentes) <= 5:
-            passo = f'Mobilizar redes locais nas UFs ainda sem respostas ({", ".join(ausentes)}).'
+            passo = self.t(
+                f'Mobilizar redes locais nas UFs ainda sem respostas ({", ".join(ausentes)}).',
+                f'Mobilize local networks in UFs still without responses ({", ".join(ausentes)}).',
+            )
         else:
-            passo = f'Ampliar a divulgação nas {len(ausentes)} UFs ainda sem respostas.'
-        meta = f'Alcançar {br(ceil(d.media_diaria))} novas respostas, referência da média dos dias completos.' if d.media_diaria is not None else 'Aguardar dias completos de coleta para estabelecer a referência diária.'
+            passo = self.t(
+                f'Ampliar a divulgação nas {len(ausentes)} UFs ainda sem respostas.',
+                f'Expand outreach across the {len(ausentes)} UFs still without responses.',
+            )
+        meta = (
+            self.t(
+                f'Alcançar {self.n(ceil(d.media_diaria))} novas respostas, referência da média dos dias completos.',
+                f'Reach {self.n(ceil(d.media_diaria))} new responses based on the full-day collection average.',
+            )
+            if d.media_diaria is not None else self.t(
+                'Aguardar dias completos de coleta para estabelecer a referência diária.',
+                'Await full collection days to establish a daily benchmark.',
+            )
+        )
         for rotulo, texto in (
-            ('Descoberta do dia', descoberta),
-            ('Oportunidade imediata', f'{br(d.voluntarios)} interessados em organizar eventos autorizaram contato por e-mail.'),
-            ('Ponto de atenção', ritmo),
-            ('Próximo passo', passo),
-            ('Meta sugerida', meta),
+            (self.t('Descoberta do dia', 'Key finding'), descoberta),
+            (
+                self.t('Oportunidade imediata', 'Immediate opportunity'),
+                self.t(
+                    f'{self.n(d.voluntarios)} interessados em organizar eventos autorizaram contato por e-mail.',
+                    f'{self.n(d.voluntarios)} respondents interested in organizing events authorized email contact.',
+                ),
+            ),
+            (self.t('Ponto de atenção', 'Watchpoint'), ritmo),
+            (self.t('Próximo passo', 'Next step'), passo),
+            (self.t('Meta sugerida', 'Suggested target'), meta),
         ):
             self.box(f'**{rotulo}.** {texto}')
-        self.para(f'**Comunidade QGIS Brasil | OSGeo** · Relatório gerado em {self.emissao:%d/%m/%Y às %H:%M}', 'note')
-        self.para(f'Fonte: Censo de Usuários QGIS Brasil — base de {br(d.total)} respostas', 'note')
         self.para(
-            f'**Auditoria:** {br(d.total)} respostas com consentimento processadas na aba “respostas”, '
-            f'uma por ID. A aba “arquivo” contém {br(d.arquivados)} registros históricos excluídos.',
+            self.t(
+                f'**Comunidade QGIS Brasil | OSGeo** · Relatório gerado em {self.emissao:%d/%m/%Y às %H:%M}',
+                f'**QGIS Brazil Community | OSGeo** · Report generated on {self.emissao:%Y-%m-%d at %H:%M}',
+            ),
+            'note',
+        )
+        self.para(
+            self.t(
+                f'Fonte: Censo de Usuários QGIS Brasil — base de {self.n(d.total)} respostas',
+                f'Source: QGIS Brazil User Census — dataset of {self.n(d.total)} responses',
+            ),
+            'note',
+        )
+        self.para(
+            self.t(
+                f'**Auditoria:** {self.n(d.total)} respostas com consentimento processadas na aba “respostas”, '
+                f'uma por ID. A aba “arquivo” contém {self.n(d.arquivados)} registros históricos excluídos.',
+                f'**Audit:** {self.n(d.total)} consented responses processed from the “respostas” sheet, '
+                f'deduplicated by ID. The “arquivo” sheet holds {self.n(d.arquivados)} excluded legacy records.',
+            ),
             'note',
         )

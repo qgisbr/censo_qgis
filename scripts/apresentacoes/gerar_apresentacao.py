@@ -34,7 +34,7 @@ PROJETO = PASTA.parents[1]
 sys.path.insert(0, str(PASTA.parent / "relatorios"))
 
 from analise import FORTALEZA, NOMES_UF, TEMPOS, UFS, analisar, normalizar, ranking
-from gerar_relatorio import ler_editorial
+from gerar_relatorio import ler_editorial, resolver_planilha
 
 ASSETS = PASTA / "assets"
 PRIVADO = PROJETO / "arquivo_respostas"
@@ -567,7 +567,8 @@ def arquivar(dados, evento, data_evento, apresentador, editorial):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--planilha",type=Path,default=PLANILHA)
+    parser.add_argument("--planilha",type=Path)
+    parser.add_argument("--mais-recente",action="store_true",help="seleciona explicitamente a exportação datada mais recente em arquivo_respostas/")
     parser.add_argument("--evento",default="")
     parser.add_argument("--data-evento",type=date.fromisoformat,metavar="AAAA-MM-DD")
     parser.add_argument("--apresentador",default="")
@@ -576,8 +577,9 @@ def main():
     args=parser.parse_args()
     try:
         fontes()
+        planilha=resolver_planilha(args.planilha,usar_mais_recente=args.mais_recente)
         # O mesmo conjunto de bytes alimenta a análise e identifica a revisão editorial.
-        conteudo=args.planilha.read_bytes()
+        conteudo=planilha.read_bytes()
         dados=analisar(io.BytesIO(conteudo))
         editorial=args.editorial
         if editorial is None and hashlib.sha256(conteudo).hexdigest()==CHAVE_V1:

@@ -10,10 +10,24 @@ O gerador lê `arquivo_respostas/respostas_censo_2026.xlsx` e grava um PDF de se
 
 ## Atualizar a base
 
-Exporte a planilha atual do Censo com as abas `respostas`, `arquivo` e `IBGE_Municipios`. Atualize a base padrão ou passe o caminho da exportação.
+Exporte a planilha atual do Censo com as abas `respostas`, `arquivo` e `IBGE_Municipios`. Passe o caminho explícito em `--planilha` ou use `--mais-recente` para selecionar explicitamente a última exportação datada em `arquivo_respostas/` (caso `respostas_censo_2026.xlsx` não exista, o gerador não escolhe arquivos silenciosamente):
 
 ```bash
-python3 scripts/relatorios/gerar_relatorio.py --planilha /caminho/para/exportacao.xlsx
+python3 scripts/relatorios/gerar_relatorio.py --planilha "arquivo_respostas/respostas_censo_2026-12-18 20:27:46.xlsx"
+# ou selecionando explicitamente a exportação datada mais recente:
+python3 scripts/relatorios/gerar_relatorio.py --mais-recente
+```
+
+## Idioma parametrizável (`pt-BR` e `en`)
+
+Tanto o relatório diário quanto a prévia pública aceitam `--idioma pt-BR` (padrão) ou `--idioma en`, compartilhando exatamente a mesma apuração (`analise.py`), os mesmos gráficos e os nomes originais de municípios/instituições:
+
+```bash
+# Relatório diário em inglês mantendo o mesmo número de edição (ex.: ed04)
+python3 scripts/relatorios/gerar_relatorio.py --mais-recente --idioma en --edicao 4
+
+# Prévia pública em inglês (com editorial revisado em inglês)
+python3 scripts/relatorios/gerar_previa_publica.py --mais-recente --idioma en --editorial caminho/editorial_en.json
 ```
 
 A data de emissão e o horário do último envio aparecem separadamente. O gráfico e a tabela exibem até sete datas no fuso de Fortaleza. O acumulado inclui todos os envios com consentimento, inclusive os anteriores às datas exibidas. A comparação de ritmo usa duas janelas móveis de 24 horas encerradas no último envio. A projeção usa até sete dias completos.

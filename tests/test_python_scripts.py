@@ -13,8 +13,11 @@ sys.path.insert(0, str(ROOT / "scripts" / "relatorios"))
 sys.path.insert(0, str(ROOT / "scripts" / "inep"))
 
 import analise  # noqa: E402
+import gerar_previa_publica  # noqa: E402
+import gerar_relatorio  # noqa: E402
 import gerar_ies_qgis_brasil as inep  # noqa: E402
 import gerar_ies_todas_redes as inep_todas  # noqa: E402
+import i18n  # noqa: E402
 import priorizar_divulgacao  # noqa: E402
 import validar_evidencias  # noqa: E402
 
@@ -119,6 +122,52 @@ class AnaliseRelatoriosTest(unittest.TestCase):
     def test_ranking_desempate_alfabetico(self):
         ordenado = analise.ranking({"Zeta": 5, "Água": 5, "Beta": 10})
         self.assertEqual(ordenado, [("Beta", 10), ("Água", 5), ("Zeta", 5)])
+
+    def test_resolver_planilha_explicitamente_e_mais_recente(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pasta = Path(tmp)
+            antiga = pasta / "respostas_censo_2026-12-08 20:56:13.xlsx"
+            meio = pasta / "respostas_censo_2026_2026-12-12 16:30:10.xlsx"
+            recente = pasta / "respostas_censo_2026-12-18 20:27:46.xlsx"
+            antiga.write_bytes(b"a")
+            meio.write_bytes(b"b")
+            recente.write_bytes(b"c")
+
+            # Sem --planilha nem --mais-recente, não deve escolher silenciosamente
+            with self.assertRaises(FileNotFoundError):
+                gerar_relatorio.resolver_planilha(None, usar_mais_recente=False, pasta_dados=pasta)
+
+            # Com --mais-recente, reconhece ambos os padrões e escolhe a de 18/12
+            self.assertEqual(len(gerar_relatorio.listar_exportacoes_datadas(pasta)), 3)
+            escolhida = gerar_relatorio.resolver_planilha(None, usar_mais_recente=True, pasta_dados=pasta)
+            self.assertEqual(escolhida, recente)
+
+    def test_i18n_nomes_e_formatacao_pt_en(self):
+        self.assertEqual(i18n.normalizar_idioma("pt"), "pt-BR")
+        self.assertEqual(i18n.normalizar_idioma("EN"), "en")
+        self.assertEqual(i18n.fmt_int(1773, "pt-BR"), "1.773")
+        self.assertEqual(i18n.fmt_int(1773, "en"), "1,773")
+        self.assertEqual(i18n.fmt_decimal(12.5, 1, "pt-BR"), "12,5")
+        self.assertEqual(i18n.fmt_decimal(12.5, 1, "en"), "12.5")
+
+        dt = datetime(2026, 12, 25, 14, 0)
+        self.assertEqual(
+            gerar_relatorio.nome_arquivo_relatorio(dt, 4, "pt-BR"),
+            "2026-12-25_relatorio_diario_censo_qgis_brasil_ed04.pdf",
+        )
+        self.assertEqual(
+            gerar_relatorio.nome_arquivo_relatorio(dt, 4, "en"),
+            "2026-12-25_qgis_brazil_census_daily_report_ed04_en.pdf",
+        )
+        self.assertEqual(
+            gerar_previa_publica.nome_arquivo_previa(dt, "en"),
+            "2026-12-25_qgis_brazil_census_public_preview_en.pdf",
+        )
+        self.assertIsNotNone(
+            gerar_relatorio.PADRAO_EDICAO.fullmatch("2026-12-18_qgis_brazil_census_daily_report_ed03_en.pdf")
+        )
 
 
 class InepScriptsTest(unittest.TestCase):
